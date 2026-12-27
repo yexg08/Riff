@@ -1,14 +1,14 @@
-# Ukrainian translation of Spotifast.
-# Distributed under the same MIT license as Spotifast.
+# Ukrainian translation of Riff.
+# Distributed under the same MIT license as Riff.
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Spotifast\n"
+"Project-Id-Version: Riff\n"
 "Report-Msgid-Bugs-To: https://github.com/crmne/spotifast/issues/new?"
 "template=translation.yml\n"
 "POT-Creation-Date: 2026-12-24 14:15+0100\n"
 "PO-Revision-Date: 2026-10-06 18:00+0300\n"
-"Last-Translator: Spotifast contributors\n"
+"Last-Translator: Riff contributors\n"
 "Language-Team: Ukrainian\n"
 "Language: uk\n"
 "MIME-Version: 1.0\n"
@@ -314,8 +314,8 @@ msgid "Mute"
 msgstr "Вимкнути звук"
 
 #: src/ui/player_bar.rs:1097
-msgid "This device's volume can't be changed from Spotifast"
-msgstr "Гучність цього пристрою не можна змінити зі Spotifast"
+msgid "This device's volume can't be changed from Riff"
+msgstr "Гучність цього пристрою не можна змінити зі Riff"
 
 #: src/ui/player_bar.rs:1117 src/ui/devices.rs:400
 msgid "Connect to a device"
@@ -464,8 +464,8 @@ msgstr "Немає підключення до мережі"
 #: src/ui/collection.rs:3626 src/ui/collection.rs:3652
 #: src/ui/collection.rs:3955 src/ui/home.rs:34 src/ui/library.rs:278
 #: src/ui/show.rs:69 src/ui/show.rs:115 src/ui/show.rs:145
-msgid "Spotifast will reconnect automatically when your connection returns."
-msgstr "Spotifast автоматично підключиться, коли з’єднання відновиться."
+msgid "Riff will reconnect automatically when your connection returns."
+msgstr "Riff автоматично підключиться, коли з’єднання відновиться."
 
 #. Translators: Keep {error} unchanged. It is the original failure detail.
 #: src/ui/lyrics.rs:496 src/ui/lyrics.rs:820 src/ui/lyrics.rs:1310
@@ -765,8 +765,8 @@ msgid "Restoring proxy settings"
 msgstr "Відновлення налаштувань проксі"
 
 #: src/app.rs:2251
-msgid "Couldn't change how Spotifast starts with your computer."
-msgstr "Не вдалося змінити запуск Spotifast разом із комп’ютером."
+msgid "Couldn't change how Riff starts with your computer."
+msgstr "Не вдалося змінити запуск Riff разом із комп’ютером."
 
 #: src/app.rs:2590 src/ui/soloist.rs:894
 msgid "Starting Soloist…"
@@ -791,7 +791,7 @@ msgstr "Під’єднання до Spotify…"
 msgid "Cleared {size} of audio"
 msgstr "Очищено {size} аудіоданих"
 
-#. Translators: Files in the audio cache that Spotifast did not put there, such as .DS_Store. They were not deleted.
+#. Translators: Files in the audio cache that Riff did not put there, such as .DS_Store. They were not deleted.
 #: src/app.rs:3629
 #, rust-format
 msgid "{count} unrecognized file was left in place."
@@ -834,12 +834,12 @@ msgstr ""
 #. Translators: {version} is a version number such as 1.4.0.
 #: src/app.rs:3966
 #, rust-format
-msgid "Spotifast {version} is available"
-msgstr "Доступна версія Spotifast {version}"
+msgid "Riff {version} is available"
+msgstr "Доступна версія Riff {version}"
 
 #: src/app.rs:3977
-msgid "Spotifast is up to date"
-msgstr "У вас найновіша версія Spotifast"
+msgid "Riff is up to date"
+msgstr "У вас найновіша версія Riff"
 
 #. Translators: {error} is an error message.
 #: src/app.rs:3985
@@ -857,28 +857,28 @@ msgstr ""
 
 #: src/app.rs:4070
 msgid ""
-"Spotify's new Soloist build kept crashing on this computer, so Spotifast "
+"Spotify's new Soloist build kept crashing on this computer, so Riff "
 "went back to the previous one."
 msgstr ""
 "Нова збірка Soloist від Spotify постійно аварійно завершувалася на цьому "
-"комп’ютері, тому Spotifast повернувся до попередньої."
+"комп’ютері, тому Riff повернувся до попередньої."
 
 #: src/app.rs:4081
 msgid ""
-"Soloist will use this key until Spotifast quits, but can't save it: no "
+"Soloist will use this key until Riff quits, but can't save it: no "
 "Secret portal backend answered. Enable one, such as GNOME Keyring or "
 "KWallet, to keep the key."
 msgstr ""
-"Soloist використовуватиме цей ключ, доки ви не закриєте Spotifast, але не "
+"Soloist використовуватиме цей ключ, доки ви не закриєте Riff, але не "
 "може його зберегти: жоден бекенд порталу Secret не відповів. Увімкніть "
 "якийсь, наприклад GNOME Keyring або KWallet, щоб зберегти ключ."
 
 #: src/app.rs:4083
 msgid ""
-"Soloist will use this key until Spotifast quits, but can't save it: the "
+"Soloist will use this key until Riff quits, but can't save it: the "
 "system credential store is unavailable. Unlock or enable it to keep the key."
 msgstr ""
-"Soloist використовуватиме цей ключ, доки ви не закриєте Spotifast, але не "
+"Soloist використовуватиме цей ключ, доки ви не закриєте Riff, але не "
 "може його зберегти: системне сховище облікових даних недоступне. Розблокуйте "
 "або увімкніть його, щоб зберегти ключ."
 
@@ -1109,8 +1109,8 @@ msgid "This song's album is not on Spotify"
 msgstr "Альбому цієї пісні немає в Spotify"
 
 #: src/app.rs:12010
-msgid "Spotifast cannot open this kind of Spotify link"
-msgstr "Spotifast не може відкрити таке посилання Spotify"
+msgid "Riff cannot open this kind of Spotify link"
+msgstr "Riff не може відкрити таке посилання Spotify"
 
 #: src/app.rs:12036 src/app.rs:14437 src/app.rs:14455 src/app.rs:14464
 #: src/app.rs:14520 src/app.rs:14580 src/app.rs:14593 src/app.rs:14602
@@ -1442,31 +1442,31 @@ msgstr "Реєстрація у Spotify"
 
 #: src/ui/settings.rs:545
 msgid ""
-"You're still on the shared sign-in Spotifast used before, which Spotify can "
-"stop accepting at any time. Register Spotifast to keep listening."
+"You're still on the shared sign-in Riff used before, which Spotify can "
+"stop accepting at any time. Register Riff to keep listening."
 msgstr ""
-"Ви досі використовуєте спільний вхід, який Spotifast використовував раніше, "
-"а Spotify може будь-коли перестати його приймати. Зареєструйте Spotifast, "
+"Ви досі використовуєте спільний вхід, який Riff використовував раніше, "
+"а Spotify може будь-коли перестати його приймати. Зареєструйте Riff, "
 "щоб слухати далі."
 
 #: src/ui/settings.rs:550
-msgid "Spotifast connects with the Client ID you registered with Spotify."
+msgid "Riff connects with the Client ID you registered with Spotify."
 msgstr ""
-"Spotifast під’єднується за допомогою Client ID, який ви зареєстрували у "
+"Riff під’єднується за допомогою Client ID, який ви зареєстрували у "
 "Spotify."
 
 #: src/ui/settings.rs:555 src/ui/dialogs.rs:62 src/ui/login.rs:456
 #: src/ui/mod.rs:468
-msgid "Register Spotifast"
-msgstr "Зареєструвати Spotifast"
+msgid "Register Riff"
+msgstr "Зареєструвати Riff"
 
 #: src/ui/settings.rs:558
 msgid "It takes about two minutes in Spotify's developer dashboard."
 msgstr "Це займе близько двох хвилин у панелі розробника Spotify."
 
 #: src/ui/settings.rs:563
-msgid "Spotifast registered"
-msgstr "Spotifast зареєстровано"
+msgid "Riff registered"
+msgstr "Riff зареєстровано"
 
 #: src/ui/settings.rs:567
 msgid ""
@@ -1476,8 +1476,8 @@ msgstr ""
 "спільний вхід."
 
 #: src/ui/settings.rs:572
-msgid "Spotifast uses your Client ID for Spotify's Web API."
-msgstr "Spotifast використовує ваш Client ID для Web API Spotify."
+msgid "Riff uses your Client ID for Spotify's Web API."
+msgstr "Riff використовує ваш Client ID для Web API Spotify."
 
 #: src/ui/settings.rs:578
 msgid "Authorize your Client ID"
@@ -1631,16 +1631,16 @@ msgstr "Відтворювати треки без тиші між ними."
 
 #: src/ui/settings.rs:806
 msgid ""
-"Spotifast hides to the system tray. Quit from the tray menu or with Ctrl+Q."
+"Riff hides to the system tray. Quit from the tray menu or with Ctrl+Q."
 msgstr ""
-"Spotifast згортається в системний трей. Вийти можна через меню трею або за "
+"Riff згортається в системний трей. Вийти можна через меню трею або за "
 "допомогою Ctrl+Q."
 
 #: src/ui/settings.rs:811
 msgid ""
-"Spotifast hides to the menu bar. Quit from its menu-bar icon or with Cmd+Q."
+"Riff hides to the menu bar. Quit from its menu-bar icon or with Cmd+Q."
 msgstr ""
-"Spotifast згортається в рядок меню. Вийти можна через значок у рядку меню "
+"Riff згортається в рядок меню. Вийти можна через значок у рядку меню "
 "або за допомогою Cmd+Q."
 
 #: src/ui/settings.rs:817
@@ -1678,10 +1678,10 @@ msgstr "Локальні файли"
 
 #: src/ui/settings.rs:843
 msgid ""
-"When off, Spotifast lives in the menu bar and leaves Cmd+Tab. Open it from "
+"When off, Riff lives in the menu bar and leaves Cmd+Tab. Open it from "
 "its menu-bar icon."
 msgstr ""
-"Якщо вимкнено, Spotifast лишається тільки в рядку меню і не з’являється в "
+"Якщо вимкнено, Riff лишається тільки в рядку меню і не з’являється в "
 "Cmd+Tab. Відкривайте його через значок у рядку меню."
 
 #: src/ui/settings.rs:849
@@ -1855,9 +1855,9 @@ msgstr ""
 
 #: src/ui/settings.rs:1304
 msgid ""
-"Draw Spotifast's own title bar and window buttons instead of the desktop's."
+"Draw Riff's own title bar and window buttons instead of the desktop's."
 msgstr ""
-"Використовувати власний рядок заголовка й кнопки вікна Spotifast замість "
+"Використовувати власний рядок заголовка й кнопки вікна Riff замість "
 "елементів стільниці."
 
 #: src/ui/settings.rs:1312
@@ -2071,39 +2071,39 @@ msgstr "Пресети"
 #: src/ui/settings.rs:2086
 #, rust-format
 msgid ""
-"None yet in {folder}. Add .milk files here. Spotifast downloads presets when "
+"None yet in {folder}. Add .milk files here. Riff downloads presets when "
 "MilkDrop first opens with an empty folder."
 msgstr ""
-"У {folder} поки немає пресетів. Додайте сюди файли .milk. Spotifast "
+"У {folder} поки немає пресетів. Додайте сюди файли .milk. Riff "
 "завантажить пресети, коли MilkDrop уперше відкриється з порожньою папкою."
 
 #. Translators: {folder} is the path of the MilkDrop presets folder.
 #: src/ui/settings.rs:2092
 #, rust-format
 msgid ""
-"One preset in {folder}. Add .milk files here. Spotifast downloads presets "
+"One preset in {folder}. Add .milk files here. Riff downloads presets "
 "when MilkDrop first opens with an empty folder."
 msgstr ""
-"У {folder} один пресет. Додайте сюди файли .milk. Spotifast завантажить "
+"У {folder} один пресет. Додайте сюди файли .milk. Riff завантажить "
 "пресети, коли MilkDrop уперше відкриється з порожньою папкою."
 
 #. Translators: {count} is the number of presets, {folder} the path of the MilkDrop presets folder.
 #: src/ui/settings.rs:2098
 #, rust-format
 msgid ""
-"{count} preset in {folder}. Add .milk files here. Spotifast downloads "
+"{count} preset in {folder}. Add .milk files here. Riff downloads "
 "presets when MilkDrop first opens with an empty folder."
 msgid_plural ""
-"{count} presets in {folder}. Add .milk files here. Spotifast downloads "
+"{count} presets in {folder}. Add .milk files here. Riff downloads "
 "presets when MilkDrop first opens with an empty folder."
 msgstr[0] ""
-"У {folder} {count} пресет. Додайте сюди файли .milk. Spotifast завантажить "
+"У {folder} {count} пресет. Додайте сюди файли .milk. Riff завантажить "
 "пресети, коли MilkDrop уперше відкриється з порожньою папкою."
 msgstr[1] ""
-"У {folder} {count} пресети. Додайте сюди файли .milk. Spotifast завантажить "
+"У {folder} {count} пресети. Додайте сюди файли .milk. Riff завантажить "
 "пресети, коли MilkDrop уперше відкриється з порожньою папкою."
 msgstr[2] ""
-"У {folder} {count} пресетів. Додайте сюди файли .milk. Spotifast завантажить "
+"У {folder} {count} пресетів. Додайте сюди файли .milk. Riff завантажить "
 "пресети, коли MilkDrop уперше відкриється з порожньою папкою."
 
 #: src/ui/settings.rs:2107
@@ -2277,10 +2277,10 @@ msgstr "Перевіряє GitHub раз на день. Особисті дан�
 #: src/ui/settings.rs:2470
 msgid ""
 "Downloads new releases in the background and installs them the next time "
-"Spotifast starts."
+"Riff starts."
 msgstr ""
 "Завантажує нові версії у фоні та встановлює їх під час наступного запуску "
-"Spotifast."
+"Riff."
 
 #: src/ui/settings.rs:2504 src/ui/show.rs:42
 msgid "About"
@@ -2337,8 +2337,8 @@ msgid "In the tray"
 msgstr "У треї"
 
 #: src/ui/settings.rs:2651
-msgid "Allow Spotifast in System Settings, General, Login Items."
-msgstr "Дозвольте Spotifast у Системних параметрах: Загальні, Елементи входу."
+msgid "Allow Riff in System Settings, General, Login Items."
+msgstr "Дозвольте Riff у Системних параметрах: Загальні, Елементи входу."
 
 #: src/ui/settings.rs:2657
 msgid ""
@@ -2357,13 +2357,13 @@ msgstr ""
 "закриття вікна». Доти відкривається вікно."
 
 #: src/ui/settings.rs:2668
-msgid "Open Spotifast when you log in, with its window or in the menu bar."
+msgid "Open Riff when you log in, with its window or in the menu bar."
 msgstr ""
-"Відкривати Spotifast під час входу в систему: з вікном або в рядку меню."
+"Відкривати Riff під час входу в систему: з вікном або в рядку меню."
 
 #: src/ui/settings.rs:2673
-msgid "Open Spotifast when you log in, with its window or in the tray."
-msgstr "Відкривати Spotifast під час входу в систему: з вікном або в треї."
+msgid "Open Riff when you log in, with its window or in the tray."
+msgstr "Відкривати Riff під час входу в систему: з вікном або в треї."
 
 #: src/ui/settings.rs:2779
 msgctxt "language"
@@ -2390,10 +2390,10 @@ msgstr "Слухайте через Spotify Soloist"
 
 #: src/ui/soloist.rs:320
 msgid ""
-"Spotify's own player, running on this computer. Spotifast sets it up and "
+"Spotify's own player, running on this computer. Riff sets it up and "
 "keeps it updated."
 msgstr ""
-"Власний програвач Spotify, що працює на цьому комп’ютері. Spotifast "
+"Власний програвач Spotify, що працює на цьому комп’ютері. Riff "
 "налаштовує й оновлює його."
 
 #: src/ui/soloist.rs:326
@@ -2401,8 +2401,8 @@ msgid "Get your personal key from Spotify."
 msgstr "Отримайте особистий ключ від Spotify."
 
 #: src/ui/soloist.rs:327
-msgid "Spotifast downloads the player."
-msgstr "Spotifast завантажить програвач."
+msgid "Riff downloads the player."
+msgstr "Riff завантажить програвач."
 
 #: src/ui/soloist.rs:328
 msgid "Choose it once in the Spotify app."
@@ -2426,10 +2426,10 @@ msgstr "Отримайте ключ Soloist"
 
 #: src/ui/soloist.rs:373
 msgid ""
-"Spotify gives each Premium account its own key. Spotifast keeps it in your "
+"Spotify gives each Premium account its own key. Riff keeps it in your "
 "system's credential store."
 msgstr ""
-"Spotify видає кожному обліковому запису Premium окремий ключ. Spotifast "
+"Spotify видає кожному обліковому запису Premium окремий ключ. Riff "
 "зберігає його в системному сховищі облікових даних."
 
 #: src/ui/soloist.rs:389
@@ -2589,8 +2589,8 @@ msgid "Soloist needs your key"
 msgstr "Для Soloist потрібен ваш ключ"
 
 #: src/ui/soloist.rs:780 src/ui/soloist.rs:901
-msgid "Spotifast can't find the key you saved."
-msgstr "Spotifast не може знайти збережений ключ."
+msgid "Riff can't find the key you saved."
+msgstr "Riff не може знайти збережений ключ."
 
 #: src/ui/soloist.rs:783 src/ui/soloist.rs:1052
 msgid "Add your key"
@@ -2716,17 +2716,17 @@ msgstr "Це не схоже на ключ Soloist."
 
 #: src/soloist/mod.rs:88
 msgid ""
-"Spotifast couldn't reach your saved key. Unlock the system credential store "
+"Riff couldn't reach your saved key. Unlock the system credential store "
 "and try again."
 msgstr ""
-"Spotifast не вдалося отримати збережений ключ. Розблокуйте системне сховище "
+"Riff не вдалося отримати збережений ключ. Розблокуйте системне сховище "
 "облікових даних і спробуйте ще раз."
 
 #: src/soloist/mod.rs:92
 msgid ""
-"Spotifast couldn't download Soloist. Check your connection and try again."
+"Riff couldn't download Soloist. Check your connection and try again."
 msgstr ""
-"Spotifast не вдалося завантажити Soloist. Перевірте з’єднання і спробуйте ще "
+"Riff не вдалося завантажити Soloist. Перевірте з’єднання і спробуйте ще "
 "раз."
 
 #: src/soloist/mod.rs:96
@@ -2900,9 +2900,9 @@ msgstr ""
 
 #: src/theme.rs:252
 msgid ""
-"Custom themes could not be loaded. Run spotifast reload-themes to try again."
+"Custom themes could not be loaded. Run riff reload-themes to try again."
 msgstr ""
-"Не вдалося завантажити власні теми. Виконайте spotifast reload-themes, щоб "
+"Не вдалося завантажити власні теми. Виконайте riff reload-themes, щоб "
 "спробувати ще раз."
 
 #: src/ui/artist.rs:54
@@ -3161,18 +3161,18 @@ msgid "Play here"
 msgstr "Відтворити тут"
 
 #: src/ui/dialogs.rs:56
-msgid "Register Spotifast with Spotify"
-msgstr "Зареєструвати Spotifast у Spotify"
+msgid "Register Riff with Spotify"
+msgstr "Зареєструвати Riff у Spotify"
 
 #: src/ui/dialogs.rs:58
 msgid ""
-"You're on the shared sign-in Spotifast used before. Spotifast no longer "
-"offers it, and Spotify can stop accepting it at any time. Register Spotifast "
+"You're on the shared sign-in Riff used before. Riff no longer "
+"offers it, and Spotify can stop accepting it at any time. Register Riff "
 "so nothing stops your music. It takes about two minutes."
 msgstr ""
-"Ви використовуєте спільний вхід, який Spotifast використовував раніше. "
-"Spotifast його більше не пропонує, а Spotify може будь-коли перестати його "
-"приймати. Зареєструйте Spotifast, щоб ніщо не зупинило вашу музику. Це займе "
+"Ви використовуєте спільний вхід, який Riff використовував раніше. "
+"Riff його більше не пропонує, а Spotify може будь-коли перестати його "
+"приймати. Зареєструйте Riff, щоб ніщо не зупинило вашу музику. Це займе "
 "близько двох хвилин."
 
 #: src/ui/dialogs.rs:76
@@ -3223,10 +3223,10 @@ msgstr "Цей обліковий запис не може відтворюва�
 #: src/ui/dialogs.rs:235
 msgid ""
 "Playback needs Spotify Premium. Free accounts can browse and search, but "
-"cannot play music through Spotifast."
+"cannot play music through Riff."
 msgstr ""
 "Для відтворення потрібен Spotify Premium. Безкоштовні облікові записи можуть "
-"переглядати й шукати, але не можуть відтворювати музику через Spotifast."
+"переглядати й шукати, але не можуть відтворювати музику через Riff."
 
 #: src/ui/dialogs.rs:244
 msgid "OK"
@@ -3609,8 +3609,8 @@ msgstr ""
 
 #: src/ui/login.rs:156
 #, rust-format
-msgid "Spotifast {version} • not affiliated with Spotify"
-msgstr "Spotifast {version} • не пов’язано зі Spotify"
+msgid "Riff {version} • not affiliated with Spotify"
+msgstr "Riff {version} • не пов’язано зі Spotify"
 
 #: src/ui/login.rs:170
 msgid ""
@@ -3639,11 +3639,11 @@ msgstr ""
 
 #: src/ui/login.rs:182
 msgid ""
-"Spotify no longer accepts the shared sign-in Spotifast used before. Register "
-"Spotifast to keep listening."
+"Spotify no longer accepts the shared sign-in Riff used before. Register "
+"Riff to keep listening."
 msgstr ""
-"Spotify більше не приймає спільний вхід, який Spotifast використовував "
-"раніше. Зареєструйте Spotifast, щоб слухати далі."
+"Spotify більше не приймає спільний вхід, який Riff використовував "
+"раніше. Зареєструйте Riff, щоб слухати далі."
 
 #: src/ui/login.rs:219
 msgid "A native Spotify client."
@@ -3672,15 +3672,15 @@ msgstr "Увійти через Spotify"
 
 #: src/ui/login.rs:321
 msgid ""
-"Sign in through your browser. Spotifast never sees your password. Local "
+"Sign in through your browser. Riff never sees your password. Local "
 "playback needs Spotify Premium."
 msgstr ""
-"Вхід виконується через браузер. Spotifast ніколи не бачить ваш пароль. Для "
+"Вхід виконується через браузер. Riff ніколи не бачить ваш пароль. Для "
 "локального відтворення потрібен Spotify Premium."
 
 #: src/ui/login.rs:330
-msgid "How to register Spotifast"
-msgstr "Як зареєструвати Spotifast"
+msgid "How to register Riff"
+msgstr "Як зареєструвати Riff"
 
 #: src/ui/login.rs:354
 msgid "Proxy Settings"
@@ -3696,10 +3696,10 @@ msgstr ""
 
 #: src/ui/login.rs:464
 msgid ""
-"Spotify asks you to register Spotifast once, on an account with Premium. It "
+"Spotify asks you to register Riff once, on an account with Premium. It "
 "takes about two minutes and gives you a Client ID."
 msgstr ""
-"Spotify просить один раз зареєструвати Spotifast в обліковому записі з "
+"Spotify просить один раз зареєструвати Riff в обліковому записі з "
 "Premium. Це займе близько двох хвилин, і ви отримаєте Client ID."
 
 #: src/ui/login.rs:474
@@ -3731,11 +3731,11 @@ msgstr "Spotify повільно працює через спільний вхі
 
 #: src/ui/mod.rs:463
 msgid ""
-"Spotifast no longer offers the shared sign-in, and Spotify can stop "
-"accepting it at any time. Register Spotifast and you won't have to wait."
+"Riff no longer offers the shared sign-in, and Spotify can stop "
+"accepting it at any time. Register Riff and you won't have to wait."
 msgstr ""
-"Spotifast більше не пропонує спільний вхід, а Spotify може будь-коли "
-"перестати його приймати. Зареєструйте Spotifast, і чекати не доведеться."
+"Riff більше не пропонує спільний вхід, а Spotify може будь-коли "
+"перестати його приймати. Зареєструйте Riff, і чекати не доведеться."
 
 #. Translators: a button that opens a page explaining why
 #. the banner it sits in appeared.
@@ -3745,11 +3745,11 @@ msgstr "Чому?"
 
 #: src/ui/mod.rs:497
 msgid ""
-"Spotify refused the key that unlocks the audio. Spotifast can't fix that, "
+"Spotify refused the key that unlocks the audio. Riff can't fix that, "
 "but it sometimes clears up on its own. You can still play on your phone or "
 "another Spotify device."
 msgstr ""
-"Spotify відмовив у ключі, який відмикає звук. Spotifast не може це "
+"Spotify відмовив у ключі, який відмикає звук. Riff не може це "
 "виправити, але іноді це минає само. Ви й далі можете слухати на телефоні чи "
 "іншому пристрої Spotify."
 
@@ -4009,9 +4009,9 @@ msgstr "Що хочете послухати?"
 
 #: src/ui/topbar.rs:649
 msgid ""
-"Spotifast is offline. Reconnecting automatically when connection returns."
+"Riff is offline. Reconnecting automatically when connection returns."
 msgstr ""
-"Spotifast не в мережі. Підключення відновиться автоматично, коли мережа "
+"Riff не в мережі. Підключення відновиться автоматично, коли мережа "
 "стане доступною."
 
 #: src/ui/topbar.rs:679
@@ -4045,8 +4045,8 @@ msgid "Version {version} is available."
 msgstr "Доступна версія {version}."
 
 #: src/ui/update.rs:21
-msgid "Update Spotifast"
-msgstr "Оновити Spotifast"
+msgid "Update Riff"
+msgstr "Оновити Riff"
 
 #: src/ui/update.rs:53
 msgid "Close update"
@@ -4061,16 +4061,16 @@ msgid "Ready to install"
 msgstr "Готово до встановлення"
 
 #: src/ui/update.rs:118
-msgid "Music playing on this computer will stop when Spotifast restarts."
+msgid "Music playing on this computer will stop when Riff restarts."
 msgstr ""
-"Музика, що відтворюється на цьому комп’ютері, зупиниться, коли Spotifast "
+"Музика, що відтворюється на цьому комп’ютері, зупиниться, коли Riff "
 "перезапуститься."
 
 #: src/ui/update.rs:131
-msgid "If you don't restart now, it installs the next time Spotifast starts."
+msgid "If you don't restart now, it installs the next time Riff starts."
 msgstr ""
 "Якщо не перезапустити зараз, оновлення встановиться під час наступного "
-"запуску Spotifast."
+"запуску Riff."
 
 #: src/ui/update.rs:139
 msgid "Restart to update"
@@ -4114,19 +4114,19 @@ msgstr "Встановлено з AUR. Оновіть цією командою:
 #: src/ui/update.rs:291
 msgid ""
 "Installed from the Fedora COPR, which no longer gets new versions. Move to "
-"Spotifast's package repository with this command:"
+"Riff's package repository with this command:"
 msgstr ""
 "Встановлено з Fedora COPR, куди нові версії більше не надходять. Перейдіть "
-"на репозиторій пакетів Spotifast цією командою:"
+"на репозиторій пакетів Riff цією командою:"
 
 #. Translators: a command to copy follows.
 #: src/ui/update.rs:298
 msgid ""
-"Installed from a downloaded package. Add Spotifast's package repository, "
+"Installed from a downloaded package. Add Riff's package repository, "
 "which updates it with the rest of your system, with this command:"
 msgstr ""
 "Встановлено із завантаженого пакета. Додайте цією командою репозиторій "
-"пакетів Spotifast, і він оновлюватиметься разом з рештою системи:"
+"пакетів Riff, і він оновлюватиметься разом з рештою системи:"
 
 #. Translators: a command to copy follows.
 #: src/ui/update.rs:303
@@ -4440,8 +4440,8 @@ msgstr ""
 "вашого робочого середовища."
 
 #: src/window.rs:31
-msgid "Spotifast cannot open its window"
-msgstr "Spotifast не може відкрити своє вікно"
+msgid "Riff cannot open its window"
+msgstr "Riff не може відкрити своє вікно"
 
 #: src/window.rs:34
 msgid "Open page"
@@ -4449,24 +4449,24 @@ msgstr "Відкрити сторінку"
 
 #: src/window.rs:51
 msgid ""
-"On Windows on ARM, the OpenGL that Spotifast draws with comes from "
+"On Windows on ARM, the OpenGL that Riff draws with comes from "
 "Microsoft's OpenCL, OpenGL & Vulkan Compatibility Pack. Open its Microsoft "
 "Store page to install or repair it?"
 msgstr ""
-"У Windows на ARM Spotifast використовує OpenGL із пакета Microsoft OpenCL, "
+"У Windows на ARM Riff використовує OpenGL із пакета Microsoft OpenCL, "
 "OpenGL & Vulkan Compatibility Pack. Відкрити його сторінку в Microsoft "
 "Store, щоб установити або відновити пакет?"
 
 #. Translators: Keep {url} exactly as written. It becomes the address
-#. of the Spotifast download page.
+#. of the Riff download page.
 #: src/window.rs:58
 #, rust-format
 msgid ""
-"Spotifast needs a graphics driver with OpenGL 2.0 or newer, and this PC or "
+"Riff needs a graphics driver with OpenGL 2.0 or newer, and this PC or "
 "virtual machine does not provide one. Install the graphics driver, or turn "
 "on GPU acceleration for the virtual machine. Open {url} to read more?"
 msgstr ""
-"Spotifast потрібен графічний драйвер з OpenGL 2.0 або новішим, а цей "
+"Riff потрібен графічний драйвер з OpenGL 2.0 або новішим, а цей "
 "комп’ютер чи ця віртуальна машина його не надає. Установіть графічний "
 "драйвер або увімкніть GPU-прискорення для віртуальної машини. Відкрити "
 "{url}, щоб дізнатися більше?"

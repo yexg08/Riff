@@ -22,7 +22,7 @@ use std::collections::VecDeque;
 use std::path::PathBuf;
 
 use image::{Rgba, RgbaImage};
-use spotifast::skin::zip;
+use riff::skin::zip;
 
 /// How one skin differs from the other.
 struct Design {

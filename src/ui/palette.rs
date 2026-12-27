@@ -604,8 +604,7 @@ mod tests {
     use crate::settings::Settings;
 
     fn app(name: &str) -> App {
-        let root =
-            std::env::temp_dir().join(format!("spotifast-palette-{name}-{}", std::process::id()));
+        let root = std::env::temp_dir().join(format!("riff-palette-{name}-{}", std::process::id()));
         let mut app = App::new(
             &crate::backend::Waker::default(),
             AppDirs {
@@ -781,9 +780,9 @@ mod tests {
         let mut app = App::new(
             &waker,
             AppDirs {
-                config: std::env::temp_dir().join(format!("spotifast-palette-{name}-c")),
-                state: std::env::temp_dir().join(format!("spotifast-palette-{name}-s")),
-                cache: std::env::temp_dir().join(format!("spotifast-palette-{name}-a")),
+                config: std::env::temp_dir().join(format!("riff-palette-{name}-c")),
+                state: std::env::temp_dir().join(format!("riff-palette-{name}-s")),
+                cache: std::env::temp_dir().join(format!("riff-palette-{name}-a")),
             },
             Settings::default(),
             AppOptions {

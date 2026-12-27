@@ -22,17 +22,17 @@ use crate::model::*;
 fn image(seed: u32) -> Vec<Image> {
     vec![
         Image {
-            url: format!("https://picsum.photos/seed/spotifast{seed}/640/640"),
+            url: format!("https://picsum.photos/seed/riff{seed}/640/640"),
             width: Some(640),
             height: Some(640),
         },
         Image {
-            url: format!("https://picsum.photos/seed/spotifast{seed}/300/300"),
+            url: format!("https://picsum.photos/seed/riff{seed}/300/300"),
             width: Some(300),
             height: Some(300),
         },
         Image {
-            url: format!("https://picsum.photos/seed/spotifast{seed}/64/64"),
+            url: format!("https://picsum.photos/seed/riff{seed}/64/64"),
             width: Some(64),
             height: Some(64),
         },
@@ -731,7 +731,7 @@ pub fn populate(app: &mut App) {
     app.devices = vec![
         Device {
             id: Some("local-demo".into()),
-            name: "Spotifast".into(),
+            name: "Riff".into(),
             is_active: false,
             is_restricted: false,
             volume_percent: Some(70),
@@ -1287,7 +1287,7 @@ pub fn apply_flags(app: &mut App, page: Option<&str>, show: Option<&str>) {
                         total: 14_000_000,
                     },
                     "soloist-pairing" => Status::Pairing {
-                        name: "Spotifast Soloist (12345678)".into(),
+                        name: "Riff Soloist (12345678)".into(),
                         version: "1.3.10".into(),
                     },
                     "soloist-ready" | "soloist-playing" | "soloist-verifying" => {
@@ -1296,7 +1296,7 @@ pub fn apply_flags(app: &mut App, page: Option<&str>, show: Option<&str>) {
                         if surface == "soloist-playing" {
                             let device = Device {
                                 id: app.soloist_device_id.clone(),
-                                name: "Spotifast Soloist (12345678)".into(),
+                                name: "Riff Soloist (12345678)".into(),
                                 kind: "speaker".into(),
                                 is_active: true,
                                 volume_percent: Some(62),
@@ -1313,7 +1313,7 @@ pub fn apply_flags(app: &mut App, page: Option<&str>, show: Option<&str>) {
                             }
                         }
                         Status::Ready {
-                            name: "Spotifast Soloist (12345678)".into(),
+                            name: "Riff Soloist (12345678)".into(),
                             version: "1.3.10".into(),
                             expires: crate::soloist::install::now()
                                 + 75 * crate::soloist::install::DAY,
@@ -1628,7 +1628,7 @@ pub fn apply_flags(app: &mut App, page: Option<&str>, show: Option<&str>) {
             // The update window with a download ready to install.
             "update-ready" => {
                 let installation = crate::updates::Installation {
-                    executable: "/opt/spotifast/spotifast".into(),
+                    executable: "/opt/riff/riff".into(),
                     kind: crate::updates::Kind::Portable,
                 };
                 app.update = Some(crate::updates::Release {
@@ -1647,7 +1647,7 @@ pub fn apply_flags(app: &mut App, page: Option<&str>, show: Option<&str>) {
                 app.winamp.demo_settings_filter = Some("Update automatically".into());
             }
             // The update window of a copy that can't update itself, for
-            // each way Spotifast is installed.
+            // each way Riff is installed.
             "update-aur" | "update-homebrew" | "update-apt" | "update-copr" | "update-nixos"
             | "update-deb" | "update-flatpak" | "update-appimage" => {
                 use crate::updates::{Manager, Notice, Origin, Route};
@@ -1662,14 +1662,14 @@ pub fn apply_flags(app: &mut App, page: Option<&str>, show: Option<&str>) {
                     command: command.map(str::to_owned),
                 };
                 let route = match surface {
-                    "update-aur" => Some(managed(Manager::Aur, Some("yay -Syu spotifast-bin"))),
+                    "update-aur" => Some(managed(Manager::Aur, Some("yay -Syu riff-bin"))),
                     "update-homebrew" => Some(managed(
                         Manager::HomebrewCask,
-                        Some("brew upgrade --cask spotifast"),
+                        Some("brew upgrade --cask riff"),
                     )),
                     "update-apt" => Some(managed(
                         Manager::Apt,
-                        Some("sudo apt update && sudo apt install --only-upgrade spotifast"),
+                        Some("sudo apt update && sudo apt install --only-upgrade riff"),
                     )),
                     "update-copr" => Some(Route::Repository { from: Origin::Copr }),
                     "update-nixos" => Some(managed(Manager::Nix, None)),
@@ -1677,10 +1677,9 @@ pub fn apply_flags(app: &mut App, page: Option<&str>, show: Option<&str>) {
                         from: Origin::Download,
                     }),
                     "update-flatpak" => Some(Route::FlatpakBundle {
-                        download: file("spotifast-v0.18.0-x86_64.flatpak"),
-                        command:
-                            "flatpak install --user ~/Downloads/spotifast-v0.18.0-x86_64.flatpak"
-                                .into(),
+                        download: file("riff-v0.18.0-x86_64.flatpak"),
+                        command: "flatpak install --user ~/Downloads/riff-v0.18.0-x86_64.flatpak"
+                            .into(),
                     }),
                     _ => None,
                 };
@@ -2164,8 +2163,7 @@ mod tests {
     use std::sync::Arc;
 
     fn accessible_app(name: &str) -> (egui::Context, App) {
-        let root =
-            std::env::temp_dir().join(format!("spotifast-a11y-{name}-{}", std::process::id()));
+        let root = std::env::temp_dir().join(format!("riff-a11y-{name}-{}", std::process::id()));
         let ctx = egui::Context::default();
         ctx.enable_accesskit();
         let waker = crate::backend::Waker::default();
@@ -2549,7 +2547,7 @@ mod tests {
         use egui::accesskit::Role;
         // fastframe-ui names its menu rows menu items, its checked menu
         // rows menu item check boxes and its switches switches, where
-        // Spotifast's own widgets said button and check box.
+        // Riff's own widgets said button and check box.
         let same = |found: Role| {
             found == role
                 || (role == Role::Button
@@ -4373,7 +4371,7 @@ mod tests {
             let button = accessible_node(
                 &tree,
                 if setup {
-                    "Register Spotifast"
+                    "Register Riff"
                 } else {
                     "Close banner"
                 },
@@ -4459,11 +4457,7 @@ mod tests {
             let tree = accessible_frame(&ctx, &mut app, vec![]);
             let button = accessible_node(
                 &tree,
-                if setup {
-                    "Register Spotifast"
-                } else {
-                    "Not now"
-                },
+                if setup { "Register Riff" } else { "Not now" },
                 Role::Button,
             );
             accessible_frame(
@@ -4515,7 +4509,7 @@ mod tests {
             published_at: None,
         });
         let installation = Installation {
-            executable: std::path::PathBuf::from("/test/spotifast"),
+            executable: std::path::PathBuf::from("/test/riff"),
             kind: Kind::Portable,
         };
         app.update_support = Some(Ok(installation.clone()));
@@ -4817,7 +4811,7 @@ mod tests {
         app.dialog = Some(Dialog::PersonalAppIntro);
         accessible_frame(&ctx, &mut app, vec![]);
         let tree = accessible_frame(&ctx, &mut app, vec![]);
-        let setup = accessible_node(&tree, "Register Spotifast", Role::Button);
+        let setup = accessible_node(&tree, "Register Riff", Role::Button);
         accessible_frame(
             &ctx,
             &mut app,
@@ -4935,7 +4929,7 @@ mod tests {
     #[test]
     fn placing_a_demo_skin_never_writes_through_a_link_or_onto_its_source() {
         use std::os::unix::fs::symlink;
-        let root = std::env::temp_dir().join(format!("spotifast-demo-skin-{}", std::process::id()));
+        let root = std::env::temp_dir().join(format!("riff-demo-skin-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&root);
         let real = root.join("real");
         std::fs::create_dir_all(&real).unwrap();
@@ -5128,13 +5122,13 @@ mod tests {
 
         app.settings.web_client_id = None;
         app.web_app = None;
-        let text = settings_text(&ctx, &mut app, "Spotifast registered");
+        let text = settings_text(&ctx, &mut app, "Riff registered");
         assert!(!text.iter().any(|text| text == "Account"));
         assert!(text.iter().any(|text| text.starts_with("No settings for")));
         app.settings.web_client_id = Some("test-client".into());
         app.web_app = Some("test-client".into());
-        let text = settings_text(&ctx, &mut app, "Spotifast registered");
-        assert!(text.iter().any(|text| text == "Spotifast registered"));
+        let text = settings_text(&ctx, &mut app, "Riff registered");
+        assert!(text.iter().any(|text| text == "Riff registered"));
         app.backend.shutdown();
     }
 
@@ -5144,17 +5138,17 @@ mod tests {
         app.settings.web_client_id = None;
         app.web_app = None;
         let text = settings_text(&ctx, &mut app, "Account");
-        assert!(text.iter().any(|text| text == "Register Spotifast"));
+        assert!(text.iter().any(|text| text == "Register Riff"));
 
         app.settings.web_client_id = Some("test-client".into());
         let text = settings_text(&ctx, &mut app, "Account");
-        assert!(text.iter().any(|text| text == "Register Spotifast"));
+        assert!(text.iter().any(|text| text == "Register Riff"));
         assert!(text.iter().any(|text| text == "Authorize your Client ID"));
 
         app.web_app = Some("test-client".into());
         let text = settings_text(&ctx, &mut app, "Account");
-        assert!(text.iter().any(|text| text == "Spotifast registered"));
-        assert!(!text.iter().any(|text| text == "Register Spotifast"));
+        assert!(text.iter().any(|text| text == "Riff registered"));
+        assert!(!text.iter().any(|text| text == "Register Riff"));
         assert!(!text.iter().any(|text| text == "Setup guide"));
         app.backend.shutdown();
     }
@@ -6835,7 +6829,7 @@ mod tests {
         // A closed outer context menu no longer draws its submenu at all.
         draw(&mut app, false, vec![]);
         // Open the menu again (Escape closed it), measured first.
-        egui::Popup::open_id(&ctx, egui::Id::unique("spotifast-test-menu"));
+        egui::Popup::open_id(&ctx, egui::Id::unique("riff-test-menu"));
         draw(&mut app, true, vec![]);
         draw(&mut app, true, vec![]);
         draw(&mut app, true, open());
@@ -8130,7 +8124,7 @@ mod tests {
         let painted = view_frame(&ctx, &mut app, vec![], App::frame_ui);
         let title = sidebar_text(&painted, "Light mode theme");
         assert!(sidebar_text(&painted, "Dark mode theme").top() > title.top());
-        // The picker beside the title shows Spotifast's own Light.
+        // The picker beside the title shows Riff's own Light.
         let picker = painted
             .iter()
             .find(|(text, rect)| {
@@ -9272,7 +9266,7 @@ mod tests {
                             "{:?} is cut off at {size:?} in {state:?}",
                             text.galley.job.text
                         );
-                        if text.galley.job.text == "Spotifast" {
+                        if text.galley.job.text == "Riff" {
                             title = Some(rect);
                         }
                     }
@@ -9316,8 +9310,7 @@ mod tests {
     /// A toast is wide enough to avoid wrapping every word.
     #[test]
     fn a_toast_is_wide_enough_to_read() {
-        let root =
-            std::env::temp_dir().join(format!("spotifast-toast-test-{}", std::process::id()));
+        let root = std::env::temp_dir().join(format!("riff-toast-test-{}", std::process::id()));
         let dirs = AppDirs {
             config: root.join("config"),
             state: root.join("state"),
@@ -9391,8 +9384,7 @@ mod tests {
     /// Done button somewhere past the edge of the screen.
     #[test]
     fn the_shortcuts_dialog_fits_a_small_window() {
-        let root =
-            std::env::temp_dir().join(format!("spotifast-shortcuts-test-{}", std::process::id()));
+        let root = std::env::temp_dir().join(format!("riff-shortcuts-test-{}", std::process::id()));
         let dirs = AppDirs {
             config: root.join("config"),
             state: root.join("state"),
@@ -9507,7 +9499,7 @@ mod tests {
     #[test]
     fn interface_zoom_puts_minus_on_the_left() {
         let root =
-            std::env::temp_dir().join(format!("spotifast-zoom-order-test-{}", std::process::id()));
+            std::env::temp_dir().join(format!("riff-zoom-order-test-{}", std::process::id()));
         let dirs = AppDirs {
             config: root.join("config"),
             state: root.join("state"),
@@ -9588,8 +9580,7 @@ mod tests {
     #[cfg(feature = "milkdrop")]
     #[test]
     fn the_frame_rate_dial_steps_between_its_stops() {
-        let root =
-            std::env::temp_dir().join(format!("spotifast-fps-dial-test-{}", std::process::id()));
+        let root = std::env::temp_dir().join(format!("riff-fps-dial-test-{}", std::process::id()));
         let dirs = AppDirs {
             config: root.join("config"),
             state: root.join("state"),
@@ -9676,7 +9667,7 @@ mod tests {
     #[test]
     fn the_visualizer_dial_knows_the_screen_without_milkdrop() {
         let root =
-            std::env::temp_dir().join(format!("spotifast-screen-dial-test-{}", std::process::id()));
+            std::env::temp_dir().join(format!("riff-screen-dial-test-{}", std::process::id()));
         let dirs = AppDirs {
             config: root.join("config"),
             state: root.join("state"),
@@ -9754,10 +9745,8 @@ mod tests {
     /// Rule: side-panel headers stay on one line at their narrowest width.
     #[test]
     fn the_narrowest_panels_keep_their_headers_on_one_row() {
-        let root = std::env::temp_dir().join(format!(
-            "spotifast-queue-header-test-{}",
-            std::process::id()
-        ));
+        let root =
+            std::env::temp_dir().join(format!("riff-queue-header-test-{}", std::process::id()));
         let dirs = AppDirs {
             config: root.join("config"),
             state: root.join("state"),
@@ -9851,10 +9840,8 @@ mod tests {
     /// With nothing reported, the row is not drawn.
     #[test]
     fn the_queue_names_where_the_song_plays_from() {
-        let root = std::env::temp_dir().join(format!(
-            "spotifast-playing-from-test-{}",
-            std::process::id()
-        ));
+        let root =
+            std::env::temp_dir().join(format!("riff-playing-from-test-{}", std::process::id()));
         let dirs = AppDirs {
             config: root.join("config"),
             state: root.join("state"),
@@ -10128,8 +10115,7 @@ mod tests {
 
     #[test]
     fn fullscreen_lyrics_highlight_preserves_line_layout() {
-        let root =
-            std::env::temp_dir().join(format!("spotifast-lyrics-layout-{}", std::process::id()));
+        let root = std::env::temp_dir().join(format!("riff-lyrics-layout-{}", std::process::id()));
         let ctx = egui::Context::default();
         let waker = crate::backend::Waker::default();
         waker.attach(&ctx);
@@ -10433,16 +10419,16 @@ mod tests {
         // A matching name is not proof that a player belongs to this process.
         app.devices.push(Device {
             id: Some("someone-elses-soloist".into()),
-            name: "Spotifast Soloist (12345678)".into(),
+            name: "Riff Soloist (12345678)".into(),
             kind: "speaker".into(),
             ..Default::default()
         });
         accessible_frame(&ctx, &mut app, vec![]);
         let tree = accessible_frame(&ctx, &mut app, vec![]);
         accessible_node(&tree, "This computer", Role::Button);
-        accessible_node(&tree, "Spotifast Soloist (12345678)", Role::Button);
+        accessible_node(&tree, "Riff Soloist (12345678)", Role::Button);
         assert!(!tree.nodes.iter().any(|(_, n)| n.label().is_some_and(|s| {
-            s.starts_with("Playing on") || s == "Spotifast (this computer)" || s == "Audio output"
+            s.starts_with("Playing on") || s == "Riff (this computer)" || s == "Audio output"
         })));
         assert!(app.targets_own_soloist());
         assert!(
@@ -10463,16 +10449,12 @@ mod tests {
         accessible_frame(&ctx, &mut app, vec![]);
         let tree = accessible_frame(&ctx, &mut app, vec![]);
         assert!(!app.targets_own_soloist());
-        accessible_node(
-            &tree,
-            "Playing on Spotifast Soloist (12345678)",
-            Role::Button,
-        );
+        accessible_node(&tree, "Playing on Riff Soloist (12345678)", Role::Button);
 
         app.apply(Action::SetSoloist(false), &ctx);
         accessible_frame(&ctx, &mut app, vec![]);
         let tree = accessible_frame(&ctx, &mut app, vec![]);
-        accessible_node(&tree, "Spotifast (this computer)", Role::Button);
+        accessible_node(&tree, "Riff (this computer)", Role::Button);
         accessible_node(&tree, "Audio output", Role::Button);
         app.backend.shutdown();
     }
@@ -10673,7 +10655,7 @@ mod tests {
                     };
                     let title = bounds(title);
                     let instruction = bounds(instruction);
-                    let device = bounds("Spotifast Soloist (12345678)");
+                    let device = bounds("Riff Soloist (12345678)");
                     let status = bounds(waiting);
                     let fallback = bounds("Use the built-in player");
                     assert!(title.bottom() < instruction.top());
@@ -10719,7 +10701,7 @@ mod tests {
         let (ctx, mut app) = accessible_app("soloist-long-device");
         app.backend.set_offline(true);
         apply_flags(&mut app, None, Some("soloist-onboarding,soloist-pairing"));
-        let name = "Spotifast Soloist on the living room computer (12345678)";
+        let name = "Riff Soloist on the living room computer (12345678)";
         app.soloist_status = crate::soloist::Status::Pairing {
             name: name.into(),
             version: "test".into(),
@@ -10857,7 +10839,7 @@ mod tests {
         app.backend.shutdown();
     }
 
-    /// While Spotifast restarts the player there is nothing to press.
+    /// While Riff restarts the player there is nothing to press.
     #[cfg(feature = "demo")]
     #[test]
     fn a_reconnecting_soloist_asks_for_nothing() {
@@ -10960,11 +10942,11 @@ mod tests {
                     total: 10,
                 },
                 crate::soloist::Status::Pairing {
-                    name: "Spotifast Soloist (12345678)".into(),
+                    name: "Riff Soloist (12345678)".into(),
                     version: "1.3".into(),
                 },
                 crate::soloist::Status::Ready {
-                    name: "Spotifast Soloist (12345678)".into(),
+                    name: "Riff Soloist (12345678)".into(),
                     version: "1.3".into(),
                     expires: crate::soloist::install::now() + 86400,
                 },
@@ -10979,8 +10961,7 @@ mod tests {
     /// Every page, panel, and dialog lays out without panicking.
     #[test]
     fn every_surface_renders_headless() {
-        let root =
-            std::env::temp_dir().join(format!("spotifast-render-test-{}", std::process::id()));
+        let root = std::env::temp_dir().join(format!("riff-render-test-{}", std::process::id()));
         let dirs = AppDirs {
             config: root.join("config"),
             state: root.join("state"),
@@ -11099,8 +11080,7 @@ mod tests {
     /// library still asks for the next page when the end is near.
     #[test]
     fn a_long_virtual_queue_and_library_still_draw() {
-        let root =
-            std::env::temp_dir().join(format!("spotifast-virtual-long-{}", std::process::id()));
+        let root = std::env::temp_dir().join(format!("riff-virtual-long-{}", std::process::id()));
         let dirs = AppDirs {
             config: root.join("config"),
             state: root.join("state"),
@@ -11166,10 +11146,8 @@ mod tests {
     }
 
     fn drop_songs_on_sidebar(count: usize) {
-        let root = std::env::temp_dir().join(format!(
-            "spotifast-drag-test-{}-{count}",
-            std::process::id()
-        ));
+        let root =
+            std::env::temp_dir().join(format!("riff-drag-test-{}-{count}", std::process::id()));
         let dirs = AppDirs {
             config: root.join("config"),
             state: root.join("state"),
@@ -11668,10 +11646,8 @@ mod tests {
     /// receives when a table song is dragged.
     #[test]
     fn dragging_the_now_playing_song_supplies_a_playlist_row() {
-        let root = std::env::temp_dir().join(format!(
-            "spotifast-now-playing-drag-test-{}",
-            std::process::id()
-        ));
+        let root =
+            std::env::temp_dir().join(format!("riff-now-playing-drag-test-{}", std::process::id()));
         let dirs = AppDirs {
             config: root.join("config"),
             state: root.join("state"),
@@ -12182,7 +12158,7 @@ mod tests {
         app.backend.shutdown();
     }
 
-    /// "Next up" plays from the current context, not from a list Spotifast
+    /// "Next up" plays from the current context, not from a list Riff
     /// can rewrite, so it is never a drop target: dropping a queued row on
     /// it must not move or insert anything, even though the row sits inside
     /// the same scrollable list as "Playing next".
@@ -12958,8 +12934,7 @@ mod tests {
     /// its automatic order.
     #[test]
     fn dragging_within_the_pinned_block_reorders_it() {
-        let root =
-            std::env::temp_dir().join(format!("spotifast-reorder-test-{}", std::process::id()));
+        let root = std::env::temp_dir().join(format!("riff-reorder-test-{}", std::process::id()));
         let dirs = AppDirs {
             config: root.join("config"),
             state: root.join("state"),
@@ -13037,8 +13012,7 @@ mod tests {
     /// Reordering unpinned playlists creates a custom sidebar order.
     #[test]
     fn dropping_between_unpinned_playlists_creates_the_custom_order() {
-        let root =
-            std::env::temp_dir().join(format!("spotifast-unpinned-test-{}", std::process::id()));
+        let root = std::env::temp_dir().join(format!("riff-unpinned-test-{}", std::process::id()));
         let dirs = AppDirs {
             config: root.join("config"),
             state: root.join("state"),
@@ -13841,7 +13815,7 @@ mod tests {
     /// before asking the server.
     #[test]
     fn dragging_a_row_within_a_playlist_reorders_it() {
-        let root = std::env::temp_dir().join(format!("spotifast-move-test-{}", std::process::id()));
+        let root = std::env::temp_dir().join(format!("riff-move-test-{}", std::process::id()));
         let dirs = AppDirs {
             config: root.join("config"),
             state: root.join("state"),
@@ -14188,7 +14162,7 @@ mod tests {
             editable_playlist: None,
         };
         // The click closed the menu: open it again, measured first.
-        egui::Popup::open_id(&ctx, egui::Id::unique("spotifast-test-menu"));
+        egui::Popup::open_id(&ctx, egui::Id::unique("riff-test-menu"));
         paint(&ctx, &mut app, &item, &readonly, vec![]);
         let painted = paint(&ctx, &mut app, &item, &readonly, vec![]);
         assert!(
@@ -14278,7 +14252,7 @@ mod tests {
     #[test]
     fn clicking_search_in_library_shelf_focuses_search_field() {
         let root = std::env::temp_dir().join(format!(
-            "spotifast-sidebar-search-focus-test-{}",
+            "riff-sidebar-search-focus-test-{}",
             std::process::id()
         ));
         let dirs = AppDirs {
@@ -14385,7 +14359,7 @@ mod tests {
                     Some("Update ready"),
                     DownloadState::Ready(Box::new(Prepared::sample(
                         Installation {
-                            executable: "/test/spotifast".into(),
+                            executable: "/test/riff".into(),
                             kind: Kind::Portable,
                         },
                         "9.9.9",

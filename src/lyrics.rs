@@ -1,7 +1,7 @@
 //! Lyrics for the playing track, from Spotify, a local file or LRCLIB.
 //!
 //! [LRCLIB](https://lrclib.net) provides plain and LRC-synced lyrics without an
-//! account or key. Spotifast tries Spotify's transcription first when the
+//! account or key. Riff tries Spotify's transcription first when the
 //! playback session is signed in, then LRCLIB.
 //!
 //! Matching starts with an exact lookup, then ranks search results. Track
@@ -978,8 +978,7 @@ mod tests {
             answer("[]"),
         ])
         .await;
-        let root =
-            std::env::temp_dir().join(format!("spotifast-lyrics-miss-{}", std::process::id()));
+        let root = std::env::temp_dir().join(format!("riff-lyrics-miss-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&root);
         let http = crate::http::plain_builder().no_proxy().build().unwrap();
         assert!(
@@ -998,8 +997,7 @@ mod tests {
     #[tokio::test]
     async fn outages_keep_old_lyrics_without_renewing_their_cache_or_reusing_old_misses() {
         let http = crate::http::plain_builder().no_proxy().build().unwrap();
-        let root =
-            std::env::temp_dir().join(format!("spotifast-lyrics-stale-{}", std::process::id()));
+        let root = std::env::temp_dir().join(format!("riff-lyrics-stale-{}", std::process::id()));
         let path = root.join(format!("{}.json", cache_key(&outage_query())));
         for found in [from_text("[00:01.00] A test line"), None] {
             write_cache(&path, &found);
@@ -1040,8 +1038,7 @@ mod tests {
     #[tokio::test]
     async fn a_miss_is_asked_again_after_a_week() {
         let http = crate::http::plain_builder().no_proxy().build().unwrap();
-        let root =
-            std::env::temp_dir().join(format!("spotifast-lyrics-week-{}", std::process::id()));
+        let root = std::env::temp_dir().join(format!("riff-lyrics-week-{}", std::process::id()));
         let path = root.join(format!("{}.json", cache_key(&outage_query())));
         let eight_days = std::time::SystemTime::now() - Duration::from_secs(60 * 60 * 24 * 8);
         let age = |path: &Path| {
@@ -1322,8 +1319,7 @@ mod tests {
 
     #[test]
     fn cache_entries_from_another_shape_are_read_again() {
-        let root =
-            std::env::temp_dir().join(format!("spotifast-lyrics-shape-{}", std::process::id()));
+        let root = std::env::temp_dir().join(format!("riff-lyrics-shape-{}", std::process::id()));
         let path = root.join("old.json");
         std::fs::create_dir_all(&root).unwrap();
         std::fs::write(

@@ -1,22 +1,22 @@
 [package]
-name = "spotifast"
-default-run = "spotifast"
+name = "riff"
+default-run = "riff"
 version = "0.19.0"
 edition = "2024"
 rust-version = "1.98"
 license = "MIT"
 description = "A native Spotify client"
-repository = "https://github.com/crmne/spotifast"
+repository = "https://github.com/yexg08/Riff"
 keywords = ["spotify", "music", "egui", "librespot", "player"]
 categories = ["multimedia::audio"]
 
 [lib]
-name = "spotifast"
+name = "riff"
 path = "src/lib.rs"
 
 [[bin]]
-name = "spotifast"
-path = "src/spotifast.rs"
+name = "riff"
+path = "src/riff.rs"
 
 [dependencies]
 anyhow = "1"

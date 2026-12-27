@@ -85,7 +85,7 @@ pub fn apply(ctx: &egui::Context, reduced: bool) {
 }
 
 fn reduced_id() -> egui::Id {
-    egui::Id::unique("spotifast-reduced-motion")
+    egui::Id::unique("riff-reduced-motion")
 }
 
 /// Whether less motion is asked for, as last applied to `ctx`.

@@ -1,14 +1,14 @@
-# Traditional Chinese translation of the Spotifast navigation pilot.
-# Distributed under the same MIT license as Spotifast.
+# Traditional Chinese translation of the Riff navigation pilot.
+# Distributed under the same MIT license as Riff.
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Spotifast\n"
+"Project-Id-Version: Riff\n"
 "Report-Msgid-Bugs-To: https://github.com/crmne/spotifast/issues/new?"
 "template=translation.yml\n"
 "POT-Creation-Date: 2026-12-24 14:15+0100\n"
 "PO-Revision-Date: 2026-09-09 13:30+0000\n"
-"Last-Translator: Spotifast contributors\n"
+"Last-Translator: Riff contributors\n"
 "Language-Team: Traditional Chinese\n"
 "Language: zh_TW\n"
 "MIME-Version: 1.0\n"
@@ -305,8 +305,8 @@ msgid "Mute"
 msgstr "靜音"
 
 #: src/ui/player_bar.rs:1097
-msgid "This device's volume can't be changed from Spotifast"
-msgstr "無法從 Spotifast 變更此裝置的音量"
+msgid "This device's volume can't be changed from Riff"
+msgstr "無法從 Riff 變更此裝置的音量"
 
 #: src/ui/player_bar.rs:1117 src/ui/devices.rs:400
 msgid "Connect to a device"
@@ -455,8 +455,8 @@ msgstr "目前處於離線狀態"
 #: src/ui/collection.rs:3626 src/ui/collection.rs:3652
 #: src/ui/collection.rs:3955 src/ui/home.rs:34 src/ui/library.rs:278
 #: src/ui/show.rs:69 src/ui/show.rs:115 src/ui/show.rs:145
-msgid "Spotifast will reconnect automatically when your connection returns."
-msgstr "連線恢復後，Spotifast 將自動重新連線。"
+msgid "Riff will reconnect automatically when your connection returns."
+msgstr "連線恢復後，Riff 將自動重新連線。"
 
 #. Translators: Keep {error} unchanged. It is the original failure detail.
 #: src/ui/lyrics.rs:496 src/ui/lyrics.rs:820 src/ui/lyrics.rs:1310
@@ -751,8 +751,8 @@ msgid "Restoring proxy settings"
 msgstr "正在還原 Proxy 設定"
 
 #: src/app.rs:2251
-msgid "Couldn't change how Spotifast starts with your computer."
-msgstr "無法變更 Spotifast 隨電腦啟動的方式。"
+msgid "Couldn't change how Riff starts with your computer."
+msgstr "無法變更 Riff 隨電腦啟動的方式。"
 
 #: src/app.rs:2590 src/ui/soloist.rs:894
 msgid "Starting Soloist…"
@@ -777,7 +777,7 @@ msgstr "正在連線至 Spotify…"
 msgid "Cleared {size} of audio"
 msgstr "已清除 {size} 的音訊快取"
 
-#. Translators: Files in the audio cache that Spotifast did not put there, such as .DS_Store. They were not deleted.
+#. Translators: Files in the audio cache that Riff did not put there, such as .DS_Store. They were not deleted.
 #: src/app.rs:3629
 #, rust-format
 msgid "{count} unrecognized file was left in place."
@@ -815,12 +815,12 @@ msgstr "{error}原始設定檔保持不變，變更的偏好設定尚未儲存�
 #. Translators: {version} is a version number such as 1.4.0.
 #: src/app.rs:3966
 #, rust-format
-msgid "Spotifast {version} is available"
-msgstr "Spotifast {version} 現已推出"
+msgid "Riff {version} is available"
+msgstr "Riff {version} 現已推出"
 
 #: src/app.rs:3977
-msgid "Spotifast is up to date"
-msgstr "Spotifast 已是最新版本"
+msgid "Riff is up to date"
+msgstr "Riff 已是最新版本"
 
 #. Translators: {error} is an error message.
 #: src/app.rs:3985
@@ -836,27 +836,27 @@ msgstr "Soloist 無法下載新版本。明天會重試，目前版本仍保留�
 
 #: src/app.rs:4070
 msgid ""
-"Spotify's new Soloist build kept crashing on this computer, so Spotifast "
+"Spotify's new Soloist build kept crashing on this computer, so Riff "
 "went back to the previous one."
 msgstr ""
-"Spotify 新的 Soloist 版本在這台電腦上反覆當機，因此 Spotifast 已改回先前的版"
+"Spotify 新的 Soloist 版本在這台電腦上反覆當機，因此 Riff 已改回先前的版"
 "本。"
 
 #: src/app.rs:4081
 msgid ""
-"Soloist will use this key until Spotifast quits, but can't save it: no "
+"Soloist will use this key until Riff quits, but can't save it: no "
 "Secret portal backend answered. Enable one, such as GNOME Keyring or "
 "KWallet, to keep the key."
 msgstr ""
-"在結束 Spotifast 之前，Soloist 會使用此金鑰，但無法儲存它：沒有 Secret 入口後"
+"在結束 Riff 之前，Soloist 會使用此金鑰，但無法儲存它：沒有 Secret 入口後"
 "端回應。請啟用一個後端（例如 GNOME Keyring 或 KWallet）以保留金鑰。"
 
 #: src/app.rs:4083
 msgid ""
-"Soloist will use this key until Spotifast quits, but can't save it: the "
+"Soloist will use this key until Riff quits, but can't save it: the "
 "system credential store is unavailable. Unlock or enable it to keep the key."
 msgstr ""
-"在結束 Spotifast 之前，Soloist 會使用此金鑰，但無法儲存它：系統憑證儲存區無法"
+"在結束 Riff 之前，Soloist 會使用此金鑰，但無法儲存它：系統憑證儲存區無法"
 "使用。請解鎖或啟用它以保留金鑰。"
 
 #: src/app.rs:4377
@@ -1081,8 +1081,8 @@ msgid "This song's album is not on Spotify"
 msgstr "這首歌曲所屬的專輯不在 Spotify 上"
 
 #: src/app.rs:12010
-msgid "Spotifast cannot open this kind of Spotify link"
-msgstr "Spotifast 無法開啟這類 Spotify 連結"
+msgid "Riff cannot open this kind of Spotify link"
+msgstr "Riff 無法開啟這類 Spotify 連結"
 
 #: src/app.rs:12036 src/app.rs:14437 src/app.rs:14455 src/app.rs:14464
 #: src/app.rs:14520 src/app.rs:14580 src/app.rs:14593 src/app.rs:14602
@@ -1393,28 +1393,28 @@ msgstr "Spotify 註冊"
 
 #: src/ui/settings.rs:545
 msgid ""
-"You're still on the shared sign-in Spotifast used before, which Spotify can "
-"stop accepting at any time. Register Spotifast to keep listening."
+"You're still on the shared sign-in Riff used before, which Spotify can "
+"stop accepting at any time. Register Riff to keep listening."
 msgstr ""
-"你仍在使用 Spotifast 以前使用的共用登入，Spotify 隨時可能停止接受它。請註冊 "
-"Spotifast 以繼續收聽。"
+"你仍在使用 Riff 以前使用的共用登入，Spotify 隨時可能停止接受它。請註冊 "
+"Riff 以繼續收聽。"
 
 #: src/ui/settings.rs:550
-msgid "Spotifast connects with the Client ID you registered with Spotify."
-msgstr "Spotifast 使用你在 Spotify 註冊的 Client ID 連線。"
+msgid "Riff connects with the Client ID you registered with Spotify."
+msgstr "Riff 使用你在 Spotify 註冊的 Client ID 連線。"
 
 #: src/ui/settings.rs:555 src/ui/dialogs.rs:62 src/ui/login.rs:456
 #: src/ui/mod.rs:468
-msgid "Register Spotifast"
-msgstr "註冊 Spotifast"
+msgid "Register Riff"
+msgstr "註冊 Riff"
 
 #: src/ui/settings.rs:558
 msgid "It takes about two minutes in Spotify's developer dashboard."
 msgstr "在 Spotify 開發人員資訊主頁中大約需要兩分鐘。"
 
 #: src/ui/settings.rs:563
-msgid "Spotifast registered"
-msgstr "Spotifast 已註冊"
+msgid "Riff registered"
+msgstr "Riff 已註冊"
 
 #: src/ui/settings.rs:567
 msgid ""
@@ -1422,8 +1422,8 @@ msgid ""
 msgstr "受支援的請求使用你的 Client ID。其他請求使用共用登入。"
 
 #: src/ui/settings.rs:572
-msgid "Spotifast uses your Client ID for Spotify's Web API."
-msgstr "Spotifast 將你的 Client ID 用於 Spotify 的 Web API。"
+msgid "Riff uses your Client ID for Spotify's Web API."
+msgstr "Riff 將你的 Client ID 用於 Spotify 的 Web API。"
 
 #: src/ui/settings.rs:578
 msgid "Authorize your Client ID"
@@ -1577,13 +1577,13 @@ msgstr "歌曲之間不插入靜音。"
 
 #: src/ui/settings.rs:806
 msgid ""
-"Spotifast hides to the system tray. Quit from the tray menu or with Ctrl+Q."
-msgstr "Spotifast 會隱藏到系統匣。可從系統匣選單或按 Ctrl+Q 結束。"
+"Riff hides to the system tray. Quit from the tray menu or with Ctrl+Q."
+msgstr "Riff 會隱藏到系統匣。可從系統匣選單或按 Ctrl+Q 結束。"
 
 #: src/ui/settings.rs:811
 msgid ""
-"Spotifast hides to the menu bar. Quit from its menu-bar icon or with Cmd+Q."
-msgstr "Spotifast 會隱藏到選單列。可從選單列圖像或按 Cmd+Q 結束。"
+"Riff hides to the menu bar. Quit from its menu-bar icon or with Cmd+Q."
+msgstr "Riff 會隱藏到選單列。可從選單列圖像或按 Cmd+Q 結束。"
 
 #: src/ui/settings.rs:817
 msgid "Output buffer"
@@ -1617,10 +1617,10 @@ msgstr "本機檔案"
 
 #: src/ui/settings.rs:843
 msgid ""
-"When off, Spotifast lives in the menu bar and leaves Cmd+Tab. Open it from "
+"When off, Riff lives in the menu bar and leaves Cmd+Tab. Open it from "
 "its menu-bar icon."
 msgstr ""
-"關閉後，Spotifast 只會留在選單列，也不會出現在 Cmd+Tab 中。請從選單列圖像打開"
+"關閉後，Riff 只會留在選單列，也不會出現在 Cmd+Tab 中。請從選單列圖像打開"
 "它。"
 
 #: src/ui/settings.rs:849
@@ -1786,8 +1786,8 @@ msgstr ""
 
 #: src/ui/settings.rs:1304
 msgid ""
-"Draw Spotifast's own title bar and window buttons instead of the desktop's."
-msgstr "使用 Spotifast 自己的標題列和視窗按鈕，而不是桌面環境提供的。"
+"Draw Riff's own title bar and window buttons instead of the desktop's."
+msgstr "使用 Riff 自己的標題列和視窗按鈕，而不是桌面環境提供的。"
 
 #: src/ui/settings.rs:1312
 msgid ""
@@ -1991,34 +1991,34 @@ msgstr "預設集"
 #: src/ui/settings.rs:2086
 #, rust-format
 msgid ""
-"None yet in {folder}. Add .milk files here. Spotifast downloads presets when "
+"None yet in {folder}. Add .milk files here. Riff downloads presets when "
 "MilkDrop first opens with an empty folder."
 msgstr ""
 "{folder} 中還沒有預設集。請將 .milk 檔案加入這裡。第一次開啟 MilkDrop 時若資"
-"料夾是空的，Spotifast 會下載預設集。"
+"料夾是空的，Riff 會下載預設集。"
 
 #. Translators: {folder} is the path of the MilkDrop presets folder.
 #: src/ui/settings.rs:2092
 #, rust-format
 msgid ""
-"One preset in {folder}. Add .milk files here. Spotifast downloads presets "
+"One preset in {folder}. Add .milk files here. Riff downloads presets "
 "when MilkDrop first opens with an empty folder."
 msgstr ""
 "{folder} 中有 1 個預設集。請將 .milk 檔案加入這裡。第一次開啟 MilkDrop 時若資"
-"料夾是空的，Spotifast 會下載預設集。"
+"料夾是空的，Riff 會下載預設集。"
 
 #. Translators: {count} is the number of presets, {folder} the path of the MilkDrop presets folder.
 #: src/ui/settings.rs:2098
 #, rust-format
 msgid ""
-"{count} preset in {folder}. Add .milk files here. Spotifast downloads "
+"{count} preset in {folder}. Add .milk files here. Riff downloads "
 "presets when MilkDrop first opens with an empty folder."
 msgid_plural ""
-"{count} presets in {folder}. Add .milk files here. Spotifast downloads "
+"{count} presets in {folder}. Add .milk files here. Riff downloads "
 "presets when MilkDrop first opens with an empty folder."
 msgstr[0] ""
 "{folder} 中有 {count} 個預設集。請將 .milk 檔案加入這裡。第一次開啟 MilkDrop "
-"時若資料夾是空的，Spotifast 會下載預設集。"
+"時若資料夾是空的，Riff 會下載預設集。"
 
 #: src/ui/settings.rs:2107
 msgid "Time per preset"
@@ -2181,8 +2181,8 @@ msgstr "每天檢查一次 GitHub，不會傳送任何個人資料。"
 #: src/ui/settings.rs:2470
 msgid ""
 "Downloads new releases in the background and installs them the next time "
-"Spotifast starts."
-msgstr "在背景下載新版本，並在下次啟動 Spotifast 時安裝。"
+"Riff starts."
+msgstr "在背景下載新版本，並在下次啟動 Riff 時安裝。"
 
 #: src/ui/settings.rs:2504 src/ui/show.rs:42
 msgid "About"
@@ -2238,8 +2238,8 @@ msgid "In the tray"
 msgstr "在系統匣中"
 
 #: src/ui/settings.rs:2651
-msgid "Allow Spotifast in System Settings, General, Login Items."
-msgstr "請在「系統設定」>「一般」>「登入項目」中允許 Spotifast。"
+msgid "Allow Riff in System Settings, General, Login Items."
+msgstr "請在「系統設定」>「一般」>「登入項目」中允許 Riff。"
 
 #: src/ui/settings.rs:2657
 msgid ""
@@ -2256,12 +2256,12 @@ msgstr ""
 "要在系統匣中啟動，需要開啟「關閉視窗後繼續播放音樂」。在此之前會開啟視窗。"
 
 #: src/ui/settings.rs:2668
-msgid "Open Spotifast when you log in, with its window or in the menu bar."
-msgstr "登入時開啟 Spotifast，顯示視窗或留在選單列中。"
+msgid "Open Riff when you log in, with its window or in the menu bar."
+msgstr "登入時開啟 Riff，顯示視窗或留在選單列中。"
 
 #: src/ui/settings.rs:2673
-msgid "Open Spotifast when you log in, with its window or in the tray."
-msgstr "登入時開啟 Spotifast，顯示視窗或留在系統匣中。"
+msgid "Open Riff when you log in, with its window or in the tray."
+msgstr "登入時開啟 Riff，顯示視窗或留在系統匣中。"
 
 #: src/ui/settings.rs:2779
 msgctxt "language"
@@ -2288,17 +2288,17 @@ msgstr "用 Spotify Soloist 聆聽"
 
 #: src/ui/soloist.rs:320
 msgid ""
-"Spotify's own player, running on this computer. Spotifast sets it up and "
+"Spotify's own player, running on this computer. Riff sets it up and "
 "keeps it updated."
-msgstr "Spotify 官方播放器，在這部電腦上執行。Spotifast 負責設定和更新。"
+msgstr "Spotify 官方播放器，在這部電腦上執行。Riff 負責設定和更新。"
 
 #: src/ui/soloist.rs:326
 msgid "Get your personal key from Spotify."
 msgstr "從 Spotify 取得你的個人金鑰。"
 
 #: src/ui/soloist.rs:327
-msgid "Spotifast downloads the player."
-msgstr "Spotifast 下載播放器。"
+msgid "Riff downloads the player."
+msgstr "Riff 下載播放器。"
 
 #: src/ui/soloist.rs:328
 msgid "Choose it once in the Spotify app."
@@ -2322,10 +2322,10 @@ msgstr "取得 Soloist 金鑰"
 
 #: src/ui/soloist.rs:373
 msgid ""
-"Spotify gives each Premium account its own key. Spotifast keeps it in your "
+"Spotify gives each Premium account its own key. Riff keeps it in your "
 "system's credential store."
 msgstr ""
-"Spotify 為每個 Premium 帳戶提供專屬金鑰。Spotifast 會將其儲存在系統的認證存放"
+"Spotify 為每個 Premium 帳戶提供專屬金鑰。Riff 會將其儲存在系統的認證存放"
 "區中。"
 
 #: src/ui/soloist.rs:389
@@ -2476,8 +2476,8 @@ msgid "Soloist needs your key"
 msgstr "Soloist 需要你的金鑰"
 
 #: src/ui/soloist.rs:780 src/ui/soloist.rs:901
-msgid "Spotifast can't find the key you saved."
-msgstr "Spotifast 找不到你儲存的金鑰。"
+msgid "Riff can't find the key you saved."
+msgstr "Riff 找不到你儲存的金鑰。"
 
 #: src/ui/soloist.rs:783 src/ui/soloist.rs:1052
 msgid "Add your key"
@@ -2594,14 +2594,14 @@ msgstr "這看起來不是 Soloist 金鑰。"
 
 #: src/soloist/mod.rs:88
 msgid ""
-"Spotifast couldn't reach your saved key. Unlock the system credential store "
+"Riff couldn't reach your saved key. Unlock the system credential store "
 "and try again."
-msgstr "Spotifast 無法讀取你儲存的金鑰。請解鎖系統的認證存放區後再試一次。"
+msgstr "Riff 無法讀取你儲存的金鑰。請解鎖系統的認證存放區後再試一次。"
 
 #: src/soloist/mod.rs:92
 msgid ""
-"Spotifast couldn't download Soloist. Check your connection and try again."
-msgstr "Spotifast 無法下載 Soloist。請檢查連線後再試一次。"
+"Riff couldn't download Soloist. Check your connection and try again."
+msgstr "Riff 無法下載 Soloist。請檢查連線後再試一次。"
 
 #: src/soloist/mod.rs:96
 msgid ""
@@ -2765,8 +2765,8 @@ msgstr "無法載入 Omarchy 調色盤，將保留上次可用的外觀。詳情
 
 #: src/theme.rs:252
 msgid ""
-"Custom themes could not be loaded. Run spotifast reload-themes to try again."
-msgstr "無法載入自訂主題。請執行 spotifast reload-themes 再試一次。"
+"Custom themes could not be loaded. Run riff reload-themes to try again."
+msgstr "無法載入自訂主題。請執行 riff reload-themes 再試一次。"
 
 #: src/ui/artist.rs:54
 msgid "Popular"
@@ -3010,17 +3010,17 @@ msgid "Play here"
 msgstr "在這裡播放"
 
 #: src/ui/dialogs.rs:56
-msgid "Register Spotifast with Spotify"
-msgstr "向 Spotify 註冊 Spotifast"
+msgid "Register Riff with Spotify"
+msgstr "向 Spotify 註冊 Riff"
 
 #: src/ui/dialogs.rs:58
 msgid ""
-"You're on the shared sign-in Spotifast used before. Spotifast no longer "
-"offers it, and Spotify can stop accepting it at any time. Register Spotifast "
+"You're on the shared sign-in Riff used before. Riff no longer "
+"offers it, and Spotify can stop accepting it at any time. Register Riff "
 "so nothing stops your music. It takes about two minutes."
 msgstr ""
-"你正在使用 Spotifast 以前使用的共用登入。Spotifast 已不再提供它，Spotify 也隨"
-"時可能停止接受它。請註冊 Spotifast，讓音樂不會中斷。大約需要兩分鐘。"
+"你正在使用 Riff 以前使用的共用登入。Riff 已不再提供它，Spotify 也隨"
+"時可能停止接受它。請註冊 Riff，讓音樂不會中斷。大約需要兩分鐘。"
 
 #: src/ui/dialogs.rs:76
 msgid "Delete playlist?"
@@ -3070,9 +3070,9 @@ msgstr "這個帳戶無法在這裡播放音樂"
 #: src/ui/dialogs.rs:235
 msgid ""
 "Playback needs Spotify Premium. Free accounts can browse and search, but "
-"cannot play music through Spotifast."
+"cannot play music through Riff."
 msgstr ""
-"播放需要 Spotify Premium。免費帳戶可以瀏覽和搜尋，但無法透過 Spotifast 播放音"
+"播放需要 Spotify Premium。免費帳戶可以瀏覽和搜尋，但無法透過 Riff 播放音"
 "樂。"
 
 #: src/ui/dialogs.rs:244
@@ -3447,8 +3447,8 @@ msgstr "你追蹤的藝人的新專輯和單曲會顯示在這裡。"
 
 #: src/ui/login.rs:156
 #, rust-format
-msgid "Spotifast {version} • not affiliated with Spotify"
-msgstr "Spotifast {version} • 與 Spotify 無關"
+msgid "Riff {version} • not affiliated with Spotify"
+msgstr "Riff {version} • 與 Spotify 無關"
 
 #: src/ui/login.rs:170
 msgid ""
@@ -3474,10 +3474,10 @@ msgstr ""
 
 #: src/ui/login.rs:182
 msgid ""
-"Spotify no longer accepts the shared sign-in Spotifast used before. Register "
-"Spotifast to keep listening."
+"Spotify no longer accepts the shared sign-in Riff used before. Register "
+"Riff to keep listening."
 msgstr ""
-"Spotify 已不再接受 Spotifast 以前使用的共用登入。請註冊 Spotifast 以繼續收"
+"Spotify 已不再接受 Riff 以前使用的共用登入。請註冊 Riff 以繼續收"
 "聽。"
 
 #: src/ui/login.rs:219
@@ -3507,15 +3507,15 @@ msgstr "使用 Spotify 登入"
 
 #: src/ui/login.rs:321
 msgid ""
-"Sign in through your browser. Spotifast never sees your password. Local "
+"Sign in through your browser. Riff never sees your password. Local "
 "playback needs Spotify Premium."
 msgstr ""
-"透過瀏覽器登入。Spotifast 永遠不會看到你的密碼。本機播放需要 Spotify "
+"透過瀏覽器登入。Riff 永遠不會看到你的密碼。本機播放需要 Spotify "
 "Premium。"
 
 #: src/ui/login.rs:330
-msgid "How to register Spotifast"
-msgstr "如何註冊 Spotifast"
+msgid "How to register Riff"
+msgstr "如何註冊 Riff"
 
 #: src/ui/login.rs:354
 msgid "Proxy Settings"
@@ -3529,10 +3529,10 @@ msgstr "Client ID 由 32 個字母和數字組成。請從 Spotify 開發人員�
 
 #: src/ui/login.rs:464
 msgid ""
-"Spotify asks you to register Spotifast once, on an account with Premium. It "
+"Spotify asks you to register Riff once, on an account with Premium. It "
 "takes about two minutes and gives you a Client ID."
 msgstr ""
-"Spotify 要求你用具有 Premium 的帳戶註冊一次 Spotifast。大約需要兩分鐘，完成後"
+"Spotify 要求你用具有 Premium 的帳戶註冊一次 Riff。大約需要兩分鐘，完成後"
 "你會得到一個 Client ID。"
 
 #: src/ui/login.rs:474
@@ -3562,10 +3562,10 @@ msgstr "Spotify 在共用登入上回應緩慢。"
 
 #: src/ui/mod.rs:463
 msgid ""
-"Spotifast no longer offers the shared sign-in, and Spotify can stop "
-"accepting it at any time. Register Spotifast and you won't have to wait."
+"Riff no longer offers the shared sign-in, and Spotify can stop "
+"accepting it at any time. Register Riff and you won't have to wait."
 msgstr ""
-"Spotifast 已不再提供共用登入，Spotify 也隨時可能停止接受它。註冊 Spotifast，"
+"Riff 已不再提供共用登入，Spotify 也隨時可能停止接受它。註冊 Riff，"
 "就不用再等了。"
 
 #. Translators: a button that opens a page explaining why
@@ -3576,11 +3576,11 @@ msgstr "為什麼？"
 
 #: src/ui/mod.rs:497
 msgid ""
-"Spotify refused the key that unlocks the audio. Spotifast can't fix that, "
+"Spotify refused the key that unlocks the audio. Riff can't fix that, "
 "but it sometimes clears up on its own. You can still play on your phone or "
 "another Spotify device."
 msgstr ""
-"Spotify 拒絕提供解鎖音訊的金鑰。Spotifast 沒辦法解決，但有時過一陣子會自己恢"
+"Spotify 拒絕提供解鎖音訊的金鑰。Riff 沒辦法解決，但有時過一陣子會自己恢"
 "復。你仍然可以在手機或其他 Spotify 裝置上播放。"
 
 #: src/ui/mod.rs:502
@@ -3834,8 +3834,8 @@ msgstr "想播放什麼？"
 
 #: src/ui/topbar.rs:649
 msgid ""
-"Spotifast is offline. Reconnecting automatically when connection returns."
-msgstr "Spotifast 處於離線狀態。連線恢復後將自動重新連線。"
+"Riff is offline. Reconnecting automatically when connection returns."
+msgstr "Riff 處於離線狀態。連線恢復後將自動重新連線。"
 
 #: src/ui/topbar.rs:679
 msgid "MilkDrop visualiser (Ctrl+Shift+K)"
@@ -3868,8 +3868,8 @@ msgid "Version {version} is available."
 msgstr "版本 {version} 現已推出。"
 
 #: src/ui/update.rs:21
-msgid "Update Spotifast"
-msgstr "更新 Spotifast"
+msgid "Update Riff"
+msgstr "更新 Riff"
 
 #: src/ui/update.rs:53
 msgid "Close update"
@@ -3884,12 +3884,12 @@ msgid "Ready to install"
 msgstr "可以安裝"
 
 #: src/ui/update.rs:118
-msgid "Music playing on this computer will stop when Spotifast restarts."
-msgstr "Spotifast 重新啟動時，這台電腦上正在播放的音樂將會停止。"
+msgid "Music playing on this computer will stop when Riff restarts."
+msgstr "Riff 重新啟動時，這台電腦上正在播放的音樂將會停止。"
 
 #: src/ui/update.rs:131
-msgid "If you don't restart now, it installs the next time Spotifast starts."
-msgstr "如果現在不重新啟動，會在下次啟動 Spotifast 時安裝。"
+msgid "If you don't restart now, it installs the next time Riff starts."
+msgstr "如果現在不重新啟動，會在下次啟動 Riff 時安裝。"
 
 #: src/ui/update.rs:139
 msgid "Restart to update"
@@ -3932,18 +3932,18 @@ msgstr "從 AUR 安裝。使用以下指令更新："
 #: src/ui/update.rs:291
 msgid ""
 "Installed from the Fedora COPR, which no longer gets new versions. Move to "
-"Spotifast's package repository with this command:"
+"Riff's package repository with this command:"
 msgstr ""
-"從 Fedora COPR 安裝，而 COPR 已不再提供新版本。使用以下指令改用 Spotifast 的"
+"從 Fedora COPR 安裝，而 COPR 已不再提供新版本。使用以下指令改用 Riff 的"
 "套件庫："
 
 #. Translators: a command to copy follows.
 #: src/ui/update.rs:298
 msgid ""
-"Installed from a downloaded package. Add Spotifast's package repository, "
+"Installed from a downloaded package. Add Riff's package repository, "
 "which updates it with the rest of your system, with this command:"
 msgstr ""
-"從下載的套件安裝。使用以下指令加入 Spotifast 的套件庫，它會隨系統其他部分一起"
+"從下載的套件安裝。使用以下指令加入 Riff 的套件庫，它會隨系統其他部分一起"
 "更新："
 
 #. Translators: a command to copy follows.
@@ -4244,8 +4244,8 @@ msgid "On Wayland, use your desktop's Keep Above shortcut or window rule."
 msgstr "在 Wayland 上，請使用桌面環境的「最上層顯示」快捷鍵或視窗規則。"
 
 #: src/window.rs:31
-msgid "Spotifast cannot open its window"
-msgstr "Spotifast 無法開啟視窗"
+msgid "Riff cannot open its window"
+msgstr "Riff 無法開啟視窗"
 
 #: src/window.rs:34
 msgid "Open page"
@@ -4253,24 +4253,24 @@ msgstr "開啟頁面"
 
 #: src/window.rs:51
 msgid ""
-"On Windows on ARM, the OpenGL that Spotifast draws with comes from "
+"On Windows on ARM, the OpenGL that Riff draws with comes from "
 "Microsoft's OpenCL, OpenGL & Vulkan Compatibility Pack. Open its Microsoft "
 "Store page to install or repair it?"
 msgstr ""
-"在 ARM 版 Windows 上，Spotifast 用來繪製介面的 OpenGL 由 Microsoft 的 "
+"在 ARM 版 Windows 上，Riff 用來繪製介面的 OpenGL 由 Microsoft 的 "
 "OpenCL, OpenGL & Vulkan Compatibility Pack 提供。要開啟其 Microsoft Store 頁"
 "面以安裝或修復嗎？"
 
 #. Translators: Keep {url} exactly as written. It becomes the address
-#. of the Spotifast download page.
+#. of the Riff download page.
 #: src/window.rs:58
 #, rust-format
 msgid ""
-"Spotifast needs a graphics driver with OpenGL 2.0 or newer, and this PC or "
+"Riff needs a graphics driver with OpenGL 2.0 or newer, and this PC or "
 "virtual machine does not provide one. Install the graphics driver, or turn "
 "on GPU acceleration for the virtual machine. Open {url} to read more?"
 msgstr ""
-"Spotifast 需要支援 OpenGL 2.0 或更新版本的顯示卡驅動程式，而這台電腦或虛擬機"
+"Riff 需要支援 OpenGL 2.0 或更新版本的顯示卡驅動程式，而這台電腦或虛擬機"
 "器沒有提供。請安裝顯示卡驅動程式，或為虛擬機器開啟 GPU 加速。要開啟 {url} 了"
 "解更多嗎？"
 

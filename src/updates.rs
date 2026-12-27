@@ -10,7 +10,7 @@
 //! AppImage someone else owns) still hears about each release, once its
 //! signed `checksums.txt` verifies ([`Updater::verify`]). The update window
 //! then says how it was installed and shows the command that updates it,
-//! with a Copy button ([`Notice`]); Spotifast never runs it.
+//! with a Copy button ([`Notice`]); Riff never runs it.
 
 //!
 //! A copy that can replace itself updates on its own, by fastframe-update's
@@ -29,6 +29,10 @@ use fastframe_update::{MacConfig, ManagedUpdate, ReqwestTransport, UpdateConfig}
 use std::path::Path;
 use std::sync::Mutex;
 
+/// off until riff has signed releases of its own
+/// (library tests still exercise it)
+pub const ENABLED: bool = cfg!(test);
+
 /// The version this build is.
 pub const VERSION: &str = env!("CARGO_PKG_VERSION");
 
@@ -40,8 +44,8 @@ static UPDATER: UpdaterCache = Mutex::new(None);
 
 pub const CONFIG: UpdateConfig = UpdateConfig {
     macos: MacConfig {
-        bundle_ids: &["rocks.spotifast.Spotifast"],
-        executable_names: &["Spotifast"],
+        bundle_ids: &["io.github.yexg08.Riff"],
+        executable_names: &["Riff"],
         legacy_bundle_names: &[],
     },
     // Releases publish an Ed25519 signature for checksums.txt. Require it
@@ -51,15 +55,10 @@ pub const CONFIG: UpdateConfig = UpdateConfig {
     // checksums.txt lists them (#737): an AppImage replaces itself with the
     // next one.
     appimage: true,
-    ..UpdateConfig::new(
-        "crmne/spotifast",
-        "Spotifast",
-        "spotifast",
-        env!("CARGO_PKG_VERSION"),
-    )
+    ..UpdateConfig::new("crmne/spotifast", "Riff", "riff", env!("CARGO_PKG_VERSION"))
 };
 
-/// An updater on Spotifast's HTTP client, through the configured proxy.
+/// An updater on Riff's HTTP client, through the configured proxy.
 pub fn updater(proxy: &crate::settings::ProxyConfig) -> anyhow::Result<Updater> {
     cached_updater(&UPDATER, proxy, || {
         let builder = crate::http::blocking_builder(proxy).map_err(anyhow::Error::msg)?;
@@ -105,9 +104,12 @@ pub fn offer(release: &str, automatic: bool, newest_run: Option<&str>) -> Offer 
 
 /// At a start, before anything opens: hands the update an earlier run
 /// downloaded to the helper when it installs on its own. `true` when the
-/// helper took it and this process must quit now; it relaunches Spotifast
+/// helper took it and this process must quit now; it relaunches Riff
 /// with `arguments` once the new version is in place.
 pub fn install_kept(automatic: bool, newest_run: Option<&str>, arguments: Vec<String>) -> bool {
+    if !ENABLED {
+        return false;
+    }
     let updater = Updater::new(CONFIG, NoNetwork);
     let prepared = match updater.kept() {
         Ok(Some(prepared)) => prepared,
@@ -167,14 +169,14 @@ impl Notice {
 }
 
 /// The command that adds Plenty's signed package repository (pkgs.plenty.is)
-/// and installs Spotifast from it, upgrading a copy installed another way.
+/// and installs Riff from it, upgrading a copy installed another way.
 pub const INSTALLER: &str = "curl -fsSL https://spotifast.rocks/install | sh";
 
 /// How a copy that can't replace itself gets a release.
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum Route {
     /// A package manager with a repository: pacman and the AUR, apt, dnf
-    /// and zypper with Spotifast's package repository, Homebrew, Nix, Snap,
+    /// and zypper with Riff's package repository, Homebrew, Nix, Snap,
     /// cargo. `command` is `None` where there is no one command (NixOS,
     /// Home Manager).
     Managed {
@@ -183,9 +185,9 @@ pub enum Route {
     },
     /// A DEB or RPM package with no repository to upgrade from: one
     /// downloaded from a release, or one from the retired Fedora COPR.
-    /// [`INSTALLER`] adds Spotifast's package repository, which upgrades it.
+    /// [`INSTALLER`] adds Riff's package repository, which upgrades it.
     Repository { from: Origin },
-    /// The release's Flatpak bundle: no Flatpak remote publishes Spotifast
+    /// The release's Flatpak bundle: no Flatpak remote publishes Riff
     /// yet, so `flatpak update` would find nothing.
     FlatpakBundle { download: String, command: String },
 }
@@ -272,7 +274,7 @@ impl From<ManagedUpdate> for Managed {
 
 /// How a copy `managed` reports gets `version` on processor `arch`.
 /// `vendor` reads the installed RPM's vendor, `repository` says whether a
-/// package manager has Spotifast's package repository, and `saved` names
+/// package manager has Riff's package repository, and `saved` names
 /// where the browser saves a download.
 fn route(
     managed: Option<Managed>,
@@ -297,7 +299,7 @@ fn route(
             from: Origin::Download,
         }),
         Manager::Flatpak if release_file => {
-            let name = format!("spotifast-v{version}-{arch}.flatpak");
+            let name = format!("riff-v{version}-{arch}.flatpak");
             Some(Route::FlatpakBundle {
                 command: format!("flatpak install --user {}", saved(&name)),
                 download: format!("{DOWNLOADS}/v{version}/{name}"),
@@ -325,7 +327,7 @@ fn route(
     }
 }
 
-/// Whether `manager` reads Spotifast's package repository, pkgs.plenty.is:
+/// Whether `manager` reads Riff's package repository, pkgs.plenty.is:
 /// the installer adds it as `/etc/apt/sources.list.d/plenty.sources`,
 /// `/etc/yum.repos.d/plenty.repo` or `/etc/zypp/repos.d/plenty.repo`, and
 /// a person adding it by hand may name it anything.
@@ -488,7 +490,7 @@ mod tests {
         assert!(!install_kept(true, Some(VERSION), Vec::new()));
     }
 
-    /// Spotifast's releases stay on major version 0, so every release
+    /// Riff's releases stay on major version 0, so every release
     /// installs on its own until the person turns it off or goes back.
     #[test]
     fn a_newer_release_installs_on_its_own_unless_the_person_went_back() {
@@ -547,11 +549,11 @@ mod tests {
     #[test]
     fn a_package_manager_with_a_repository_gets_its_own_command() {
         for (manager, command) in [
-            (Manager::Aur, "yay -Syu spotifast-bin"),
-            (Manager::Pacman, "sudo pacman -Syu spotifast"),
-            (Manager::HomebrewCask, "brew upgrade --cask spotifast"),
-            (Manager::Nix, "nix profile upgrade spotifast"),
-            (Manager::Cargo, "cargo install spotifast"),
+            (Manager::Aur, "yay -Syu riff-bin"),
+            (Manager::Pacman, "sudo pacman -Syu riff"),
+            (Manager::HomebrewCask, "brew upgrade --cask riff"),
+            (Manager::Nix, "nix profile upgrade riff"),
+            (Manager::Cargo, "cargo install riff"),
         ] {
             let route = route(
                 managed(manager, command),
@@ -592,12 +594,12 @@ mod tests {
         for (manager, command) in [
             (
                 Manager::Apt,
-                "sudo apt update && sudo apt install --only-upgrade spotifast",
+                "sudo apt update && sudo apt install --only-upgrade riff",
             ),
-            (Manager::Dnf, "sudo dnf upgrade --refresh spotifast"),
+            (Manager::Dnf, "sudo dnf upgrade --refresh riff"),
             (
                 Manager::Zypper,
-                "sudo zypper refresh && sudo zypper update spotifast",
+                "sudo zypper refresh && sudo zypper update riff",
             ),
         ] {
             // Even for a prerelease, which the repository never carries:
@@ -626,7 +628,7 @@ mod tests {
     fn a_downloaded_package_moves_to_the_package_repository() {
         let apt = managed(
             Manager::Apt,
-            "sudo apt update && sudo apt install --only-upgrade spotifast",
+            "sudo apt update && sudo apt install --only-upgrade riff",
         );
         let deb = route(apt, "0.18.0", "aarch64", no_vendor, no_repository, saved);
         assert_eq!(deb, downloaded());
@@ -650,7 +652,7 @@ mod tests {
             }
         }
         // Another vendor's package (Fedora's own, say) is plain dnf.
-        let dnf = "sudo dnf upgrade --refresh spotifast";
+        let dnf = "sudo dnf upgrade --refresh riff";
         assert_eq!(
             route(
                 managed(Manager::Dnf, dnf),
@@ -673,7 +675,7 @@ mod tests {
         // COPR gets no new versions, even with the repository added beside it.
         for repository in [no_repository, plenty] {
             let route = route(
-                managed(Manager::Dnf, "sudo dnf upgrade --refresh spotifast"),
+                managed(Manager::Dnf, "sudo dnf upgrade --refresh riff"),
                 "0.18.0",
                 "x86_64",
                 copr,
@@ -688,7 +690,7 @@ mod tests {
     #[test]
     fn the_release_flatpak_is_downloaded_then_installed() {
         let flatpak = route(
-            managed(Manager::Flatpak, "flatpak update rocks.spotifast.Spotifast"),
+            managed(Manager::Flatpak, "flatpak update io.github.yexg08.Riff"),
             "0.18.0",
             "x86_64",
             no_vendor,
@@ -699,15 +701,15 @@ mod tests {
         assert_eq!(
             flatpak.download(),
             Some(
-                "https://github.com/crmne/spotifast/releases/download/v0.18.0/spotifast-v0.18.0-x86_64.flatpak"
+                "https://github.com/crmne/spotifast/releases/download/v0.18.0/riff-v0.18.0-x86_64.flatpak"
             )
         );
         assert_eq!(
             flatpak.command(),
-            Some("flatpak install --user ~/Downloads/spotifast-v0.18.0-x86_64.flatpak")
+            Some("flatpak install --user ~/Downloads/riff-v0.18.0-x86_64.flatpak")
         );
         let flatpak_arm = route(
-            managed(Manager::Flatpak, "flatpak update rocks.spotifast.Spotifast"),
+            managed(Manager::Flatpak, "flatpak update io.github.yexg08.Riff"),
             "0.18.0",
             "aarch64",
             no_vendor,
@@ -718,12 +720,12 @@ mod tests {
         assert_eq!(
             flatpak_arm.download(),
             Some(
-                "https://github.com/crmne/spotifast/releases/download/v0.18.0/spotifast-v0.18.0-aarch64.flatpak"
+                "https://github.com/crmne/spotifast/releases/download/v0.18.0/riff-v0.18.0-aarch64.flatpak"
             )
         );
         assert_eq!(
             flatpak_arm.command(),
-            Some("flatpak install --user ~/Downloads/spotifast-v0.18.0-aarch64.flatpak")
+            Some("flatpak install --user ~/Downloads/riff-v0.18.0-aarch64.flatpak")
         );
     }
 
@@ -750,7 +752,7 @@ mod tests {
         ] {
             assert!(!plain_version(bad), "{bad}");
             let deb = route(
-                managed(Manager::Apt, "sudo apt install --only-upgrade spotifast"),
+                managed(Manager::Apt, "sudo apt install --only-upgrade riff"),
                 bad,
                 "x86_64",
                 no_vendor,
@@ -763,7 +765,7 @@ mod tests {
 
     #[test]
     fn the_repository_is_found_in_a_sources_file_or_folder() {
-        let dir = std::env::temp_dir().join(format!("spotifast-sources-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("riff-sources-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&dir);
         let folder = dir.join("sources.list.d");
         std::fs::create_dir_all(&folder).unwrap();

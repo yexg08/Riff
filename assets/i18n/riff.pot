@@ -1,12 +1,12 @@
 # SOME DESCRIPTIVE TITLE.
-# Copyright (C) YEAR Spotifast contributors
-# This file is distributed under the same license as the Spotifast package.
+# Copyright (C) YEAR Riff contributors
+# This file is distributed under the same license as the Riff package.
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 #
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: Spotifast\n"
+"Project-Id-Version: Riff\n"
 "Report-Msgid-Bugs-To: https://github.com/crmne/spotifast/issues/new?"
 "template=translation.yml\n"
 "POT-Creation-Date: 2026-12-24 14:15+0100\n"
@@ -312,7 +312,7 @@ msgid "Mute"
 msgstr ""
 
 #: src/ui/player_bar.rs:1097
-msgid "This device's volume can't be changed from Spotifast"
+msgid "This device's volume can't be changed from Riff"
 msgstr ""
 
 #: src/ui/player_bar.rs:1117 src/ui/devices.rs:400
@@ -462,7 +462,7 @@ msgstr ""
 #: src/ui/collection.rs:3626 src/ui/collection.rs:3652
 #: src/ui/collection.rs:3955 src/ui/home.rs:34 src/ui/library.rs:278
 #: src/ui/show.rs:69 src/ui/show.rs:115 src/ui/show.rs:145
-msgid "Spotifast will reconnect automatically when your connection returns."
+msgid "Riff will reconnect automatically when your connection returns."
 msgstr ""
 
 #. Translators: Keep {error} unchanged. It is the original failure detail.
@@ -758,7 +758,7 @@ msgid "Restoring proxy settings"
 msgstr ""
 
 #: src/app.rs:2251
-msgid "Couldn't change how Spotifast starts with your computer."
+msgid "Couldn't change how Riff starts with your computer."
 msgstr ""
 
 #: src/app.rs:2590 src/ui/soloist.rs:894
@@ -784,7 +784,7 @@ msgstr ""
 msgid "Cleared {size} of audio"
 msgstr ""
 
-#. Translators: Files in the audio cache that Spotifast did not put there, such as .DS_Store. They were not deleted.
+#. Translators: Files in the audio cache that Riff did not put there, such as .DS_Store. They were not deleted.
 #: src/app.rs:3629
 #, rust-format
 msgid "{count} unrecognized file was left in place."
@@ -823,11 +823,11 @@ msgstr ""
 #. Translators: {version} is a version number such as 1.4.0.
 #: src/app.rs:3966
 #, rust-format
-msgid "Spotifast {version} is available"
+msgid "Riff {version} is available"
 msgstr ""
 
 #: src/app.rs:3977
-msgid "Spotifast is up to date"
+msgid "Riff is up to date"
 msgstr ""
 
 #. Translators: {error} is an error message.
@@ -844,20 +844,20 @@ msgstr ""
 
 #: src/app.rs:4070
 msgid ""
-"Spotify's new Soloist build kept crashing on this computer, so Spotifast "
+"Spotify's new Soloist build kept crashing on this computer, so Riff "
 "went back to the previous one."
 msgstr ""
 
 #: src/app.rs:4081
 msgid ""
-"Soloist will use this key until Spotifast quits, but can't save it: no "
+"Soloist will use this key until Riff quits, but can't save it: no "
 "Secret portal backend answered. Enable one, such as GNOME Keyring or "
 "KWallet, to keep the key."
 msgstr ""
 
 #: src/app.rs:4083
 msgid ""
-"Soloist will use this key until Spotifast quits, but can't save it: the "
+"Soloist will use this key until Riff quits, but can't save it: the "
 "system credential store is unavailable. Unlock or enable it to keep the key."
 msgstr ""
 
@@ -1084,7 +1084,7 @@ msgid "This song's album is not on Spotify"
 msgstr ""
 
 #: src/app.rs:12010
-msgid "Spotifast cannot open this kind of Spotify link"
+msgid "Riff cannot open this kind of Spotify link"
 msgstr ""
 
 #: src/app.rs:12036 src/app.rs:14437 src/app.rs:14455 src/app.rs:14464
@@ -1398,17 +1398,17 @@ msgstr ""
 
 #: src/ui/settings.rs:545
 msgid ""
-"You're still on the shared sign-in Spotifast used before, which Spotify can "
-"stop accepting at any time. Register Spotifast to keep listening."
+"You're still on the shared sign-in Riff used before, which Spotify can "
+"stop accepting at any time. Register Riff to keep listening."
 msgstr ""
 
 #: src/ui/settings.rs:550
-msgid "Spotifast connects with the Client ID you registered with Spotify."
+msgid "Riff connects with the Client ID you registered with Spotify."
 msgstr ""
 
 #: src/ui/settings.rs:555 src/ui/dialogs.rs:62 src/ui/login.rs:456
 #: src/ui/mod.rs:468
-msgid "Register Spotifast"
+msgid "Register Riff"
 msgstr ""
 
 #: src/ui/settings.rs:558
@@ -1416,7 +1416,7 @@ msgid "It takes about two minutes in Spotify's developer dashboard."
 msgstr ""
 
 #: src/ui/settings.rs:563
-msgid "Spotifast registered"
+msgid "Riff registered"
 msgstr ""
 
 #: src/ui/settings.rs:567
@@ -1425,7 +1425,7 @@ msgid ""
 msgstr ""
 
 #: src/ui/settings.rs:572
-msgid "Spotifast uses your Client ID for Spotify's Web API."
+msgid "Riff uses your Client ID for Spotify's Web API."
 msgstr ""
 
 #: src/ui/settings.rs:578
@@ -1580,12 +1580,12 @@ msgstr ""
 
 #: src/ui/settings.rs:806
 msgid ""
-"Spotifast hides to the system tray. Quit from the tray menu or with Ctrl+Q."
+"Riff hides to the system tray. Quit from the tray menu or with Ctrl+Q."
 msgstr ""
 
 #: src/ui/settings.rs:811
 msgid ""
-"Spotifast hides to the menu bar. Quit from its menu-bar icon or with Cmd+Q."
+"Riff hides to the menu bar. Quit from its menu-bar icon or with Cmd+Q."
 msgstr ""
 
 #: src/ui/settings.rs:817
@@ -1620,7 +1620,7 @@ msgstr ""
 
 #: src/ui/settings.rs:843
 msgid ""
-"When off, Spotifast lives in the menu bar and leaves Cmd+Tab. Open it from "
+"When off, Riff lives in the menu bar and leaves Cmd+Tab. Open it from "
 "its menu-bar icon."
 msgstr ""
 
@@ -1785,7 +1785,7 @@ msgstr ""
 
 #: src/ui/settings.rs:1304
 msgid ""
-"Draw Spotifast's own title bar and window buttons instead of the desktop's."
+"Draw Riff's own title bar and window buttons instead of the desktop's."
 msgstr ""
 
 #: src/ui/settings.rs:1312
@@ -1977,7 +1977,7 @@ msgstr ""
 #: src/ui/settings.rs:2086
 #, rust-format
 msgid ""
-"None yet in {folder}. Add .milk files here. Spotifast downloads presets when "
+"None yet in {folder}. Add .milk files here. Riff downloads presets when "
 "MilkDrop first opens with an empty folder."
 msgstr ""
 
@@ -1985,7 +1985,7 @@ msgstr ""
 #: src/ui/settings.rs:2092
 #, rust-format
 msgid ""
-"One preset in {folder}. Add .milk files here. Spotifast downloads presets "
+"One preset in {folder}. Add .milk files here. Riff downloads presets "
 "when MilkDrop first opens with an empty folder."
 msgstr ""
 
@@ -1993,10 +1993,10 @@ msgstr ""
 #: src/ui/settings.rs:2098
 #, rust-format
 msgid ""
-"{count} preset in {folder}. Add .milk files here. Spotifast downloads "
+"{count} preset in {folder}. Add .milk files here. Riff downloads "
 "presets when MilkDrop first opens with an empty folder."
 msgid_plural ""
-"{count} presets in {folder}. Add .milk files here. Spotifast downloads "
+"{count} presets in {folder}. Add .milk files here. Riff downloads "
 "presets when MilkDrop first opens with an empty folder."
 msgstr[0] ""
 msgstr[1] ""
@@ -2160,7 +2160,7 @@ msgstr ""
 #: src/ui/settings.rs:2470
 msgid ""
 "Downloads new releases in the background and installs them the next time "
-"Spotifast starts."
+"Riff starts."
 msgstr ""
 
 #: src/ui/settings.rs:2504 src/ui/show.rs:42
@@ -2217,7 +2217,7 @@ msgid "In the tray"
 msgstr ""
 
 #: src/ui/settings.rs:2651
-msgid "Allow Spotifast in System Settings, General, Login Items."
+msgid "Allow Riff in System Settings, General, Login Items."
 msgstr ""
 
 #: src/ui/settings.rs:2657
@@ -2233,11 +2233,11 @@ msgid ""
 msgstr ""
 
 #: src/ui/settings.rs:2668
-msgid "Open Spotifast when you log in, with its window or in the menu bar."
+msgid "Open Riff when you log in, with its window or in the menu bar."
 msgstr ""
 
 #: src/ui/settings.rs:2673
-msgid "Open Spotifast when you log in, with its window or in the tray."
+msgid "Open Riff when you log in, with its window or in the tray."
 msgstr ""
 
 #: src/ui/settings.rs:2779
@@ -2265,7 +2265,7 @@ msgstr ""
 
 #: src/ui/soloist.rs:320
 msgid ""
-"Spotify's own player, running on this computer. Spotifast sets it up and "
+"Spotify's own player, running on this computer. Riff sets it up and "
 "keeps it updated."
 msgstr ""
 
@@ -2274,7 +2274,7 @@ msgid "Get your personal key from Spotify."
 msgstr ""
 
 #: src/ui/soloist.rs:327
-msgid "Spotifast downloads the player."
+msgid "Riff downloads the player."
 msgstr ""
 
 #: src/ui/soloist.rs:328
@@ -2299,7 +2299,7 @@ msgstr ""
 
 #: src/ui/soloist.rs:373
 msgid ""
-"Spotify gives each Premium account its own key. Spotifast keeps it in your "
+"Spotify gives each Premium account its own key. Riff keeps it in your "
 "system's credential store."
 msgstr ""
 
@@ -2446,7 +2446,7 @@ msgid "Soloist needs your key"
 msgstr ""
 
 #: src/ui/soloist.rs:780 src/ui/soloist.rs:901
-msgid "Spotifast can't find the key you saved."
+msgid "Riff can't find the key you saved."
 msgstr ""
 
 #: src/ui/soloist.rs:783 src/ui/soloist.rs:1052
@@ -2564,13 +2564,13 @@ msgstr ""
 
 #: src/soloist/mod.rs:88
 msgid ""
-"Spotifast couldn't reach your saved key. Unlock the system credential store "
+"Riff couldn't reach your saved key. Unlock the system credential store "
 "and try again."
 msgstr ""
 
 #: src/soloist/mod.rs:92
 msgid ""
-"Spotifast couldn't download Soloist. Check your connection and try again."
+"Riff couldn't download Soloist. Check your connection and try again."
 msgstr ""
 
 #: src/soloist/mod.rs:96
@@ -2731,7 +2731,7 @@ msgstr ""
 
 #: src/theme.rs:252
 msgid ""
-"Custom themes could not be loaded. Run spotifast reload-themes to try again."
+"Custom themes could not be loaded. Run riff reload-themes to try again."
 msgstr ""
 
 #: src/ui/artist.rs:54
@@ -2982,13 +2982,13 @@ msgid "Play here"
 msgstr ""
 
 #: src/ui/dialogs.rs:56
-msgid "Register Spotifast with Spotify"
+msgid "Register Riff with Spotify"
 msgstr ""
 
 #: src/ui/dialogs.rs:58
 msgid ""
-"You're on the shared sign-in Spotifast used before. Spotifast no longer "
-"offers it, and Spotify can stop accepting it at any time. Register Spotifast "
+"You're on the shared sign-in Riff used before. Riff no longer "
+"offers it, and Spotify can stop accepting it at any time. Register Riff "
 "so nothing stops your music. It takes about two minutes."
 msgstr ""
 
@@ -3040,7 +3040,7 @@ msgstr ""
 #: src/ui/dialogs.rs:235
 msgid ""
 "Playback needs Spotify Premium. Free accounts can browse and search, but "
-"cannot play music through Spotifast."
+"cannot play music through Riff."
 msgstr ""
 
 #: src/ui/dialogs.rs:244
@@ -3415,7 +3415,7 @@ msgstr ""
 
 #: src/ui/login.rs:156
 #, rust-format
-msgid "Spotifast {version} • not affiliated with Spotify"
+msgid "Riff {version} • not affiliated with Spotify"
 msgstr ""
 
 #: src/ui/login.rs:170
@@ -3438,8 +3438,8 @@ msgstr ""
 
 #: src/ui/login.rs:182
 msgid ""
-"Spotify no longer accepts the shared sign-in Spotifast used before. Register "
-"Spotifast to keep listening."
+"Spotify no longer accepts the shared sign-in Riff used before. Register "
+"Riff to keep listening."
 msgstr ""
 
 #: src/ui/login.rs:219
@@ -3467,12 +3467,12 @@ msgstr ""
 
 #: src/ui/login.rs:321
 msgid ""
-"Sign in through your browser. Spotifast never sees your password. Local "
+"Sign in through your browser. Riff never sees your password. Local "
 "playback needs Spotify Premium."
 msgstr ""
 
 #: src/ui/login.rs:330
-msgid "How to register Spotifast"
+msgid "How to register Riff"
 msgstr ""
 
 #: src/ui/login.rs:354
@@ -3487,7 +3487,7 @@ msgstr ""
 
 #: src/ui/login.rs:464
 msgid ""
-"Spotify asks you to register Spotifast once, on an account with Premium. It "
+"Spotify asks you to register Riff once, on an account with Premium. It "
 "takes about two minutes and gives you a Client ID."
 msgstr ""
 
@@ -3518,8 +3518,8 @@ msgstr ""
 
 #: src/ui/mod.rs:463
 msgid ""
-"Spotifast no longer offers the shared sign-in, and Spotify can stop "
-"accepting it at any time. Register Spotifast and you won't have to wait."
+"Riff no longer offers the shared sign-in, and Spotify can stop "
+"accepting it at any time. Register Riff and you won't have to wait."
 msgstr ""
 
 #. Translators: a button that opens a page explaining why
@@ -3530,7 +3530,7 @@ msgstr ""
 
 #: src/ui/mod.rs:497
 msgid ""
-"Spotify refused the key that unlocks the audio. Spotifast can't fix that, "
+"Spotify refused the key that unlocks the audio. Riff can't fix that, "
 "but it sometimes clears up on its own. You can still play on your phone or "
 "another Spotify device."
 msgstr ""
@@ -3787,7 +3787,7 @@ msgstr ""
 
 #: src/ui/topbar.rs:649
 msgid ""
-"Spotifast is offline. Reconnecting automatically when connection returns."
+"Riff is offline. Reconnecting automatically when connection returns."
 msgstr ""
 
 #: src/ui/topbar.rs:679
@@ -3821,7 +3821,7 @@ msgid "Version {version} is available."
 msgstr ""
 
 #: src/ui/update.rs:21
-msgid "Update Spotifast"
+msgid "Update Riff"
 msgstr ""
 
 #: src/ui/update.rs:53
@@ -3837,11 +3837,11 @@ msgid "Ready to install"
 msgstr ""
 
 #: src/ui/update.rs:118
-msgid "Music playing on this computer will stop when Spotifast restarts."
+msgid "Music playing on this computer will stop when Riff restarts."
 msgstr ""
 
 #: src/ui/update.rs:131
-msgid "If you don't restart now, it installs the next time Spotifast starts."
+msgid "If you don't restart now, it installs the next time Riff starts."
 msgstr ""
 
 #: src/ui/update.rs:139
@@ -3885,13 +3885,13 @@ msgstr ""
 #: src/ui/update.rs:291
 msgid ""
 "Installed from the Fedora COPR, which no longer gets new versions. Move to "
-"Spotifast's package repository with this command:"
+"Riff's package repository with this command:"
 msgstr ""
 
 #. Translators: a command to copy follows.
 #: src/ui/update.rs:298
 msgid ""
-"Installed from a downloaded package. Add Spotifast's package repository, "
+"Installed from a downloaded package. Add Riff's package repository, "
 "which updates it with the rest of your system, with this command:"
 msgstr ""
 
@@ -4198,7 +4198,7 @@ msgid "On Wayland, use your desktop's Keep Above shortcut or window rule."
 msgstr ""
 
 #: src/window.rs:31
-msgid "Spotifast cannot open its window"
+msgid "Riff cannot open its window"
 msgstr ""
 
 #: src/window.rs:34
@@ -4207,17 +4207,17 @@ msgstr ""
 
 #: src/window.rs:51
 msgid ""
-"On Windows on ARM, the OpenGL that Spotifast draws with comes from "
+"On Windows on ARM, the OpenGL that Riff draws with comes from "
 "Microsoft's OpenCL, OpenGL & Vulkan Compatibility Pack. Open its Microsoft "
 "Store page to install or repair it?"
 msgstr ""
 
 #. Translators: Keep {url} exactly as written. It becomes the address
-#. of the Spotifast download page.
+#. of the Riff download page.
 #: src/window.rs:58
 #, rust-format
 msgid ""
-"Spotifast needs a graphics driver with OpenGL 2.0 or newer, and this PC or "
+"Riff needs a graphics driver with OpenGL 2.0 or newer, and this PC or "
 "virtual machine does not provide one. Install the graphics driver, or turn "
 "on GPU acceleration for the virtual machine. Open {url} to read more?"
 msgstr ""

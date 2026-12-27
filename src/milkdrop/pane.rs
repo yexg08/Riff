@@ -112,7 +112,7 @@ impl Stream {
     pub fn new(tap: Arc<AudioTap>) -> Self {
         let name = |extension: &str| {
             std::env::temp_dir().join(format!(
-                "spotifast-milkdrop-pane-{}.{extension}",
+                "riff-milkdrop-pane-{}.{extension}",
                 std::process::id()
             ))
         };
@@ -438,10 +438,8 @@ mod tests {
 
     /// A folder with a preset in it and, as the child, a shell script.
     fn stream(name: &str, script: &str) -> (Stream, PathBuf) {
-        let dir = std::env::temp_dir().join(format!(
-            "spotifast-milkdrop-pane-{name}-{}",
-            std::process::id()
-        ));
+        let dir =
+            std::env::temp_dir().join(format!("riff-milkdrop-pane-{name}-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&dir);
         std::fs::create_dir_all(&dir).unwrap();
         std::fs::write(dir.join("a.milk"), b"").unwrap();

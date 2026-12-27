@@ -129,14 +129,14 @@ fn eq_preset_controls(app: &mut App, ui: &mut egui::Ui, current: Option<&str>) {
 
 /// The GitHub release page of the running version, opened by About's
 /// Release notes button. Every release is tagged `v` and its version.
+// las notas siguen en el original mientras riff no tenga releases
 const RELEASE_NOTES_URL: &str = concat!(
-    env!("CARGO_PKG_REPOSITORY"),
-    "/releases/tag/v",
+    "https://github.com/crmne/spotifast/releases/tag/v",
     env!("CARGO_PKG_VERSION")
 );
 
 /// fastframe's site, opened by About's fastframe button. fastframe is the
-/// shared desktop layer Spotifast is built on, so it is named there by name.
+/// shared desktop layer Riff is built on, so it is named there by name.
 const FASTFRAME_URL: &str = "https://fastframe.dev";
 
 fn section_matches(needle: &str, title: &str, rows: &[RowText<'_>]) -> bool {
@@ -542,17 +542,17 @@ pub fn show(app: &mut App, ui: &mut egui::Ui) {
             if app.shared_grant && !in_use {
                 gettext(
                     locale,
-                    "You're still on the shared sign-in Spotifast used before, which Spotify can stop accepting at any time. Register Spotifast to keep listening.",
+                    "You're still on the shared sign-in Riff used before, which Spotify can stop accepting at any time. Register Riff to keep listening.",
                 )
             } else {
                 gettext(
                     locale,
-                    "Spotifast connects with the Client ID you registered with Spotify.",
+                    "Riff connects with the Client ID you registered with Spotify.",
                 )
             },
         ),
         RowText::new(
-            gettext(locale, "Register Spotifast"),
+            gettext(locale, "Register Riff"),
             gettext(
                 locale,
                 "It takes about two minutes in Spotify's developer dashboard.",
@@ -560,17 +560,14 @@ pub fn show(app: &mut App, ui: &mut egui::Ui) {
         )
         .when(!in_use),
         RowText::new(
-            gettext(locale, "Spotifast registered"),
+            gettext(locale, "Riff registered"),
             if app.shared_grant {
                 gettext(
                     locale,
                     "Supported requests use your Client ID. Other requests use the shared sign-in.",
                 )
             } else {
-                gettext(
-                    locale,
-                    "Spotifast uses your Client ID for Spotify's Web API.",
-                )
+                gettext(locale, "Riff uses your Client ID for Spotify's Web API.")
             },
         )
         .when(in_use),
@@ -803,12 +800,12 @@ pub fn show(app: &mut App, ui: &mut egui::Ui) {
             super::keys::platform_shortcut(
                 &gettext(
                     locale,
-                    "Spotifast hides to the system tray. Quit from the tray menu or with Ctrl+Q.",
+                    "Riff hides to the system tray. Quit from the tray menu or with Ctrl+Q.",
                 ),
                 // macOS has a menu bar where the others have a tray (#1006).
                 &gettext(
                     locale,
-                    "Spotifast hides to the menu bar. Quit from its menu-bar icon or with Cmd+Q.",
+                    "Riff hides to the menu bar. Quit from its menu-bar icon or with Cmd+Q.",
                 ),
             )
             .to_owned(),
@@ -840,7 +837,7 @@ pub fn show(app: &mut App, ui: &mut egui::Ui) {
             show_in_dock.clone(),
             gettext(
                 locale,
-                "When off, Spotifast lives in the menu bar and leaves Cmd+Tab. Open it from its menu-bar icon.",
+                "When off, Riff lives in the menu bar and leaves Cmd+Tab. Open it from its menu-bar icon.",
             ),
         )
         .when(cfg!(target_os = "macos")),
@@ -1301,7 +1298,7 @@ pub fn show(app: &mut App, ui: &mut egui::Ui) {
             custom_titlebar.clone(),
             gettext(
                 locale,
-                "Draw Spotifast's own title bar and window buttons instead of the desktop's.",
+                "Draw Riff's own title bar and window buttons instead of the desktop's.",
             ),
         )
         .when(show_custom_titlebar),
@@ -1911,7 +1908,7 @@ pub fn show(app: &mut App, ui: &mut egui::Ui) {
                         .collect();
                     let mut cards = vec![Card {
                         key: BUILT_IN,
-                        label: "Spotifast",
+                        label: "Riff",
                     }];
                     cards.extend(kept.iter().map(|index| Card {
                         key: &choices[*index].name,
@@ -2083,20 +2080,20 @@ pub fn show(app: &mut App, ui: &mut egui::Ui) {
                 0 => gettext(
                     locale,
                     // Translators: {folder} is the path of the MilkDrop presets folder.
-                    "None yet in {folder}. Add .milk files here. Spotifast downloads presets when MilkDrop first opens with an empty folder.",
+                    "None yet in {folder}. Add .milk files here. Riff downloads presets when MilkDrop first opens with an empty folder.",
                 )
                 .replace("{folder}", &folder),
                 1 => gettext(
                     locale,
                     // Translators: {folder} is the path of the MilkDrop presets folder.
-                    "One preset in {folder}. Add .milk files here. Spotifast downloads presets when MilkDrop first opens with an empty folder.",
+                    "One preset in {folder}. Add .milk files here. Riff downloads presets when MilkDrop first opens with an empty folder.",
                 )
                 .replace("{folder}", &folder),
                 n => ngettext(
                     locale,
                     // Translators: {count} is the number of presets, {folder} the path of the MilkDrop presets folder.
-                    "{count} preset in {folder}. Add .milk files here. Spotifast downloads presets when MilkDrop first opens with an empty folder.",
-                    "{count} presets in {folder}. Add .milk files here. Spotifast downloads presets when MilkDrop first opens with an empty folder.",
+                    "{count} preset in {folder}. Add .milk files here. Riff downloads presets when MilkDrop first opens with an empty folder.",
+                    "{count} presets in {folder}. Add .milk files here. Riff downloads presets when MilkDrop first opens with an empty folder.",
                     u32::try_from(n).unwrap_or(u32::MAX),
                 )
                 .replace("{count}", &n.to_string())
@@ -2467,7 +2464,7 @@ pub fn show(app: &mut App, ui: &mut egui::Ui) {
             update_automatically_label.clone(),
             gettext(
                 locale,
-                "Downloads new releases in the background and installs them the next time Spotifast starts.",
+                "Downloads new releases in the background and installs them the next time Riff starts.",
             ),
         ),
     ];
@@ -2513,7 +2510,7 @@ pub fn show(app: &mut App, ui: &mut egui::Ui) {
     let source_code = gettext(locale, "Source code");
     let about_rows = [
         RowText::new(
-            format!("Spotifast {}", env!("CARGO_PKG_VERSION")),
+            format!("Riff {}", env!("CARGO_PKG_VERSION")),
             built_with.clone(),
         ),
         RowText::new(
@@ -2530,7 +2527,7 @@ pub fn show(app: &mut App, ui: &mut egui::Ui) {
                 ui.vertical(|ui| {
                     theme::text(
                         ui,
-                        format!("Spotifast {}", env!("CARGO_PKG_VERSION")),
+                        format!("Riff {}", env!("CARGO_PKG_VERSION")),
                         theme::semibold(15.0),
                         palette.text,
                     );
@@ -2637,7 +2634,7 @@ fn start_with_computer_choices(
 
 /// What the row says under its title: how to finish a registration the
 /// system holds for approval, why a start in the tray opens the window
-/// while nothing keeps Spotifast there, or what the choices do.
+/// while nothing keeps Riff there, or what the choices do.
 fn start_with_computer_detail(
     locale: crate::i18n::Locale,
     state: Option<fastframe_autostart::State>,
@@ -2648,7 +2645,7 @@ fn start_with_computer_detail(
     if matches!(state, Some(State::NeedsApproval(_))) && choice.is_some() {
         gettext(
             locale,
-            "Allow Spotifast in System Settings, General, Login Items.",
+            "Allow Riff in System Settings, General, Login Items.",
         )
     } else if choice == Some(Start::Hidden) && !keeps_running {
         if cfg!(target_os = "macos") {
@@ -2665,12 +2662,12 @@ fn start_with_computer_detail(
     } else if cfg!(target_os = "macos") {
         gettext(
             locale,
-            "Open Spotifast when you log in, with its window or in the menu bar.",
+            "Open Riff when you log in, with its window or in the menu bar.",
         )
     } else {
         gettext(
             locale,
-            "Open Spotifast when you log in, with its window or in the tray.",
+            "Open Riff when you log in, with its window or in the tray.",
         )
     }
 }
@@ -2722,7 +2719,7 @@ fn start_with_computer_row(
 /// A band's frequency the short way: 60, 170, 1K, 16K.
 /// The interface language: System first, then each language by its own name,
 /// so a reader can find theirs whatever language the app is showing.
-/// Follow system's palette for light or dark mode: Spotifast's own, or a
+/// Follow system's palette for light or dark mode: Riff's own, or a
 /// palette file of that base.
 fn pair_picker(app: &mut App, ui: &mut egui::Ui, base: fastframe_theme::Base, name: &str) {
     let locale = app.locale;
@@ -2969,7 +2966,7 @@ mod tests {
         use crate::model::Action;
         use egui::accesskit::{Action as AccessibleAction, ActionRequest, TreeId};
         let root = std::env::temp_dir().join(format!(
-            "spotifast-eq-presets-{}-{}",
+            "riff-eq-presets-{}-{}",
             std::process::id(),
             std::time::SystemTime::now()
                 .duration_since(std::time::UNIX_EPOCH)
@@ -3081,7 +3078,7 @@ mod tests {
         use crate::model::Action;
         use egui::accesskit::{Action as AccessibleAction, ActionRequest, TreeId};
         let root = std::env::temp_dir().join(format!(
-            "spotifast-about-fastframe-{}-{}",
+            "riff-about-fastframe-{}-{}",
             std::process::id(),
             std::time::SystemTime::now()
                 .duration_since(std::time::UNIX_EPOCH)

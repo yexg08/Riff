@@ -147,7 +147,7 @@ struct API_AVAILABLE(macos(14.2)) Route {
         description = channels.mixdown
             ? [[CATapDescription alloc] initStereoMixdownOfProcesses:@[@(process)]]
             : [[CATapDescription alloc] initWithProcesses:@[@(process)] andDeviceUID:uid withStream:channels.stream];
-        description.name = @"Spotifast Soloist";
+        description.name = @"Riff Soloist";
         description.privateTap = YES;
         // Waiting for permission must not silence ordinary playback.
         description.muteBehavior = CATapUnmuted;
@@ -162,7 +162,7 @@ struct API_AVAILABLE(macos(14.2)) Route {
         format = tapFormat;
         format.mChannelsPerFrame = 2;
         format.mBytesPerFrame = format.mBytesPerPacket = 2 * sizeof(float);
-        NSDictionary *aggregate = @{@kAudioAggregateDeviceNameKey:@"Spotifast Soloist (private)",
+        NSDictionary *aggregate = @{@kAudioAggregateDeviceNameKey:@"Riff Soloist (private)",
             @kAudioAggregateDeviceUIDKey:NSUUID.UUID.UUIDString, @kAudioAggregateDeviceIsPrivateKey:@YES,
             @kAudioAggregateDeviceTapAutoStartKey:@YES,
             @kAudioAggregateDeviceTapListKey:@[@{@kAudioSubTapUIDKey:description.UUID.UUIDString,
@@ -243,7 +243,7 @@ int run(uint32_t pid, void *context, Control control, Process process, Event eve
     }
 }
 }
-extern "C" int spotifast_soloist_audio(uint32_t pid, void *context, Control control, Process process, Event event) {
+extern "C" int riff_soloist_audio(uint32_t pid, void *context, Control control, Process process, Event event) {
     @autoreleasepool {
         // Not @available: with macOS 11 as the target it calls
         // __isPlatformVersionAtLeast, and link-time optimisation leaves the
