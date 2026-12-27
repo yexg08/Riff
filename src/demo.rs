@@ -5038,7 +5038,7 @@ mod tests {
         assert!(
             texts
                 .iter()
-                .any(|(text, _)| text.contains("Built with love by")),
+                .any(|(text, _)| text.contains("Based on Spotifast by")),
             "{texts:?}"
         );
         let name = texts

@@ -4122,11 +4122,11 @@ pub fn switch(ui: &mut Ui, _palette: &Palette, label: &str, on: &mut bool) -> eg
 /// The author's website, linked from the credit line.
 pub const AUTHOR_URL: &str = "https://paolino.me";
 
-/// "Built with love by Carmine Paolino", with the name linking to
+/// "Based on Spotifast by Carmine Paolino", with the name linking to
 /// [`AUTHOR_URL`]. Returns whether the name was clicked.
 pub fn credit(ui: &mut Ui, palette: &Palette, locale: Locale) -> bool {
     // Translators: {name} is replaced by the author's name, shown as a link.
-    let sentence = gettext(locale, "Built with love by {name}");
+    let sentence = gettext(locale, "Based on Spotifast by {name}");
     let (before, after) = sentence.split_once("{name}").unwrap_or((&sentence, ""));
     let mut clicked = false;
     ui.horizontal_wrapped(|ui| {

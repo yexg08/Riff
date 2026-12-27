@@ -710,8 +710,8 @@ msgstr "Bersihkan"
 #. Translators: {name} is replaced by the author's name, shown as a link.
 #: src/ui/widgets.rs:4129
 #, rust-format
-msgid "Built with love by {name}"
-msgstr "Dibuat dengan cinta oleh {name}"
+msgid "Based on Spotifast by {name}"
+msgstr "Berbasis Spotifast karya {name}"
 
 #: src/ui/widgets.rs:4265
 msgid "Host"
@@ -4381,3 +4381,28 @@ msgstr ""
 "atau mesin virtual ini tidak menyediakannya. Pasang driver grafis, atau "
 "aktifkan akselerasi GPU untuk mesin virtual. Buka {url} untuk membaca lebih "
 "lanjut?"
+
+#: src/ui/collection.rs
+msgctxt "column heading"
+msgid "TITLE"
+msgstr "JUDUL"
+
+#: src/ui/collection.rs
+msgctxt "column heading"
+msgid "ALBUM"
+msgstr "ALBUM"
+
+#: src/ui/collection.rs
+msgctxt "column heading"
+msgid "ADDED BY"
+msgstr "DITAMBAHKAN OLEH"
+
+#: src/ui/collection.rs
+msgctxt "column heading"
+msgid "DATE ADDED"
+msgstr "TANGGAL DITAMBAHKAN"
+
+#: src/ui/collection.rs
+msgctxt "column heading"
+msgid "PLAYS"
+msgstr "DIPUTAR"

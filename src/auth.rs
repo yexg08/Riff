@@ -498,7 +498,7 @@ fn success_page() -> String {
         "Signed in to Riff",
         "You're signed in",
         "You can close this tab and go back to Riff.",
-        "#1ed760",
+        "#ff5c4d",
     )
 }
 

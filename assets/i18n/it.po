@@ -716,8 +716,8 @@ msgstr "Cancella"
 #. Translators: {name} is replaced by the author's name, shown as a link.
 #: src/ui/widgets.rs:4129
 #, rust-format
-msgid "Built with love by {name}"
-msgstr "Fatto con amore da {name}"
+msgid "Based on Spotifast by {name}"
+msgstr "Basato su Spotifast di {name}"
 
 #: src/ui/widgets.rs:4265
 msgid "Host"
@@ -4451,3 +4451,28 @@ msgstr ""
 
 #~ msgid "min"
 #~ msgstr "min"
+
+#: src/ui/collection.rs
+msgctxt "column heading"
+msgid "TITLE"
+msgstr "TITOLO"
+
+#: src/ui/collection.rs
+msgctxt "column heading"
+msgid "ALBUM"
+msgstr "ALBUM"
+
+#: src/ui/collection.rs
+msgctxt "column heading"
+msgid "ADDED BY"
+msgstr "AGGIUNTO DA"
+
+#: src/ui/collection.rs
+msgctxt "column heading"
+msgid "DATE ADDED"
+msgstr "DATA DI AGGIUNTA"
+
+#: src/ui/collection.rs
+msgctxt "column heading"
+msgid "PLAYS"
+msgstr "ASCOLTI"

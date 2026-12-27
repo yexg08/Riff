@@ -709,8 +709,8 @@ msgstr "クリア"
 #. Translators: {name} is replaced by the author's name, shown as a link.
 #: src/ui/widgets.rs:4129
 #, rust-format
-msgid "Built with love by {name}"
-msgstr "{name}が心を込めて制作"
+msgid "Based on Spotifast by {name}"
+msgstr "{name} の Spotifast がベースです"
 
 #: src/ui/widgets.rs:4265
 msgid "Host"
@@ -4418,3 +4418,28 @@ msgstr ""
 
 #~ msgid "min"
 #~ msgstr "分"
+
+#: src/ui/collection.rs
+msgctxt "column heading"
+msgid "TITLE"
+msgstr "タイトル"
+
+#: src/ui/collection.rs
+msgctxt "column heading"
+msgid "ALBUM"
+msgstr "アルバム"
+
+#: src/ui/collection.rs
+msgctxt "column heading"
+msgid "ADDED BY"
+msgstr "追加した人"
+
+#: src/ui/collection.rs
+msgctxt "column heading"
+msgid "DATE ADDED"
+msgstr "追加日"
+
+#: src/ui/collection.rs
+msgctxt "column heading"
+msgid "PLAYS"
+msgstr "再生回数"

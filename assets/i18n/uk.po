@@ -720,8 +720,8 @@ msgstr "Очистити"
 #. Translators: {name} is replaced by the author's name, shown as a link.
 #: src/ui/widgets.rs:4129
 #, rust-format
-msgid "Built with love by {name}"
-msgstr "Створено з любов’ю: {name}"
+msgid "Based on Spotifast by {name}"
+msgstr "На основі Spotifast, автор: {name}"
 
 #: src/ui/widgets.rs:4265
 msgid "Host"
@@ -4476,3 +4476,28 @@ msgstr ""
 
 #~ msgid "min"
 #~ msgstr "хв"
+
+#: src/ui/collection.rs
+msgctxt "column heading"
+msgid "TITLE"
+msgstr "НАЗВА"
+
+#: src/ui/collection.rs
+msgctxt "column heading"
+msgid "ALBUM"
+msgstr "АЛЬБОМ"
+
+#: src/ui/collection.rs
+msgctxt "column heading"
+msgid "ADDED BY"
+msgstr "ХТО ДОДАВ"
+
+#: src/ui/collection.rs
+msgctxt "column heading"
+msgid "DATE ADDED"
+msgstr "ДАТА ДОДАВАННЯ"
+
+#: src/ui/collection.rs
+msgctxt "column heading"
+msgid "PLAYS"
+msgstr "ПРОСЛУХОВУВАННЯ"

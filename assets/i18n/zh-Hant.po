@@ -709,8 +709,8 @@ msgstr "清除"
 #. Translators: {name} is replaced by the author's name, shown as a link.
 #: src/ui/widgets.rs:4129
 #, rust-format
-msgid "Built with love by {name}"
-msgstr "由 {name} 用心打造"
+msgid "Based on Spotifast by {name}"
+msgstr "以 {name} 的 Spotifast 為基礎"
 
 #: src/ui/widgets.rs:4265
 msgid "Host"
@@ -4279,3 +4279,28 @@ msgstr ""
 
 #~ msgid "min"
 #~ msgstr "分鐘"
+
+#: src/ui/collection.rs
+msgctxt "column heading"
+msgid "TITLE"
+msgstr "標題"
+
+#: src/ui/collection.rs
+msgctxt "column heading"
+msgid "ALBUM"
+msgstr "專輯"
+
+#: src/ui/collection.rs
+msgctxt "column heading"
+msgid "ADDED BY"
+msgstr "新增者"
+
+#: src/ui/collection.rs
+msgctxt "column heading"
+msgid "DATE ADDED"
+msgstr "新增日期"
+
+#: src/ui/collection.rs
+msgctxt "column heading"
+msgid "PLAYS"
+msgstr "播放次數"
