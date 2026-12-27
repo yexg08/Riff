@@ -192,7 +192,7 @@ pub type ThemePair = fastframe_theme::Pair<Palette>;
 pub fn enable_desktop_themes(catalog: &mut Catalog) {
     catalog.enable_desktop_themes(fastframe_theme::DesktopThemes {
         slug: "riff",
-        omarchy_template: include_str!("../contrib/omarchy/spotifast.json.tpl"),
+        omarchy_template: include_str!("../contrib/omarchy/riff.json.tpl"),
         // The first template blended every shade from the background and
         // foreground; an unchanged copy of it is upgraded to Omarchy's own
         // semantic shades.
@@ -1531,7 +1531,7 @@ pub(crate) mod tests {
     fn the_shipped_omarchy_files_are_the_shared_ones() {
         let lines = |text: &str| text.replace("\r\n", "\n");
         assert_eq!(
-            lines(include_str!("../contrib/omarchy/spotifast-theme")),
+            lines(include_str!("../contrib/omarchy/riff-theme")),
             lines(&fastframe_theme::omarchy::hook_script("riff"))
         );
         // The first template was the shared one, so an unchanged copy of it
@@ -1551,7 +1551,7 @@ pub(crate) mod tests {
             darker_background\t#181d20\nlighter_background\t#343f44\nforeground\t#d3c6aa\n\
             muted\t#475258\nselection\t#3d484d\nred\t#e67e80\nyellow\t#dbbc7f\nmode\tdark\n";
         let text = fastframe_theme::omarchy::render_seed::<Palette>(
-            include_str!("../contrib/omarchy/spotifast.json.tpl"),
+            include_str!("../contrib/omarchy/riff.json.tpl"),
             colors,
         )
         .unwrap();
