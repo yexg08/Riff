@@ -578,18 +578,24 @@ pub fn show(app: &mut App, ui: &mut egui::Ui) {
         app.settings.sidebar_width,
         ui.available_width() - super::topbar::least_width(ui.ctx()) - beside,
     );
+    let skin = crate::style::current(ui.ctx());
+    let inner = Margin {
+        left: 12,
+        right: 8,
+        top,
+        bottom: if expanded_art { 0 } else { 8 },
+    };
     let panel = egui::Panel::left("sidebar")
         .resizable(true)
         .default_size(app.settings.sidebar_width)
         .size_range(fit.range.clone())
         .show_separator_line(false)
-        .frame(Frame::new().fill(palette.panel).inner_margin(Margin {
-            left: 12,
-            right: 8,
-            top,
-            bottom: if expanded_art { 0 } else { 8 },
-        }));
+        .frame(
+            skin.side(&palette, crate::style::Place::Left)
+                .inner_margin(inner),
+        );
     let response = panel.show(ui, |ui| {
+        skin.rim(ui, ui.max_rect() + inner);
         let art_rect = expanded_art.then(|| expanded_art_rect(ui));
         if let Some(rect) = art_rect.filter(|_| !floating_art) {
             reserve_expanded_art(ui, rect);
@@ -1026,11 +1032,36 @@ fn nav_row(
 ) -> egui::Response {
     let (rect, response) = ui.allocate_exact_size(vec2(ui.available_width(), 40.0), Sense::click());
     if ui.is_rect_visible(rect) {
-        let color = if active || response.hovered() {
+        let mut color = if active || response.hovered() {
             palette.text
         } else {
             palette.secondary
         };
+        if crate::style::eased(ui.ctx()) {
+            let here = crate::style::ease(ui.ctx(), response.id.with("here"), active, 0.2);
+            let near = crate::style::ease(ui.ctx(), response.id, response.hovered(), 0.14);
+            color = palette
+                .secondary
+                .lerp_to_gamma(palette.text, here.max(near));
+            ui.painter().rect_filled(
+                rect.shrink2(vec2(0.0, 1.0)),
+                CornerRadius::same(10),
+                palette.surface_hover.gamma_multiply(here.max(near * 0.55)),
+            );
+            // the slanted cut of the logo marks the page that is open
+            let half = 7.5 * here;
+            let (x, y) = (rect.left() + 4.5, rect.center().y);
+            ui.painter().add(egui::Shape::convex_polygon(
+                vec![
+                    pos2(x - half * 0.3, y - half),
+                    pos2(x - half * 0.3 + 3.0, y - half),
+                    pos2(x + half * 0.3 + 3.0, y + half),
+                    pos2(x + half * 0.3, y + half),
+                ],
+                palette.accent.gamma_multiply(here),
+                egui::Stroke::NONE,
+            ));
+        }
         let icon_rect =
             Rect::from_center_size(pos2(rect.left() + 22.0, rect.center().y), Vec2::splat(22.0));
         icon.image(color, 22.0).paint_at(ui, icon_rect);

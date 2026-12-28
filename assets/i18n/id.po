@@ -4406,3 +4406,101 @@ msgstr "TANGGAL DITAMBAHKAN"
 msgctxt "column heading"
 msgid "PLAYS"
 msgstr "DIPUTAR"
+
+#: src/ui/settings.rs
+msgid "Style"
+msgstr "Gaya"
+
+#: src/ui/settings.rs
+msgid "The shape of the panels and what shows behind them."
+msgstr "Bentuk panel dan apa yang terlihat di belakangnya."
+
+#: src/ui/settings.rs
+msgid "Background strength"
+msgstr "Kekuatan latar belakang"
+
+#: src/ui/settings.rs
+msgid "How much of the background shows through."
+msgstr "Seberapa banyak latar belakang yang terlihat."
+
+#: src/style.rs
+msgctxt "window style"
+msgid "Islands"
+msgstr "Pulau"
+
+#: src/style.rs
+msgctxt "window style"
+msgid "Glass"
+msgstr "Kaca"
+
+#: src/style.rs
+msgctxt "window style"
+msgid "Blurred"
+msgstr "Buram"
+
+#: src/style.rs
+msgctxt "window style"
+msgid "Acrylic"
+msgstr "Akrilik"
+
+#: src/style.rs
+msgctxt "window style"
+msgid "Classic"
+msgstr "Klasik"
+
+#: src/ui/settings.rs
+msgid "Background"
+msgstr "Latar belakang"
+
+#: src/ui/settings.rs
+msgid "What the background is made from."
+msgstr "Sumber latar belakang."
+
+#: src/ui/settings.rs
+msgid "Change with the song"
+msgstr "Ubah mengikuti lagu"
+
+#: src/ui/settings.rs
+msgid "Turn off to keep the background as it is now."
+msgstr "Matikan untuk mempertahankan latar belakang seperti sekarang."
+
+#: src/ui/settings.rs
+msgid "Background colours"
+msgstr "Warna latar belakang"
+
+#: src/ui/settings.rs
+msgid "Very light or very dark colours are adjusted so words stay readable."
+msgstr "Warna yang sangat terang atau sangat gelap disesuaikan agar teks tetap terbaca."
+
+#: src/ui/settings.rs
+msgid "Background picture"
+msgstr "Gambar latar belakang"
+
+#: src/ui/settings.rs
+#, rust-format
+msgid "A {kind} file is in use."
+msgstr "Berkas {kind} sedang dipakai."
+
+#: src/ui/settings.rs
+msgid "A picture or a GIF from this computer."
+msgstr "Gambar atau GIF dari komputer ini."
+
+#: src/ui/settings.rs
+msgid "Song cover"
+msgstr "Sampul lagu"
+
+#: src/ui/settings.rs
+msgid "Colours"
+msgstr "Warna"
+
+#: src/ui/settings.rs
+msgid "Picture or GIF"
+msgstr "Gambar atau GIF"
+
+#: src/ui/settings.rs
+msgid "Choose file"
+msgstr "Pilih berkas"
+
+#: src/ui/settings.rs
+msgid "This file can't be used as a background."
+msgstr "Berkas ini tidak bisa dipakai sebagai latar belakang."

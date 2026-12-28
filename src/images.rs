@@ -351,6 +351,14 @@ impl ArtLoader {
         .unwrap_or_else(|error| Err(error.to_string()))
     }
 
+    /// the cover small and out of focus for the background of the window
+    pub async fn soft(&self, url: &str) -> Result<image::RgbImage, String> {
+        let bytes = self.fetch(url).await?;
+        tokio::task::spawn_blocking(move || decode(&bytes).map(|cover| soften(&cover)))
+            .await
+            .unwrap_or_else(|error| Err(error.to_string()))
+    }
+
     /// Drops the held source bytes once egui has made a texture. The disk
     /// cache remains for later reloads. Answers whether any bytes were still
     /// held, which is true once per load: the frame the texture first
@@ -780,6 +788,15 @@ impl BytesLoader for ArtLoader {
             })
             .sum()
     }
+}
+
+/// a cover blurred until only its colours and big shapes are left
+pub fn soften(cover: &image::DynamicImage) -> image::RgbImage {
+    const SIDE: u32 = 96;
+    let small = cover
+        .resize_to_fill(SIDE, SIDE, image::imageops::FilterType::Triangle)
+        .to_rgb8();
+    image::imageops::blur(&small, 7.0)
 }
 
 /// The most colours [`art_palette`] reads from one cover.

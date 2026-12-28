@@ -4490,3 +4490,101 @@ msgstr "ДАТА ДОБАВЛЕНИЯ"
 msgctxt "column heading"
 msgid "PLAYS"
 msgstr "ПРОСЛУШИВАНИЯ"
+
+#: src/ui/settings.rs
+msgid "Style"
+msgstr "Стиль"
+
+#: src/ui/settings.rs
+msgid "The shape of the panels and what shows behind them."
+msgstr "Форма панелей и то, что видно за ними."
+
+#: src/ui/settings.rs
+msgid "Background strength"
+msgstr "Яркость фона"
+
+#: src/ui/settings.rs
+msgid "How much of the background shows through."
+msgstr "Насколько сильно просвечивает фон."
+
+#: src/style.rs
+msgctxt "window style"
+msgid "Islands"
+msgstr "Острова"
+
+#: src/style.rs
+msgctxt "window style"
+msgid "Glass"
+msgstr "Стекло"
+
+#: src/style.rs
+msgctxt "window style"
+msgid "Blurred"
+msgstr "Размытие"
+
+#: src/style.rs
+msgctxt "window style"
+msgid "Acrylic"
+msgstr "Акрил"
+
+#: src/style.rs
+msgctxt "window style"
+msgid "Classic"
+msgstr "Классика"
+
+#: src/ui/settings.rs
+msgid "Background"
+msgstr "Фон"
+
+#: src/ui/settings.rs
+msgid "What the background is made from."
+msgstr "Из чего состоит фон."
+
+#: src/ui/settings.rs
+msgid "Change with the song"
+msgstr "Менять вместе с песней"
+
+#: src/ui/settings.rs
+msgid "Turn off to keep the background as it is now."
+msgstr "Выключите, чтобы фон остался таким, как сейчас."
+
+#: src/ui/settings.rs
+msgid "Background colours"
+msgstr "Цвета фона"
+
+#: src/ui/settings.rs
+msgid "Very light or very dark colours are adjusted so words stay readable."
+msgstr "Очень светлые или очень тёмные цвета подстраиваются, чтобы текст читался."
+
+#: src/ui/settings.rs
+msgid "Background picture"
+msgstr "Картинка фона"
+
+#: src/ui/settings.rs
+#, rust-format
+msgid "A {kind} file is in use."
+msgstr "Используется файл {kind}."
+
+#: src/ui/settings.rs
+msgid "A picture or a GIF from this computer."
+msgstr "Картинка или GIF с этого компьютера."
+
+#: src/ui/settings.rs
+msgid "Song cover"
+msgstr "Обложка песни"
+
+#: src/ui/settings.rs
+msgid "Colours"
+msgstr "Цвета"
+
+#: src/ui/settings.rs
+msgid "Picture or GIF"
+msgstr "Картинка или GIF"
+
+#: src/ui/settings.rs
+msgid "Choose file"
+msgstr "Выбрать файл"
+
+#: src/ui/settings.rs
+msgid "This file can't be used as a background."
+msgstr "Этот файл нельзя использовать как фон."

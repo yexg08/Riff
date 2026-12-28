@@ -28,17 +28,20 @@ pub fn side_panel(app: &mut App, ui: &mut egui::Ui) {
         app.settings.queue_width,
         ui.available_width() - super::topbar::least_width(ui.ctx()),
     );
+    let skin = crate::style::current(ui.ctx());
     let panel = egui::Panel::right("friends-panel")
         .resizable(true)
         .default_size(app.settings.queue_width)
         .size_range(fit.range.clone())
         .show_separator_line(false)
         .frame(
-            Frame::new()
-                .fill(palette.panel)
+            skin.side(&palette, crate::style::Place::Right)
                 .inner_margin(Margin::symmetric(12, 12)),
         );
     let response = panel.show(ui, |ui| {
+        skin.rim(ui, ui.max_rect().expand(12.0));
+        let entering = super::entrance(ui.ctx(), "side", "friends-panel");
+        let start = super::begin_entrance(ui, entering);
         // The panel sits where the Queue would, under the same controls.
         let window_controls =
             super::window_controls_reservation(ui.ctx(), true, false, ui.available_width());
@@ -75,6 +78,7 @@ pub fn side_panel(app: &mut App, ui: &mut egui::Ui) {
             .id_salt("friends-panel-scroll")
             .auto_shrink([false, false])
             .show(ui, |ui| contents(app, ui));
+        super::end_entrance(ui, start, entering, egui::vec2(28.0, 0.0));
     });
     // The Listening activity panel shares the Queue panel's width, so switching
     // between the two never moves the page.

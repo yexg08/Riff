@@ -1,7 +1,7 @@
 //! The now-playing bar along the bottom of the window.
 
 use egui::emath::GuiRounding as _;
-use egui::{Align, Color32, Frame, Layout, Margin, Rect, Sense, UiBuilder, Vec2, pos2, vec2};
+use egui::{Align, Color32, Layout, Margin, Rect, Sense, UiBuilder, Vec2, pos2, vec2};
 
 use crate::app::{App, NowPlaying};
 use crate::i18n::gettext;
@@ -46,22 +46,25 @@ pub(crate) fn end_tint_session(ctx: &egui::Context) {
 
 pub fn show(app: &mut App, ui: &mut egui::Ui) {
     let palette = app.palette;
-    let fill = eased_fill(ui.ctx(), palette.panel, app.now_playing_tint());
+    let tint = (!app.background_fixed())
+        .then(|| app.now_playing_tint())
+        .flatten();
+    let fill = eased_fill(ui.ctx(), palette.panel, tint);
+    let skin = crate::style::current(ui.ctx());
     egui::Panel::bottom("player-bar")
-        .exact_size(theme::PLAYER_BAR_HEIGHT)
+        .exact_size(theme::PLAYER_BAR_HEIGHT + skin.bar_extra())
         .resizable(false)
         .show_separator_line(false)
-        .frame(
-            Frame::new()
-                .fill(fill)
-                .inner_margin(Margin::symmetric(16, 0)),
-        )
+        .frame(skin.bar(fill).inner_margin(Margin::symmetric(16, 0)))
         .show(ui, |ui| {
             let rect = ui.max_rect();
             let now = app.now_playing();
             // The whole bar, margins included, behind everything else.
             let behind = rect.expand2(vec2(16.0, 0.0));
-            if visualizer(app, ui, behind, now.as_ref()) {
+            skin.rim(ui, behind);
+            // the bars stay clear of round corners
+            let moving = behind.shrink2(vec2(f32::from(skin.radius) * 0.6, 0.0));
+            if visualizer(app, ui, moving, now.as_ref()) {
                 theme::visualiser_frame(ui.ctx(), app.visualiser_fps());
             }
             // Its empty space is the visualizer's control, as Winamp's
@@ -78,11 +81,13 @@ pub fn show(app: &mut App, ui: &mut egui::Ui) {
             if empty.as_ref().is_some_and(egui::Response::clicked) {
                 app.actions.push(Action::CyclePlayerBarVis);
             }
-            ui.painter().hline(
-                rect.x_range(),
-                rect.top() + 0.5,
-                egui::Stroke::new(1.0, palette.outline),
-            );
+            if skin.gap == 0 {
+                ui.painter().hline(
+                    rect.x_range(),
+                    rect.top() + 0.5,
+                    egui::Stroke::new(1.0, palette.outline),
+                );
+            }
             let width = rect.width();
             let side = (width * 0.3).clamp(200.0, 420.0);
             let cy = rect.center().y;

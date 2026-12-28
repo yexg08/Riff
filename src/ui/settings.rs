@@ -7,6 +7,7 @@ use crate::app::App;
 use crate::i18n::{gettext, ngettext, pgettext};
 use crate::model::{Action, Dialog};
 use crate::settings::{LanguageChoice, ProxyMode, ThemeChoice};
+use crate::style::BackgroundSource;
 use crate::theme::{self, Icon, Palette};
 use crate::winamp::SkinKind;
 
@@ -388,6 +389,167 @@ fn section(
             add_contents(ui);
         });
     ui.add_space(8.0);
+}
+
+/// what the background is made from and the choices of each kind
+fn background_rows(
+    app: &mut App,
+    ui: &mut egui::Ui,
+    needle: &str,
+    section: &str,
+    rows: &[RowText<'_>],
+    changed: &mut bool,
+) {
+    let palette = app.palette;
+    let locale = app.locale;
+    let choices = [
+        (BackgroundSource::Song, gettext(locale, "Song cover")),
+        (BackgroundSource::Colours, gettext(locale, "Colours")),
+        (BackgroundSource::Picture, gettext(locale, "Picture or GIF")),
+    ];
+    const GAP: f32 = 6.0;
+    let width = choices
+        .iter()
+        .map(|(_, label)| theme::soft_button_width(ui, label))
+        .sum::<f32>()
+        + GAP * (choices.len() - 1) as f32;
+    filtered_row_sized(ui, &palette, needle, section, &rows[15], width, |ui| {
+        // laid from the right so the last one goes first
+        ui.horizontal_wrapped(|ui| {
+            ui.spacing_mut().item_spacing = egui::Vec2::splat(GAP);
+            for (source, label) in choices.iter().rev() {
+                let chosen = app.settings.background_source == *source;
+                if theme::soft_button(ui, &palette, None, label, chosen).clicked() && !chosen {
+                    app.actions.push(Action::SetBackgroundSource(*source));
+                }
+            }
+        });
+    });
+    filtered_row(ui, &palette, needle, section, &rows[16], |ui| {
+        let mut follows = app.settings.background_held.is_none();
+        if widgets::switch(ui, &palette, &rows[16].title, &mut follows).changed() {
+            app.actions.push(Action::SetBackgroundFollows(follows));
+        }
+    });
+    filtered_row(ui, &palette, needle, section, &rows[17], |ui| {
+        ui.horizontal(|ui| {
+            ui.spacing_mut().item_spacing.x = GAP;
+            ui.spacing_mut().interact_size = egui::vec2(40.0, 28.0);
+            // laid from the right as the row is so they read as the lights do
+            for colour in app.settings.background_colours.iter_mut().rev() {
+                if ui.color_edit_button_srgb(colour).changed() {
+                    *changed = true;
+                }
+            }
+        });
+    });
+    let choose = gettext(locale, "Choose file");
+    let remove = gettext(locale, "Remove");
+    let width = theme::soft_button_width(ui, &choose) + theme::soft_button_width(ui, &remove) + GAP;
+    filtered_row_sized(ui, &palette, needle, section, &rows[18], width, |ui| {
+        ui.horizontal(|ui| {
+            ui.spacing_mut().item_spacing.x = GAP;
+            if app.settings.background_picture.is_some()
+                && theme::soft_button(ui, &palette, None, &remove, false).clicked()
+            {
+                app.actions.push(Action::RemoveWallpaper);
+            }
+            if theme::soft_button(ui, &palette, Some(Icon::ExternalLink), &choose, false).clicked()
+            {
+                app.actions.push(Action::ChooseWallpaper);
+            }
+        });
+    });
+}
+
+/// one card for each style with a small drawing of it
+fn style_picker(app: &mut App, ui: &mut egui::Ui, row: &RowText<'_>) {
+    use crate::style::Style;
+    let palette = app.palette;
+    // the drawings start from the colours the theme gave and not from those
+    // the style in use made of them
+    let dark = palette.dark;
+    let plain = app.settings.cached_palette(dark).unwrap_or_else(|| {
+        if dark {
+            Palette::dark()
+        } else {
+            Palette::light()
+        }
+    });
+    theme::text(ui, row.title.as_ref(), theme::medium(14.0), palette.text);
+    ui.add_space(2.0);
+    theme::text(
+        ui,
+        row.description.as_ref(),
+        theme::regular(12.5),
+        palette.secondary,
+    );
+    ui.add_space(10.0);
+    const GAP: f32 = 12.0;
+    const LABEL: f32 = 26.0;
+    let room = ui.available_width();
+    let columns = ((room + GAP) / (118.0 + GAP)).floor().clamp(1.0, 5.0);
+    // a point less so rounding never sends the last card to a new row
+    let width = ((room - GAP * (columns - 1.0)) / columns - 1.0)
+        .floor()
+        .min(150.0);
+    ui.horizontal_wrapped(|ui| {
+        ui.spacing_mut().item_spacing = egui::vec2(GAP, GAP);
+        for style in Style::ALL {
+            if style == Style::Acrylic && !cfg!(windows) {
+                continue;
+            }
+            let label = style.label(app.locale);
+            let chosen = app.settings.style == style;
+            let height = (width * 0.62).round();
+            let (rect, response) =
+                ui.allocate_exact_size(egui::vec2(width, height + LABEL), egui::Sense::click());
+            response.widget_info(|| {
+                egui::WidgetInfo::selected(
+                    egui::Role::RadioButton,
+                    ui.is_enabled(),
+                    chosen,
+                    label.as_ref(),
+                )
+            });
+            if ui.is_rect_visible(rect) {
+                let picture = egui::Rect::from_min_size(rect.min, egui::vec2(width, height));
+                let own = (app.settings.background_source == BackgroundSource::Colours)
+                    .then_some(&app.settings.background_colours[..]);
+                let art = own.or_else(|| app.now_playing_palette());
+                super::backdrop::swatch(ui, picture, style, &plain, art);
+                let near = crate::style::ease(ui.ctx(), response.id, response.hovered(), 0.14);
+                let (line, color) = if chosen {
+                    (2.0, palette.accent)
+                } else {
+                    let color = palette.outline.lerp_to_gamma(palette.secondary, near);
+                    (1.0, color)
+                };
+                ui.painter().rect_stroke(
+                    picture,
+                    8.0,
+                    Stroke::new(line, color),
+                    egui::StrokeKind::Outside,
+                );
+                ui.painter().text(
+                    egui::pos2(rect.center().x, rect.bottom() - LABEL / 2.0 + 2.0),
+                    egui::Align2::CENTER_CENTER,
+                    label.as_ref(),
+                    theme::medium(13.0),
+                    if chosen {
+                        palette.text
+                    } else {
+                        palette.secondary
+                    },
+                );
+            }
+            theme::focus_ring(ui, &response);
+            if response.clicked() {
+                app.actions.push(Action::SetStyle(style));
+            }
+        }
+    });
+    ui.add_space(14.0);
 }
 
 /// What the local files row says: the folder and how many songs it holds,
@@ -1322,6 +1484,60 @@ pub fn show(app: &mut App, ui: &mut egui::Ui) {
         ),
         pair_row(fastframe_theme::Base::Light),
         pair_row(fastframe_theme::Base::Dark),
+        RowText::new(
+            gettext(locale, "Style"),
+            gettext(
+                locale,
+                "The shape of the panels and what shows behind them.",
+            ),
+        ),
+        RowText::new(
+            gettext(locale, "Background strength"),
+            gettext(locale, "How much of the background shows through."),
+        )
+        .when(app.settings.style.effective() != crate::style::Style::Classic),
+        RowText::new(
+            gettext(locale, "Background"),
+            gettext(locale, "What the background is made from."),
+        )
+        .when(app.settings.style != crate::style::Style::Classic),
+        RowText::new(
+            gettext(locale, "Change with the song"),
+            gettext(locale, "Turn off to keep the background as it is now."),
+        )
+        .when(
+            app.settings.style != crate::style::Style::Classic
+                && app.settings.background_source == BackgroundSource::Song,
+        ),
+        RowText::new(
+            gettext(locale, "Background colours"),
+            gettext(
+                locale,
+                "Very light or very dark colours are adjusted so words stay readable.",
+            ),
+        )
+        .when(
+            app.settings.style != crate::style::Style::Classic
+                && app.settings.background_source == BackgroundSource::Colours,
+        ),
+        RowText::new(
+            gettext(locale, "Background picture"),
+            match app
+                .settings
+                .background_picture
+                .as_ref()
+                .and_then(|path| path.extension())
+            {
+                Some(extension) => gettext(locale, "A {kind} file is in use.")
+                    .replace("{kind}", &extension.to_string_lossy().to_uppercase())
+                    .into(),
+                None => gettext(locale, "A picture or a GIF from this computer."),
+            },
+        )
+        .when(
+            app.settings.style != crate::style::Style::Classic
+                && app.settings.background_source == BackgroundSource::Picture,
+        ),
     ];
     for index in [8, 9, 10] {
         appearance_rows[index].available &= visualizers;
@@ -1329,6 +1545,47 @@ pub fn show(app: &mut App, ui: &mut egui::Ui) {
     if section_matches(&needle, &appearance, &appearance_rows) {
         any_visible = true;
         section(ui, &palette, &appearance, |ui| {
+            if appearance_rows[13].matches(&needle, &appearance) {
+                style_picker(app, ui, &appearance_rows[13]);
+            }
+            background_rows(
+                app,
+                ui,
+                &needle,
+                &appearance,
+                &appearance_rows,
+                &mut changed,
+            );
+            filtered_row(
+                ui,
+                &palette,
+                &needle,
+                &appearance,
+                &appearance_rows[14],
+                |ui| {
+                    let width = 200.0_f32.min(ui.available_width());
+                    let id = ui.make_persistent_id("style-strength");
+                    let strength = app.settings.style_strength;
+                    match widgets::thin_slider(
+                        ui,
+                        &palette,
+                        id,
+                        &appearance_rows[14].title,
+                        strength,
+                        width,
+                        None,
+                    ) {
+                        widgets::SliderEvent::Dragging(value) => {
+                            app.settings.style_strength = value;
+                        }
+                        widgets::SliderEvent::Committed(value) => {
+                            app.settings.style_strength = value;
+                            changed = true;
+                        }
+                        widgets::SliderEvent::None => {}
+                    }
+                },
+            );
             // Wide enough for the theme's two buttons side by side.
             let theme_buttons_width = theme::soft_button_width(ui, &theme_guide)
                 + theme::soft_button_width(ui, &themes_folder)

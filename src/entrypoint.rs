@@ -659,7 +659,12 @@ pub(crate) fn run() -> eframe::Result<()> {
         };
         #[cfg(not(feature = "demo"))]
         let options = native_options(false, mini, None, geometry);
-        let options = profile_options(options, window_file.clone());
+        let mut options = profile_options(options, window_file.clone());
+        // the desktop only shows through a window that was made for it and
+        // every window is made so that the style can change without closing
+        if cfg!(windows) {
+            options.viewport = options.viewport.with_transparent(true);
+        }
         #[cfg(windows)]
         let thumbbar_enabled = desktop_surfaces && options.viewport.taskbar != Some(false);
         #[cfg(target_os = "linux")]
@@ -746,6 +751,8 @@ pub(crate) fn run() -> eframe::Result<()> {
                 drag: demo_drag,
                 stalls: fastframe_shell::StallWatch::default(),
                 screen_asked: None,
+                #[cfg(windows)]
+                material: None,
             }))
         }));
         fastframe_graphics::Graphics::new("Riff")
@@ -1365,6 +1372,9 @@ struct Shell {
     /// Where the window was when it last asked its monitor's refresh rate,
     /// and when.
     screen_asked: Option<(Option<egui::Rect>, std::time::Instant)>,
+    /// whether the window was last asked to be acrylic and in the dark theme
+    #[cfg(windows)]
+    material: Option<(bool, bool)>,
 }
 
 impl Shell {
@@ -1541,6 +1551,29 @@ impl Shell {
     }
 }
 
+#[cfg(windows)]
+impl Shell {
+    /// puts the material the style asks for on the window while it is open
+    fn dress_window(&mut self, frame: &eframe::Frame) {
+        use raw_window_handle::{HasWindowHandle, RawWindowHandle};
+        let settings = &self.app.settings;
+        let wanted = !settings.winamp_window && settings.style == riff::style::Style::Acrylic;
+        let asked = (wanted, self.app.palette.dark);
+        if self.material == Some(asked) {
+            return;
+        }
+        let Ok(handle) = frame.window_handle() else {
+            return;
+        };
+        let RawWindowHandle::Win32(window) = handle.as_raw() else {
+            return;
+        };
+        self.material = Some(asked);
+        // the window is the one of this frame and of this thread
+        unsafe { riff::style::wear_acrylic(window.hwnd.get(), wanted, asked.1) };
+    }
+}
+
 impl eframe::App for Shell {
     /// egui's memory stays out of every profile: its options carry a zoom,
     /// which would be restored over the app's own (settings.zoom) and would
@@ -1566,6 +1599,8 @@ impl eframe::App for Shell {
     }
 
     fn logic(&mut self, ctx: &egui::Context, frame: &mut eframe::Frame) {
+        #[cfg(windows)]
+        self.dress_window(frame);
         // Taken out for the pass, so the logic can borrow the whole shell.
         let mut stalls = std::mem::take(&mut self.stalls);
         stalls.logic(|| self.run_logic(ctx, frame));
@@ -1581,8 +1616,13 @@ impl eframe::App for Shell {
     /// The mini player's window is see-through where the skin leaves it
     /// out; the big window paints itself over eframe's own ground.
     fn clear_color(&self, _visuals: &egui::Visuals) -> [f32; 4] {
-        if self.app.settings.winamp_window {
+        if self.app.settings.winamp_window
+            || self.app.settings.style.effective() == riff::style::Style::Acrylic
+        {
             [0.0; 4]
+        } else if cfg!(windows) {
+            // solid because the window itself lets the desktop through
+            egui::Color32::from_rgb(12, 12, 12).to_normalized_gamma_f32()
         } else {
             egui::Color32::from_rgba_unmultiplied(12, 12, 12, 180).to_normalized_gamma_f32()
         }

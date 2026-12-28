@@ -4472,3 +4472,101 @@ msgstr "TOEGEVOEGD OP"
 msgctxt "column heading"
 msgid "PLAYS"
 msgstr "KEER AFGESPEELD"
+
+#: src/ui/settings.rs
+msgid "Style"
+msgstr "Stijl"
+
+#: src/ui/settings.rs
+msgid "The shape of the panels and what shows behind them."
+msgstr "De vorm van de panelen en wat erachter te zien is."
+
+#: src/ui/settings.rs
+msgid "Background strength"
+msgstr "Sterkte van de achtergrond"
+
+#: src/ui/settings.rs
+msgid "How much of the background shows through."
+msgstr "Hoeveel van de achtergrond doorschijnt."
+
+#: src/style.rs
+msgctxt "window style"
+msgid "Islands"
+msgstr "Eilanden"
+
+#: src/style.rs
+msgctxt "window style"
+msgid "Glass"
+msgstr "Glas"
+
+#: src/style.rs
+msgctxt "window style"
+msgid "Blurred"
+msgstr "Vervaagd"
+
+#: src/style.rs
+msgctxt "window style"
+msgid "Acrylic"
+msgstr "Acryl"
+
+#: src/style.rs
+msgctxt "window style"
+msgid "Classic"
+msgstr "Klassiek"
+
+#: src/ui/settings.rs
+msgid "Background"
+msgstr "Achtergrond"
+
+#: src/ui/settings.rs
+msgid "What the background is made from."
+msgstr "Waar de achtergrond van gemaakt is."
+
+#: src/ui/settings.rs
+msgid "Change with the song"
+msgstr "Meeveranderen met het nummer"
+
+#: src/ui/settings.rs
+msgid "Turn off to keep the background as it is now."
+msgstr "Zet uit om de achtergrond te houden zoals hij nu is."
+
+#: src/ui/settings.rs
+msgid "Background colours"
+msgstr "Achtergrondkleuren"
+
+#: src/ui/settings.rs
+msgid "Very light or very dark colours are adjusted so words stay readable."
+msgstr "Heel lichte of heel donkere kleuren worden aangepast zodat tekst leesbaar blijft."
+
+#: src/ui/settings.rs
+msgid "Background picture"
+msgstr "Achtergrondafbeelding"
+
+#: src/ui/settings.rs
+#, rust-format
+msgid "A {kind} file is in use."
+msgstr "Er wordt een {kind}-bestand gebruikt."
+
+#: src/ui/settings.rs
+msgid "A picture or a GIF from this computer."
+msgstr "Een afbeelding of GIF van deze computer."
+
+#: src/ui/settings.rs
+msgid "Song cover"
+msgstr "Hoes van het nummer"
+
+#: src/ui/settings.rs
+msgid "Colours"
+msgstr "Kleuren"
+
+#: src/ui/settings.rs
+msgid "Picture or GIF"
+msgstr "Afbeelding of GIF"
+
+#: src/ui/settings.rs
+msgid "Choose file"
+msgstr "Bestand kiezen"
+
+#: src/ui/settings.rs
+msgid "This file can't be used as a background."
+msgstr "Dit bestand kan niet als achtergrond worden gebruikt."

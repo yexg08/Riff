@@ -4501,3 +4501,101 @@ msgstr "ДАТА ДОДАВАННЯ"
 msgctxt "column heading"
 msgid "PLAYS"
 msgstr "ПРОСЛУХОВУВАННЯ"
+
+#: src/ui/settings.rs
+msgid "Style"
+msgstr "Стиль"
+
+#: src/ui/settings.rs
+msgid "The shape of the panels and what shows behind them."
+msgstr "Форма панелей і те, що видно за ними."
+
+#: src/ui/settings.rs
+msgid "Background strength"
+msgstr "Яскравість тла"
+
+#: src/ui/settings.rs
+msgid "How much of the background shows through."
+msgstr "Наскільки сильно просвічує тло."
+
+#: src/style.rs
+msgctxt "window style"
+msgid "Islands"
+msgstr "Острови"
+
+#: src/style.rs
+msgctxt "window style"
+msgid "Glass"
+msgstr "Скло"
+
+#: src/style.rs
+msgctxt "window style"
+msgid "Blurred"
+msgstr "Розмиття"
+
+#: src/style.rs
+msgctxt "window style"
+msgid "Acrylic"
+msgstr "Акрил"
+
+#: src/style.rs
+msgctxt "window style"
+msgid "Classic"
+msgstr "Класика"
+
+#: src/ui/settings.rs
+msgid "Background"
+msgstr "Тло"
+
+#: src/ui/settings.rs
+msgid "What the background is made from."
+msgstr "З чого складається тло."
+
+#: src/ui/settings.rs
+msgid "Change with the song"
+msgstr "Змінювати разом із піснею"
+
+#: src/ui/settings.rs
+msgid "Turn off to keep the background as it is now."
+msgstr "Вимкніть, щоб тло залишилося таким, як зараз."
+
+#: src/ui/settings.rs
+msgid "Background colours"
+msgstr "Кольори тла"
+
+#: src/ui/settings.rs
+msgid "Very light or very dark colours are adjusted so words stay readable."
+msgstr "Дуже світлі або дуже темні кольори підлаштовуються, щоб текст залишався читабельним."
+
+#: src/ui/settings.rs
+msgid "Background picture"
+msgstr "Зображення тла"
+
+#: src/ui/settings.rs
+#, rust-format
+msgid "A {kind} file is in use."
+msgstr "Використовується файл {kind}."
+
+#: src/ui/settings.rs
+msgid "A picture or a GIF from this computer."
+msgstr "Зображення або GIF з цього комп’ютера."
+
+#: src/ui/settings.rs
+msgid "Song cover"
+msgstr "Обкладинка пісні"
+
+#: src/ui/settings.rs
+msgid "Colours"
+msgstr "Кольори"
+
+#: src/ui/settings.rs
+msgid "Picture or GIF"
+msgstr "Зображення або GIF"
+
+#: src/ui/settings.rs
+msgid "Choose file"
+msgstr "Вибрати файл"
+
+#: src/ui/settings.rs
+msgid "This file can't be used as a background."
+msgstr "Цей файл не можна використати як тло."

@@ -512,6 +512,10 @@ fn sleep_track_wait(end: Instant, now: Instant, loading: bool) -> Duration {
     }
 }
 
+/// a picture of the background (its file and whether it is out of focus and
+/// toned for a dark theme)
+pub(crate) type WallpaperKey = (PathBuf, bool, bool);
+
 /// What Soloist's state does to the window: see `App::soloist_view`.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum SoloistView {
@@ -777,6 +781,17 @@ pub struct App {
     applied_dark: Option<bool>,
     /// Reveals new colours from the middle of the window outwards.
     theme_transition: fastframe_theme::Transition,
+    /// what shows behind the panels
+    pub(crate) backdrop: crate::ui::backdrop::Backdrop,
+    /// the last covers read out of focus (nothing for one that cannot be read)
+    pub(crate) soft_covers: Vec<(String, Option<std::sync::Arc<image::RgbImage>>)>,
+    soft_pending: Option<String>,
+    /// the picture of the person as last read and what it was read for
+    pub(crate) wallpaper: Option<(
+        WallpaperKey,
+        Option<std::sync::Arc<crate::wallpaper::Wallpaper>>,
+    )>,
+    wallpaper_pending: Option<WallpaperKey>,
     /// Whether colour changes are revealed. Tests that check which palette
     /// applies, on a context that never draws, turn it off.
     pub(crate) reveal_theme_changes: bool,
@@ -1011,7 +1026,7 @@ pub struct App {
     saved_writes: HashMap<String, bool>,
     pub accents: HashMap<String, Color32>,
     /// Each cover's colours, as read from the art, by the same URL.
-    art_palettes: HashMap<String, Vec<[u8; 3]>>,
+    pub(crate) art_palettes: HashMap<String, Vec<[u8; 3]>>,
     accent_pending: HashSet<String>,
     /// Covers that gave no colour, so nothing reads them again.
     accent_missing: HashSet<String>,
@@ -1709,6 +1724,11 @@ impl App {
             demo_windows_controls: false,
             applied_dark: None,
             theme_transition: fastframe_theme::Transition::default(),
+            backdrop: crate::ui::backdrop::Backdrop::default(),
+            soft_covers: Vec::new(),
+            soft_pending: None,
+            wallpaper: None,
+            wallpaper_pending: None,
             reveal_theme_changes: true,
             auth: AuthStatus::Starting,
             user: None,
@@ -2060,6 +2080,9 @@ impl App {
         ctx.add_image_loader(std::sync::Arc::new(self.backend.art().scaler()));
         // The covers the last window's egui held are gone with it.
         self.backend.art().forget_textures();
+        // and so are the textures of the background (the same numbers name
+        // other pictures in a new window)
+        self.backdrop = crate::ui::backdrop::Backdrop::default();
         ctx.set_theme(self.theme_preference());
         self.applied_dark = None;
         self.forget_skin_textures();
@@ -3406,6 +3429,49 @@ impl App {
         None
     }
 
+    /// the picture of the person once it has been read
+    pub(crate) fn wallpaper(
+        &mut self,
+        soft: bool,
+        dark: bool,
+    ) -> Option<std::sync::Arc<crate::wallpaper::Wallpaper>> {
+        let path = self.settings.background_picture.clone()?;
+        let key = (path, soft, dark);
+        if let Some((read, wallpaper)) = &self.wallpaper
+            && *read == key
+        {
+            return wallpaper.clone();
+        }
+        if self.wallpaper_pending.as_ref() != Some(&key) {
+            self.wallpaper_pending = Some(key.clone());
+            let (path, soft, dark) = key;
+            self.backend
+                .send(Command::ReadWallpaper { path, soft, dark });
+        }
+        None
+    }
+
+    /// whether the background stays as it is while songs change
+    pub(crate) fn background_fixed(&self) -> bool {
+        self.settings.style != crate::style::Style::Classic
+            && (self.settings.background_source != crate::style::BackgroundSource::Song
+                || self.settings.background_held.is_some())
+    }
+
+    /// the cover at `url` out of focus once it has been read
+    pub(crate) fn soft_cover(&mut self, url: &str) -> Option<std::sync::Arc<image::RgbImage>> {
+        if let Some((_, picture)) = self.soft_covers.iter().find(|(read, _)| read == url) {
+            return picture.clone();
+        }
+        if self.soft_pending.as_deref() != Some(url) {
+            self.soft_pending = Some(url.to_owned());
+            self.backend.send(Command::SoftCover {
+                url: url.to_owned(),
+            });
+        }
+        None
+    }
+
     /// How long until the next read of a cover whose colour could not be
     /// read is due, so a frame comes for it even while the window is idle.
     fn next_accent_retry(&self, now: Instant) -> Option<Duration> {
@@ -3595,7 +3661,13 @@ impl App {
             // Offline, as in demo mode, disk-only audio clearing, colours
             // read from cover art and local update checks still come through.
             if self.offline
-                && !matches!(&event, Event::Accent { .. } | Event::AudioCacheCleared(_))
+                && !matches!(
+                    &event,
+                    Event::Accent { .. }
+                        | Event::SoftCover { .. }
+                        | Event::WallpaperRead { .. }
+                        | Event::AudioCacheCleared(_)
+                )
                 && (self.update_source.is_github()
                     || !matches!(
                         &event,
@@ -3739,6 +3811,40 @@ impl App {
                     self.handle_remote_volume(&device_id, volume);
                 }
                 Event::Api(response) => self.handle_api(*response),
+                Event::WallpaperChosen(kept) => match kept {
+                    Ok(path) => {
+                        self.settings.background_picture = Some(path);
+                        self.settings.background_source = crate::style::BackgroundSource::Picture;
+                        self.mark_settings_dirty();
+                    }
+                    Err(error) => {
+                        log::warn!("the background picture cannot be used: {error}");
+                        self.toast_error(gettext(
+                            self.locale,
+                            "This file can't be used as a background.",
+                        ));
+                    }
+                },
+                Event::WallpaperRead {
+                    path,
+                    soft,
+                    dark,
+                    wallpaper,
+                } => {
+                    if let Err(error) = &wallpaper {
+                        log::warn!("the background picture cannot be read: {error}");
+                    }
+                    self.wallpaper_pending = None;
+                    self.wallpaper = Some(((path, soft, dark), wallpaper.ok()));
+                }
+                Event::SoftCover { url, picture } => {
+                    // only the song playing and the one before it are kept
+                    if self.soft_covers.len() > 1 {
+                        self.soft_covers.remove(0);
+                    }
+                    self.soft_covers.push((url, picture));
+                    self.soft_pending = None;
+                }
                 Event::Accent { url, palette } => {
                     self.accent_pending.remove(&url);
                     match palette {
@@ -6690,6 +6796,7 @@ impl App {
                 Palette::light()
             }
         });
+        let palette = self.settings.style.effective().dress(palette);
         if self.applied_dark != Some(dark) || self.palette != palette {
             // The first colours need no reveal, and the mini player's window
             // is drawn by its skin.
@@ -16954,6 +17061,40 @@ impl App {
                 self.mark_settings_dirty();
                 ctx.set_theme(self.theme_preference());
                 self.apply_theme(ctx);
+            }
+            Action::SetStyle(style) => {
+                if self.settings.style != style {
+                    self.settings.style = style;
+                    self.mark_settings_dirty();
+                    self.apply_theme(ctx);
+                    ctx.request_repaint();
+                }
+            }
+            Action::SetBackgroundSource(source) => {
+                self.settings.background_source = source;
+                self.mark_settings_dirty();
+                ctx.request_repaint();
+            }
+            Action::SetBackgroundFollows(follows) => {
+                self.settings.background_held = (!follows).then(|| {
+                    let cover = self
+                        .now_playing()
+                        .and_then(|now| now.art_small.or(now.art_url));
+                    let colours = self
+                        .now_playing_palette()
+                        .map(<[_]>::to_vec)
+                        .unwrap_or_default();
+                    crate::style::HeldBackground { cover, colours }
+                });
+                self.mark_settings_dirty();
+                ctx.request_repaint();
+            }
+            Action::ChooseWallpaper => self.backend.choose_wallpaper(self.dirs.config.clone()),
+            Action::RemoveWallpaper => {
+                crate::wallpaper::forget_others(&self.dirs.config, None);
+                self.settings.background_picture = None;
+                self.wallpaper = None;
+                self.mark_settings_dirty();
             }
             Action::SetLanguage(choice) => {
                 self.settings.language = choice;

@@ -4460,3 +4460,101 @@ msgstr "EKLENME TARİHİ"
 msgctxt "column heading"
 msgid "PLAYS"
 msgstr "ÇALINMA"
+
+#: src/ui/settings.rs
+msgid "Style"
+msgstr "Stil"
+
+#: src/ui/settings.rs
+msgid "The shape of the panels and what shows behind them."
+msgstr "Panellerin biçimi ve arkalarında görünenler."
+
+#: src/ui/settings.rs
+msgid "Background strength"
+msgstr "Arka plan yoğunluğu"
+
+#: src/ui/settings.rs
+msgid "How much of the background shows through."
+msgstr "Arka planın ne kadar göründüğü."
+
+#: src/style.rs
+msgctxt "window style"
+msgid "Islands"
+msgstr "Adalar"
+
+#: src/style.rs
+msgctxt "window style"
+msgid "Glass"
+msgstr "Cam"
+
+#: src/style.rs
+msgctxt "window style"
+msgid "Blurred"
+msgstr "Bulanık"
+
+#: src/style.rs
+msgctxt "window style"
+msgid "Acrylic"
+msgstr "Akrilik"
+
+#: src/style.rs
+msgctxt "window style"
+msgid "Classic"
+msgstr "Klasik"
+
+#: src/ui/settings.rs
+msgid "Background"
+msgstr "Arka plan"
+
+#: src/ui/settings.rs
+msgid "What the background is made from."
+msgstr "Arka planın neyden oluştuğu."
+
+#: src/ui/settings.rs
+msgid "Change with the song"
+msgstr "Şarkıyla değişsin"
+
+#: src/ui/settings.rs
+msgid "Turn off to keep the background as it is now."
+msgstr "Arka planı şimdiki haliyle tutmak için kapatın."
+
+#: src/ui/settings.rs
+msgid "Background colours"
+msgstr "Arka plan renkleri"
+
+#: src/ui/settings.rs
+msgid "Very light or very dark colours are adjusted so words stay readable."
+msgstr "Çok açık veya çok koyu renkler, yazılar okunabilsin diye ayarlanır."
+
+#: src/ui/settings.rs
+msgid "Background picture"
+msgstr "Arka plan resmi"
+
+#: src/ui/settings.rs
+#, rust-format
+msgid "A {kind} file is in use."
+msgstr "Bir {kind} dosyası kullanılıyor."
+
+#: src/ui/settings.rs
+msgid "A picture or a GIF from this computer."
+msgstr "Bu bilgisayardan bir resim veya GIF."
+
+#: src/ui/settings.rs
+msgid "Song cover"
+msgstr "Şarkı kapağı"
+
+#: src/ui/settings.rs
+msgid "Colours"
+msgstr "Renkler"
+
+#: src/ui/settings.rs
+msgid "Picture or GIF"
+msgstr "Resim veya GIF"
+
+#: src/ui/settings.rs
+msgid "Choose file"
+msgstr "Dosya seç"
+
+#: src/ui/settings.rs
+msgid "This file can't be used as a background."
+msgstr "Bu dosya arka plan olarak kullanılamaz."

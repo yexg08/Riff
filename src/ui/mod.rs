@@ -3,6 +3,7 @@
 use std::sync::Arc;
 
 pub mod artist;
+pub mod backdrop;
 pub mod collection;
 pub(crate) mod devices;
 mod dialogs;
@@ -85,6 +86,13 @@ pub fn show(app: &mut App, ui: &mut egui::Ui) {
         toasts(app, ctx, theme::PLAYER_BAR_HEIGHT + 16.0);
         return;
     }
+    let skin = app.settings.style.skin(&app.palette);
+    skin.remember(ctx);
+    backdrop::paint(app, ui);
+    if skin.style.see_through() {
+        // the fade of a list is a strip of plain colour that has no place here
+        ui.spacing_mut().scroll.fade.strength = 0.0;
+    }
     if titlebar_spans_window(cfg!(target_os = "macos"), fastframe_titlebar::enabled()) {
         fastframe_titlebar::drag(
             ui,
@@ -121,7 +129,7 @@ pub fn show(app: &mut App, ui: &mut egui::Ui) {
     modals(app, ctx);
     update::show(app, ctx);
     widgets::drag_ghost(ctx, &app.palette, app.locale);
-    toasts(app, ctx, theme::PLAYER_BAR_HEIGHT + 16.0);
+    toasts(app, ctx, theme::PLAYER_BAR_HEIGHT + skin.bar_extra() + 16.0);
     caption_buttons(ui, &app.palette, app.locale);
     fastframe_titlebar::resize(ui);
 }
@@ -336,19 +344,25 @@ fn page_tint(app: &mut App) -> Option<Color32> {
     if !app.settings.accent_from_art && image.is_some() {
         return None;
     }
+    // a background that stays put takes nothing from the song playing
+    let playing = (!app.background_fixed())
+        .then(|| app.now_playing_tint())
+        .flatten();
     match image {
-        Some(url) => app.tint_for(Some(&url)).or_else(|| app.now_playing_tint()),
-        None => app.now_playing_tint(),
+        Some(url) => app.tint_for(Some(&url)).or(playing),
+        None => playing,
     }
 }
 
 fn central(app: &mut App, ui: &mut egui::Ui) {
     let palette = app.palette;
     let tint = page_tint(app);
+    let skin = crate::style::current(ui.ctx());
     egui::CentralPanel::default()
-        .frame(Frame::new().fill(palette.window))
+        .frame(skin.page(&palette))
         .show(ui, |ui| {
             let rect = ui.max_rect();
+            skin.rim(ui, rect);
             let page = app.page().clone();
             let overview = matches!(
                 page,
@@ -367,7 +381,21 @@ fn central(app: &mut App, ui: &mut egui::Ui) {
             // Countdown pages own their hero gradient. The generic artwork wash
             // otherwise leaves an unrelated color band behind the search bar.
             if !countdown && let Some((top, bottom)) = header_wash(&palette, overview, tint) {
-                widgets::paint_vertical_gradient(ui, header_rect(rect, scrolled), top, bottom);
+                let wash = header_rect(rect, scrolled);
+                if skin.classic() {
+                    widgets::paint_vertical_gradient(ui, wash, top, bottom);
+                } else {
+                    // the background keeps showing through the colour of the page
+                    let strength = if skin.style.see_through() { 0.42 } else { 0.75 };
+                    crate::style::rounded_gradient(
+                        ui,
+                        rect,
+                        f32::from(skin.radius),
+                        wash,
+                        top.gamma_multiply(strength),
+                        Color32::TRANSPARENT,
+                    );
+                }
             }
             ui.spacing_mut().item_spacing = vec2(8.0, 6.0);
             // egui fades a scrolled page's edge into the panel's plain
@@ -387,6 +415,7 @@ fn central(app: &mut App, ui: &mut egui::Ui) {
                 }
             }
             let page_key = page.encode();
+            let entering = entrance(ui.ctx(), "page", &page_key);
             let mut area = egui::ScrollArea::vertical().auto_shrink([false, false]);
             if let Some((_, offset)) = app.restore_scroll.take().filter(|(at, _)| *at == page_key) {
                 area = area.vertical_scroll_offset(offset);
@@ -397,6 +426,7 @@ fn central(app: &mut App, ui: &mut egui::Ui) {
                 area,
                 egui::Vec2b::new(false, true),
                 |ui| {
+                    let start = begin_entrance(ui, entering);
                     Frame::new()
                         .inner_margin(Margin {
                             left: widgets::PAGE_PADDING as i8,
@@ -425,6 +455,7 @@ fn central(app: &mut App, ui: &mut egui::Ui) {
                                 Page::Settings => settings::show(app, ui),
                             }
                         });
+                    end_entrance(ui, start, entering, vec2(0.0, 18.0));
                     if app.dialog.is_none() && !app.show_devices {
                         keys::scroll_page(ui);
                     }
@@ -610,6 +641,66 @@ fn header_wash(
         return Some((blend(palette.window, art, strength), palette.window));
     }
     (palette.tint.a() > 0).then_some((palette.tint, Color32::TRANSPARENT))
+}
+
+/// how long a page or a side panel takes to settle in its place
+const ENTRANCE_SECONDS: f32 = 0.22;
+
+/// how settled what `place` shows is from 0 to 1 (it starts over when `key`
+/// changes or when it was away)
+pub(crate) fn entrance(ctx: &Context, place: &str, key: &str) -> f32 {
+    if !crate::style::eased(ctx) {
+        return 1.0;
+    }
+    let now = ctx.input(|input| input.time);
+    let pass = ctx.cumulative_pass_nr();
+    let id = Id::unique(("riff-entrance", place));
+    let key = Id::unique(key);
+    let known = ctx.data(|data| data.get_temp::<(Id, f64, u64)>(id));
+    let started = match known {
+        Some((shown, started, seen)) if shown == key && pass <= seen + 2 => started,
+        // the first page of all is simply there
+        None if place == "page" => f64::MIN,
+        _ => now,
+    };
+    ctx.data_mut(|data| data.insert_temp(id, (key, started, pass)));
+    let time = crate::motion::seconds(ctx, ENTRANCE_SECONDS);
+    if time <= 0.0 || now - started >= f64::from(time) {
+        return 1.0;
+    }
+    ctx.request_repaint();
+    egui::emath::easing::cubic_out(((now - started) as f32 / time).clamp(0.0, 1.0))
+}
+
+/// fades in what is drawn next and remembers where it starts
+pub(crate) fn begin_entrance(ui: &mut egui::Ui, settled: f32) -> egui::layers::ShapeIdx {
+    if settled < 1.0 {
+        ui.multiply_opacity(settled);
+    }
+    ui.ctx().graphics(|graphics| {
+        graphics
+            .get(ui.layer_id())
+            .map_or(egui::layers::ShapeIdx(0), |list| list.next_idx())
+    })
+}
+
+/// moves what was drawn since `start` by what is left of `from` (only the
+/// picture moves and a click lands where the thing will rest)
+pub(crate) fn end_entrance(
+    ui: &egui::Ui,
+    start: egui::layers::ShapeIdx,
+    settled: f32,
+    from: egui::Vec2,
+) {
+    if settled >= 1.0 {
+        return;
+    }
+    let left = egui::emath::TSTransform::from_translation(from * (1.0 - settled));
+    ui.ctx().graphics_mut(|graphics| {
+        let list = graphics.entry(ui.layer_id());
+        let end = list.next_idx();
+        list.transform_range(start, end, left);
+    });
 }
 
 /// Where the header's wash is painted: the top of the panel, moved up by

@@ -2155,6 +2155,9 @@ pub fn apply_flags(app: &mut App, page: Option<&str>, show: Option<&str>) {
 }
 
 #[cfg(test)]
+mod styles_tests;
+
+#[cfg(test)]
 mod tests {
     use super::*;
     use crate::app::AppOptions;
@@ -2162,7 +2165,7 @@ mod tests {
     use crate::settings::Settings;
     use std::sync::Arc;
 
-    fn accessible_app(name: &str) -> (egui::Context, App) {
+    pub(super) fn accessible_app(name: &str) -> (egui::Context, App) {
         let root = std::env::temp_dir().join(format!("riff-a11y-{name}-{}", std::process::id()));
         let ctx = egui::Context::default();
         ctx.enable_accesskit();

@@ -4389,3 +4389,101 @@ msgstr "추가한 날짜"
 msgctxt "column heading"
 msgid "PLAYS"
 msgstr "재생 수"
+
+#: src/ui/settings.rs
+msgid "Style"
+msgstr "스타일"
+
+#: src/ui/settings.rs
+msgid "The shape of the panels and what shows behind them."
+msgstr "패널의 모양과 그 뒤에 보이는 것입니다."
+
+#: src/ui/settings.rs
+msgid "Background strength"
+msgstr "배경 강도"
+
+#: src/ui/settings.rs
+msgid "How much of the background shows through."
+msgstr "배경이 얼마나 비쳐 보이는지 정합니다."
+
+#: src/style.rs
+msgctxt "window style"
+msgid "Islands"
+msgstr "아일랜드"
+
+#: src/style.rs
+msgctxt "window style"
+msgid "Glass"
+msgstr "유리"
+
+#: src/style.rs
+msgctxt "window style"
+msgid "Blurred"
+msgstr "흐림"
+
+#: src/style.rs
+msgctxt "window style"
+msgid "Acrylic"
+msgstr "아크릴"
+
+#: src/style.rs
+msgctxt "window style"
+msgid "Classic"
+msgstr "클래식"
+
+#: src/ui/settings.rs
+msgid "Background"
+msgstr "배경"
+
+#: src/ui/settings.rs
+msgid "What the background is made from."
+msgstr "배경을 무엇으로 만들지 정합니다."
+
+#: src/ui/settings.rs
+msgid "Change with the song"
+msgstr "노래에 따라 바꾸기"
+
+#: src/ui/settings.rs
+msgid "Turn off to keep the background as it is now."
+msgstr "끄면 지금 배경이 그대로 유지됩니다."
+
+#: src/ui/settings.rs
+msgid "Background colours"
+msgstr "배경 색"
+
+#: src/ui/settings.rs
+msgid "Very light or very dark colours are adjusted so words stay readable."
+msgstr "아주 밝거나 어두운 색은 글자가 잘 보이도록 조정됩니다."
+
+#: src/ui/settings.rs
+msgid "Background picture"
+msgstr "배경 그림"
+
+#: src/ui/settings.rs
+#, rust-format
+msgid "A {kind} file is in use."
+msgstr "{kind} 파일을 사용 중입니다."
+
+#: src/ui/settings.rs
+msgid "A picture or a GIF from this computer."
+msgstr "이 컴퓨터의 그림이나 GIF입니다."
+
+#: src/ui/settings.rs
+msgid "Song cover"
+msgstr "노래 표지"
+
+#: src/ui/settings.rs
+msgid "Colours"
+msgstr "색"
+
+#: src/ui/settings.rs
+msgid "Picture or GIF"
+msgstr "그림 또는 GIF"
+
+#: src/ui/settings.rs
+msgid "Choose file"
+msgstr "파일 선택"
+
+#: src/ui/settings.rs
+msgid "This file can't be used as a background."
+msgstr "이 파일은 배경으로 쓸 수 없습니다."

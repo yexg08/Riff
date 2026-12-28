@@ -292,6 +292,18 @@ pub struct Settings {
     /// `spotify:local:` songs play from; `None` plays none.
     pub local_files_folder: Option<String>,
     pub theme: ThemeChoice,
+    /// how the panels are cut and what shows behind them
+    pub style: crate::style::Style,
+    /// how strongly the background of the style shows (0 to 1)
+    pub style_strength: f32,
+    /// what the background of the style is made from
+    pub background_source: crate::style::BackgroundSource,
+    /// the colours of the person for the background
+    pub background_colours: [[u8; 3]; 3],
+    /// the copy of the picture or GIF of the person
+    pub background_picture: Option<std::path::PathBuf>,
+    /// the background of the song that was kept when it stopped following
+    pub background_held: Option<crate::style::HeldBackground>,
     /// The interface language; older files without it follow the system.
     pub language: LanguageChoice,
     /// Filename selected from the local themes directory.
@@ -517,6 +529,12 @@ impl Default for Settings {
             audio_cache: true,
             audio_cache_mb: 1024,
             theme: ThemeChoice::System,
+            style: crate::style::Style::default(),
+            style_strength: crate::style::STRENGTH,
+            background_source: crate::style::BackgroundSource::default(),
+            background_colours: crate::style::COLOURS,
+            background_picture: None,
+            background_held: None,
             language: LanguageChoice::System,
             custom_theme: None,
             custom_theme_cache: None,

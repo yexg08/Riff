@@ -367,17 +367,20 @@ pub fn side_panel(app: &mut App, ui: &mut egui::Ui) {
         app.settings.lyrics_width,
         ui.available_width() - super::topbar::least_width(ui.ctx()),
     );
+    let skin = crate::style::current(ui.ctx());
     let panel = egui::Panel::right("lyrics-panel")
         .resizable(true)
         .default_size(app.settings.lyrics_width)
         .size_range(fit.range.clone())
         .show_separator_line(false)
         .frame(
-            Frame::new()
-                .fill(palette.panel)
+            skin.side(&palette, crate::style::Place::Right)
                 .inner_margin(Margin::symmetric(12, 12)),
         );
     let response = panel.show(ui, |ui| {
+        skin.rim(ui, ui.max_rect().expand(12.0));
+        let entering = super::entrance(ui.ctx(), "side", "lyrics-panel");
+        let start = super::begin_entrance(ui, entering);
         let window_controls = super::window_controls_reservation(
             ui.ctx(),
             app.show_queue_panel,
@@ -436,6 +439,7 @@ pub fn side_panel(app: &mut App, ui: &mut egui::Ui) {
         });
         ui.add_space(8.0);
         contents(app, ui);
+        super::end_entrance(ui, start, entering, egui::vec2(28.0, 0.0));
     });
     let current_width = response.response.rect.width();
     if (app.settings.lyrics_width - current_width).abs() > 1.0

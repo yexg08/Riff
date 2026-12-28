@@ -4476,3 +4476,101 @@ msgstr "DATA DI AGGIUNTA"
 msgctxt "column heading"
 msgid "PLAYS"
 msgstr "ASCOLTI"
+
+#: src/ui/settings.rs
+msgid "Style"
+msgstr "Stile"
+
+#: src/ui/settings.rs
+msgid "The shape of the panels and what shows behind them."
+msgstr "La forma dei pannelli e ciò che si vede dietro."
+
+#: src/ui/settings.rs
+msgid "Background strength"
+msgstr "Intensità dello sfondo"
+
+#: src/ui/settings.rs
+msgid "How much of the background shows through."
+msgstr "Quanto traspare lo sfondo."
+
+#: src/style.rs
+msgctxt "window style"
+msgid "Islands"
+msgstr "Isole"
+
+#: src/style.rs
+msgctxt "window style"
+msgid "Glass"
+msgstr "Vetro"
+
+#: src/style.rs
+msgctxt "window style"
+msgid "Blurred"
+msgstr "Sfocato"
+
+#: src/style.rs
+msgctxt "window style"
+msgid "Acrylic"
+msgstr "Acrilico"
+
+#: src/style.rs
+msgctxt "window style"
+msgid "Classic"
+msgstr "Classico"
+
+#: src/ui/settings.rs
+msgid "Background"
+msgstr "Sfondo"
+
+#: src/ui/settings.rs
+msgid "What the background is made from."
+msgstr "Di cosa è fatto lo sfondo."
+
+#: src/ui/settings.rs
+msgid "Change with the song"
+msgstr "Cambia con il brano"
+
+#: src/ui/settings.rs
+msgid "Turn off to keep the background as it is now."
+msgstr "Disattiva per lasciare lo sfondo com’è ora."
+
+#: src/ui/settings.rs
+msgid "Background colours"
+msgstr "Colori dello sfondo"
+
+#: src/ui/settings.rs
+msgid "Very light or very dark colours are adjusted so words stay readable."
+msgstr "I colori molto chiari o molto scuri vengono regolati perché il testo resti leggibile."
+
+#: src/ui/settings.rs
+msgid "Background picture"
+msgstr "Immagine di sfondo"
+
+#: src/ui/settings.rs
+#, rust-format
+msgid "A {kind} file is in use."
+msgstr "È in uso un file {kind}."
+
+#: src/ui/settings.rs
+msgid "A picture or a GIF from this computer."
+msgstr "Un’immagine o una GIF da questo computer."
+
+#: src/ui/settings.rs
+msgid "Song cover"
+msgstr "Copertina del brano"
+
+#: src/ui/settings.rs
+msgid "Colours"
+msgstr "Colori"
+
+#: src/ui/settings.rs
+msgid "Picture or GIF"
+msgstr "Immagine o GIF"
+
+#: src/ui/settings.rs
+msgid "Choose file"
+msgstr "Scegli file"
+
+#: src/ui/settings.rs
+msgid "This file can't be used as a background."
+msgstr "Questo file non può essere usato come sfondo."

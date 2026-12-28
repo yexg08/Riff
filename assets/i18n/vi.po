@@ -4402,3 +4402,101 @@ msgstr "NGÀY THÊM"
 msgctxt "column heading"
 msgid "PLAYS"
 msgstr "LƯỢT PHÁT"
+
+#: src/ui/settings.rs
+msgid "Style"
+msgstr "Kiểu dáng"
+
+#: src/ui/settings.rs
+msgid "The shape of the panels and what shows behind them."
+msgstr "Hình dạng của các bảng và những gì hiện phía sau."
+
+#: src/ui/settings.rs
+msgid "Background strength"
+msgstr "Độ đậm của nền"
+
+#: src/ui/settings.rs
+msgid "How much of the background shows through."
+msgstr "Mức độ nền hiện xuyên qua."
+
+#: src/style.rs
+msgctxt "window style"
+msgid "Islands"
+msgstr "Đảo"
+
+#: src/style.rs
+msgctxt "window style"
+msgid "Glass"
+msgstr "Kính"
+
+#: src/style.rs
+msgctxt "window style"
+msgid "Blurred"
+msgstr "Làm mờ"
+
+#: src/style.rs
+msgctxt "window style"
+msgid "Acrylic"
+msgstr "Acrylic"
+
+#: src/style.rs
+msgctxt "window style"
+msgid "Classic"
+msgstr "Cổ điển"
+
+#: src/ui/settings.rs
+msgid "Background"
+msgstr "Nền"
+
+#: src/ui/settings.rs
+msgid "What the background is made from."
+msgstr "Nền được tạo từ gì."
+
+#: src/ui/settings.rs
+msgid "Change with the song"
+msgstr "Đổi theo bài hát"
+
+#: src/ui/settings.rs
+msgid "Turn off to keep the background as it is now."
+msgstr "Tắt để giữ nguyên nền như hiện tại."
+
+#: src/ui/settings.rs
+msgid "Background colours"
+msgstr "Màu nền"
+
+#: src/ui/settings.rs
+msgid "Very light or very dark colours are adjusted so words stay readable."
+msgstr "Màu quá sáng hoặc quá tối được điều chỉnh để chữ vẫn dễ đọc."
+
+#: src/ui/settings.rs
+msgid "Background picture"
+msgstr "Ảnh nền"
+
+#: src/ui/settings.rs
+#, rust-format
+msgid "A {kind} file is in use."
+msgstr "Đang dùng một tệp {kind}."
+
+#: src/ui/settings.rs
+msgid "A picture or a GIF from this computer."
+msgstr "Một ảnh hoặc GIF từ máy tính này."
+
+#: src/ui/settings.rs
+msgid "Song cover"
+msgstr "Bìa bài hát"
+
+#: src/ui/settings.rs
+msgid "Colours"
+msgstr "Màu sắc"
+
+#: src/ui/settings.rs
+msgid "Picture or GIF"
+msgstr "Ảnh hoặc GIF"
+
+#: src/ui/settings.rs
+msgid "Choose file"
+msgstr "Chọn tệp"
+
+#: src/ui/settings.rs
+msgid "This file can't be used as a background."
+msgstr "Không thể dùng tệp này làm nền."

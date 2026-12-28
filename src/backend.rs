@@ -7,6 +7,7 @@
 //! idle when nothing is happening.
 
 use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet, VecDeque};
+use std::path::PathBuf;
 use std::sync::Arc;
 use std::time::{Duration, Instant};
 
@@ -886,6 +887,21 @@ pub enum Command {
     Accent {
         url: String,
     },
+    /// a picture of the person to copy beside the settings
+    ChooseWallpaper {
+        folder: PathBuf,
+        selected:
+            std::pin::Pin<Box<dyn std::future::Future<Output = Option<rfd::FileHandle>> + Send>>,
+    },
+    ReadWallpaper {
+        path: PathBuf,
+        soft: bool,
+        dark: bool,
+    },
+    /// a cover out of focus for the background
+    SoftCover {
+        url: String,
+    },
     Shutdown,
     /// Internal: the Web API browser flow produced a grant.
     WebSignedIn {
@@ -1186,6 +1202,19 @@ pub enum Event {
     Accent {
         url: String,
         palette: Result<Vec<[u8; 3]>, String>,
+    },
+    /// the copy of the picture that was chosen or why it cannot be used
+    WallpaperChosen(Result<PathBuf, String>),
+    WallpaperRead {
+        path: PathBuf,
+        soft: bool,
+        dark: bool,
+        wallpaper: Result<Arc<crate::wallpaper::Wallpaper>, String>,
+    },
+    /// a cover out of focus or nothing when it could not be read
+    SoftCover {
+        url: String,
+        picture: Option<Arc<image::RgbImage>>,
     },
     Error(String),
     /// A folder from `Command::OpenFolder` could not be created or opened.
@@ -1546,6 +1575,8 @@ impl Backend {
         matches!(
             command,
             Command::Accent { .. }
+                | Command::SoftCover { .. }
+                | Command::ReadWallpaper { .. }
                 | Command::ClearAudioCache
                 | Command::OpenFolder(_)
                 | Command::Shutdown
@@ -1568,6 +1599,23 @@ impl Backend {
         self.send(Command::ChoosePlaylistCover {
             id,
             request,
+            selected: Box::pin(selected),
+        });
+    }
+
+    /// Opens the dialog for a background picture on the UI thread.
+    pub fn choose_wallpaper(&self, folder: PathBuf) {
+        if self.offline {
+            return;
+        }
+        let selected = rfd::AsyncFileDialog::new()
+            .add_filter(
+                "PNG, JPEG, GIF, WebP",
+                &["png", "jpg", "jpeg", "gif", "webp"],
+            )
+            .pick_file();
+        self.send(Command::ChooseWallpaper {
+            folder,
             selected: Box::pin(selected),
         });
     }
@@ -2938,6 +2986,37 @@ impl Worker {
                     self.emit(Event::Api(response));
                 }
                 Command::Accent { url } => self.accent(url),
+                Command::SoftCover { url } => self.soft_cover(url),
+                Command::ChooseWallpaper { folder, selected } => {
+                    let events = self.events.clone();
+                    let waker = self.waker.clone();
+                    tokio::spawn(async move {
+                        let Some(file) = selected.await else {
+                            return;
+                        };
+                        let kept = tokio::task::spawn_blocking(move || {
+                            crate::wallpaper::keep(file.path(), &folder)
+                        })
+                        .await
+                        .unwrap_or_else(|error| Err(error.to_string()));
+                        let _ = events.send(Event::WallpaperChosen(kept));
+                        waker.wake();
+                    });
+                }
+                Command::ReadWallpaper { path, soft, dark } => {
+                    let events = self.events.clone();
+                    let waker = self.waker.clone();
+                    tokio::task::spawn_blocking(move || {
+                        let wallpaper = crate::wallpaper::read(&path, soft, dark).map(Arc::new);
+                        let _ = events.send(Event::WallpaperRead {
+                            path,
+                            soft,
+                            dark,
+                            wallpaper,
+                        });
+                        waker.wake();
+                    });
+                }
                 Command::WebSignedIn {
                     source,
                     token,
@@ -5607,6 +5686,17 @@ impl Worker {
             });
         })
         .abort_handle()
+    }
+
+    fn soft_cover(&self, url: String) {
+        let art = self.art.clone();
+        let events = self.events.clone();
+        let waker = self.waker.clone();
+        tokio::spawn(async move {
+            let picture = art.soft(&url).await.ok().map(Arc::new);
+            let _ = events.send(Event::SoftCover { url, picture });
+            waker.wake();
+        });
     }
 
     fn accent(&self, url: String) {

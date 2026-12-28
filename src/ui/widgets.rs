@@ -3276,16 +3276,27 @@ pub fn card(
     let mut play = false;
     if ui.is_rect_visible(rect) {
         let hovered = ui.rect_contains_pointer(rect);
-        if hovered {
+        let near = crate::style::ease(ui.ctx(), response.id, hovered, 0.18);
+        if near > 0.0 {
+            let shape = if crate::style::eased(ui.ctx()) {
+                12
+            } else {
+                theme::RADIUS
+            };
             ui.painter().rect_filled(
                 rect,
-                CornerRadius::same(theme::RADIUS),
+                CornerRadius::same(shape),
                 palette
                     .surface_hover
-                    .gamma_multiply(if palette.dark { 0.8 } else { 1.0 }),
+                    .gamma_multiply(if palette.dark { 0.8 } else { 1.0 } * near),
             );
         }
-        let image_rect = Rect::from_min_size(rect.min + vec2(PAD, PAD), Vec2::splat(image_size));
+        let mut image_rect =
+            Rect::from_min_size(rect.min + vec2(PAD, PAD), Vec2::splat(image_size));
+        if crate::style::eased(ui.ctx()) {
+            // the cover comes a little closer to the hand
+            image_rect = image_rect.translate(vec2(0.0, -3.0 * near));
+        }
         let radius = if circular { image_size / 2.0 } else { 6.0 };
         paint_shadow(ui, &palette, image_rect, radius);
         paint_cover(
@@ -3300,7 +3311,7 @@ pub fn card(
         let text_left = rect.left() + PAD;
         let title_galley = ellipsized(ui, title, title_font, palette.text, text_width, 1);
         let title_rect = Rect::from_min_size(
-            pos2(text_left, image_rect.bottom() + TITLE_GAP),
+            pos2(text_left, rect.top() + PAD + image_size + TITLE_GAP),
             vec2(text_width, title_row),
         );
         let title_pos = match title_galley.job.halign {
@@ -3823,22 +3834,31 @@ pub fn thin_slider_at(
             || response.has_focus()
             || response.dragged()
             || dragging_value.is_some();
-        let bar = Rect::from_center_size(rect.center(), vec2(rect.width(), 4.0));
+        let near = crate::style::ease(ui.ctx(), response.id, active, 0.14);
+        let thick = if crate::style::eased(ui.ctx()) {
+            4.0 + 2.0 * near
+        } else {
+            4.0
+        };
+        let bar = Rect::from_center_size(rect.center(), vec2(rect.width(), thick));
         let track_color = if palette.dark {
             Color32::from_white_alpha(50)
         } else {
             Color32::from_black_alpha(40)
         };
-        ui.painter().rect_filled(bar, 2.0, track_color);
+        ui.painter().rect_filled(bar, thick / 2.0, track_color);
         let filled = Rect::from_min_max(
             bar.min,
             pos2(bar.left() + bar.width() * shown.clamp(0.0, 1.0), bar.max.y),
         );
         let fill = if active { palette.accent } else { palette.text };
-        ui.painter().rect_filled(filled, 2.0, fill);
-        if active {
-            ui.painter()
-                .circle_filled(pos2(filled.right(), bar.center().y), 6.0, palette.text);
+        ui.painter().rect_filled(filled, thick / 2.0, fill);
+        if near > 0.0 {
+            ui.painter().circle_filled(
+                pos2(filled.right(), bar.center().y),
+                6.0 * near,
+                palette.text,
+            );
         }
     }
     event
@@ -3915,7 +3935,7 @@ pub fn chip_row(
     ui.set_style(style);
     let rect = row.inner_rect;
     let hidden = row.content_size.x - row.state.clamped_offset().x - rect.width();
-    if hidden > 0.5 {
+    if hidden > 0.5 && !crate::style::current(ui.ctx()).style.see_through() {
         let fade = Rect::from_min_max(pos2(rect.right() - CHIP_FADE, rect.top()), rect.max);
         let mut mesh = egui::Mesh::default();
         mesh.colored_vertex(fade.left_top(), egui::Color32::TRANSPARENT);

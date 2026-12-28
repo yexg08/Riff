@@ -4246,3 +4246,101 @@ msgstr ""
 msgctxt "column heading"
 msgid "PLAYS"
 msgstr ""
+
+#: src/ui/settings.rs
+msgid "Style"
+msgstr ""
+
+#: src/ui/settings.rs
+msgid "The shape of the panels and what shows behind them."
+msgstr ""
+
+#: src/ui/settings.rs
+msgid "Background strength"
+msgstr ""
+
+#: src/ui/settings.rs
+msgid "How much of the background shows through."
+msgstr ""
+
+#: src/style.rs
+msgctxt "window style"
+msgid "Islands"
+msgstr ""
+
+#: src/style.rs
+msgctxt "window style"
+msgid "Glass"
+msgstr ""
+
+#: src/style.rs
+msgctxt "window style"
+msgid "Blurred"
+msgstr ""
+
+#: src/style.rs
+msgctxt "window style"
+msgid "Acrylic"
+msgstr ""
+
+#: src/style.rs
+msgctxt "window style"
+msgid "Classic"
+msgstr ""
+
+#: src/ui/settings.rs
+msgid "Background"
+msgstr ""
+
+#: src/ui/settings.rs
+msgid "What the background is made from."
+msgstr ""
+
+#: src/ui/settings.rs
+msgid "Change with the song"
+msgstr ""
+
+#: src/ui/settings.rs
+msgid "Turn off to keep the background as it is now."
+msgstr ""
+
+#: src/ui/settings.rs
+msgid "Background colours"
+msgstr ""
+
+#: src/ui/settings.rs
+msgid "Very light or very dark colours are adjusted so words stay readable."
+msgstr ""
+
+#: src/ui/settings.rs
+msgid "Background picture"
+msgstr ""
+
+#: src/ui/settings.rs
+#, rust-format
+msgid "A {kind} file is in use."
+msgstr ""
+
+#: src/ui/settings.rs
+msgid "A picture or a GIF from this computer."
+msgstr ""
+
+#: src/ui/settings.rs
+msgid "Song cover"
+msgstr ""
+
+#: src/ui/settings.rs
+msgid "Colours"
+msgstr ""
+
+#: src/ui/settings.rs
+msgid "Picture or GIF"
+msgstr ""
+
+#: src/ui/settings.rs
+msgid "Choose file"
+msgstr ""
+
+#: src/ui/settings.rs
+msgid "This file can't be used as a background."
+msgstr ""

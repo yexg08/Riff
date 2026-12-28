@@ -4443,3 +4443,101 @@ msgstr "追加日"
 msgctxt "column heading"
 msgid "PLAYS"
 msgstr "再生回数"
+
+#: src/ui/settings.rs
+msgid "Style"
+msgstr "スタイル"
+
+#: src/ui/settings.rs
+msgid "The shape of the panels and what shows behind them."
+msgstr "パネルの形と、その後ろに見えるもの。"
+
+#: src/ui/settings.rs
+msgid "Background strength"
+msgstr "背景の強さ"
+
+#: src/ui/settings.rs
+msgid "How much of the background shows through."
+msgstr "背景がどのくらい透けて見えるか。"
+
+#: src/style.rs
+msgctxt "window style"
+msgid "Islands"
+msgstr "アイランド"
+
+#: src/style.rs
+msgctxt "window style"
+msgid "Glass"
+msgstr "ガラス"
+
+#: src/style.rs
+msgctxt "window style"
+msgid "Blurred"
+msgstr "ぼかし"
+
+#: src/style.rs
+msgctxt "window style"
+msgid "Acrylic"
+msgstr "アクリル"
+
+#: src/style.rs
+msgctxt "window style"
+msgid "Classic"
+msgstr "クラシック"
+
+#: src/ui/settings.rs
+msgid "Background"
+msgstr "背景"
+
+#: src/ui/settings.rs
+msgid "What the background is made from."
+msgstr "背景に使うもの。"
+
+#: src/ui/settings.rs
+msgid "Change with the song"
+msgstr "曲に合わせて変える"
+
+#: src/ui/settings.rs
+msgid "Turn off to keep the background as it is now."
+msgstr "オフにすると今の背景のままになります。"
+
+#: src/ui/settings.rs
+msgid "Background colours"
+msgstr "背景の色"
+
+#: src/ui/settings.rs
+msgid "Very light or very dark colours are adjusted so words stay readable."
+msgstr "非常に明るい色や暗い色は、文字が読めるように調整されます。"
+
+#: src/ui/settings.rs
+msgid "Background picture"
+msgstr "背景の画像"
+
+#: src/ui/settings.rs
+#, rust-format
+msgid "A {kind} file is in use."
+msgstr "{kind} ファイルを使用中です。"
+
+#: src/ui/settings.rs
+msgid "A picture or a GIF from this computer."
+msgstr "このコンピューターの画像または GIF。"
+
+#: src/ui/settings.rs
+msgid "Song cover"
+msgstr "曲のジャケット"
+
+#: src/ui/settings.rs
+msgid "Colours"
+msgstr "色"
+
+#: src/ui/settings.rs
+msgid "Picture or GIF"
+msgstr "画像または GIF"
+
+#: src/ui/settings.rs
+msgid "Choose file"
+msgstr "ファイルを選択"
+
+#: src/ui/settings.rs
+msgid "This file can't be used as a background."
+msgstr "このファイルは背景に使えません。"

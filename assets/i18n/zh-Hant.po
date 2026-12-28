@@ -4304,3 +4304,101 @@ msgstr "新增日期"
 msgctxt "column heading"
 msgid "PLAYS"
 msgstr "播放次數"
+
+#: src/ui/settings.rs
+msgid "Style"
+msgstr "樣式"
+
+#: src/ui/settings.rs
+msgid "The shape of the panels and what shows behind them."
+msgstr "面板的形狀以及其後顯示的內容。"
+
+#: src/ui/settings.rs
+msgid "Background strength"
+msgstr "背景強度"
+
+#: src/ui/settings.rs
+msgid "How much of the background shows through."
+msgstr "背景透出的程度。"
+
+#: src/style.rs
+msgctxt "window style"
+msgid "Islands"
+msgstr "島嶼"
+
+#: src/style.rs
+msgctxt "window style"
+msgid "Glass"
+msgstr "玻璃"
+
+#: src/style.rs
+msgctxt "window style"
+msgid "Blurred"
+msgstr "模糊"
+
+#: src/style.rs
+msgctxt "window style"
+msgid "Acrylic"
+msgstr "壓克力"
+
+#: src/style.rs
+msgctxt "window style"
+msgid "Classic"
+msgstr "經典"
+
+#: src/ui/settings.rs
+msgid "Background"
+msgstr "背景"
+
+#: src/ui/settings.rs
+msgid "What the background is made from."
+msgstr "背景的來源。"
+
+#: src/ui/settings.rs
+msgid "Change with the song"
+msgstr "隨歌曲變化"
+
+#: src/ui/settings.rs
+msgid "Turn off to keep the background as it is now."
+msgstr "關閉後背景保持目前的樣子。"
+
+#: src/ui/settings.rs
+msgid "Background colours"
+msgstr "背景顏色"
+
+#: src/ui/settings.rs
+msgid "Very light or very dark colours are adjusted so words stay readable."
+msgstr "過亮或過暗的顏色會自動調整，以保持文字清晰。"
+
+#: src/ui/settings.rs
+msgid "Background picture"
+msgstr "背景圖片"
+
+#: src/ui/settings.rs
+#, rust-format
+msgid "A {kind} file is in use."
+msgstr "正在使用 {kind} 檔案。"
+
+#: src/ui/settings.rs
+msgid "A picture or a GIF from this computer."
+msgstr "這台電腦上的圖片或 GIF。"
+
+#: src/ui/settings.rs
+msgid "Song cover"
+msgstr "歌曲封面"
+
+#: src/ui/settings.rs
+msgid "Colours"
+msgstr "顏色"
+
+#: src/ui/settings.rs
+msgid "Picture or GIF"
+msgstr "圖片或 GIF"
+
+#: src/ui/settings.rs
+msgid "Choose file"
+msgstr "選擇檔案"
+
+#: src/ui/settings.rs
+msgid "This file can't be used as a background."
+msgstr "無法將此檔案用作背景。"
