@@ -4500,3 +4500,31 @@ msgstr "Chọn tệp"
 #: src/ui/settings.rs
 msgid "This file can't be used as a background."
 msgstr "Không thể dùng tệp này làm nền."
+
+#: src/ui/settings.rs
+msgid "Liquid"
+msgstr "Chất lỏng"
+
+#: src/ui/settings.rs
+msgid "Aurora"
+msgstr "Cực quang"
+
+#: src/ui/settings.rs
+msgid "Bubbles"
+msgstr "Bong bóng"
+
+#: src/ui/settings.rs
+msgid "Retro LED"
+msgstr "LED cổ điển"
+
+#: src/ui/settings.rs
+msgid "Strings"
+msgstr "Dây đàn"
+
+#: src/ui/settings.rs
+msgid "Heartbeat"
+msgstr "Nhịp tim"
+
+#: src/ui/settings.rs
+msgid "Mirror"
+msgstr "Gương"

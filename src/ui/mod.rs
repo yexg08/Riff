@@ -4,6 +4,7 @@ use std::sync::Arc;
 
 pub mod artist;
 pub mod backdrop;
+pub mod bar_vis;
 pub mod collection;
 pub(crate) mod devices;
 mod dialogs;

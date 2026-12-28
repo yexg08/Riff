@@ -4487,3 +4487,31 @@ msgstr "파일 선택"
 #: src/ui/settings.rs
 msgid "This file can't be used as a background."
 msgstr "이 파일은 배경으로 쓸 수 없습니다."
+
+#: src/ui/settings.rs
+msgid "Liquid"
+msgstr "리퀴드"
+
+#: src/ui/settings.rs
+msgid "Aurora"
+msgstr "오로라"
+
+#: src/ui/settings.rs
+msgid "Bubbles"
+msgstr "거품"
+
+#: src/ui/settings.rs
+msgid "Retro LED"
+msgstr "레트로 LED"
+
+#: src/ui/settings.rs
+msgid "Strings"
+msgstr "현"
+
+#: src/ui/settings.rs
+msgid "Heartbeat"
+msgstr "심장박동"
+
+#: src/ui/settings.rs
+msgid "Mirror"
+msgstr "거울"

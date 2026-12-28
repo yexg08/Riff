@@ -423,3 +423,200 @@ fn pictures_of_every_style() {
         }
     });
 }
+
+/// musica inventada con un golpe de bombo cada medio segundo (estereo entrelazado)
+fn beat_sound(from: f64, seconds: f64) -> Vec<f64> {
+    let rate = 44_100.0;
+    let first = (from * rate) as usize;
+    let count = (seconds * rate) as usize;
+    (first..first + count)
+        .flat_map(|sample| {
+            let time = sample as f64 / rate;
+            let tone = |hertz: f64| (std::f64::consts::TAU * hertz * time).sin();
+            let kick = (-(time % 0.5) * 14.0).exp() * 0.5 * tone(70.0);
+            // muchos tonos repartidos de graves a agudos como en una cancion
+            let song: f64 = (0..48)
+                .map(|step| {
+                    let step = f64::from(step);
+                    let hertz = 90.0 * 1.108_f64.powf(step);
+                    let swell = 0.6 + 0.4 * (time * (1.3 + step * 0.17) + step).sin();
+                    0.022 * swell * tone(hertz)
+                })
+                .sum();
+            let value = kick + song;
+            [value, value]
+        })
+        .collect()
+}
+
+/// writes a picture of the player bar with each animation into the folder
+/// `RIFF_STYLE_PICTURES` (and of the settings cards)
+#[test]
+#[ignore = "only writes pictures to look at"]
+fn pictures_of_every_bar_animation() {
+    use crate::settings::PlayerBarVis;
+    const BAR: u32 = 88;
+    const FRAME: f64 = 1.0 / 60.0;
+    let folder = std::path::PathBuf::from(std::env::var("RIFF_STYLE_PICTURES").unwrap());
+    std::fs::create_dir_all(&folder).unwrap();
+    for theme in [ThemeChoice::Dark, ThemeChoice::Light] {
+        let name = format!("{theme:?}").to_lowercase();
+        let modes = &PlayerBarVis::ALL[1..];
+        let mut sheet = image::RgbImage::new(SIZE.x as u32, BAR * modes.len() as u32);
+        for (row, &mode) in modes.iter().enumerate() {
+            let (ctx, mut app) = super::tests::accessible_app(&format!("bar-{name}-{mode:?}"));
+            app.backend.set_offline(true);
+            app.settings.theme = theme;
+            app.settings.player_bar_vis = mode;
+            ctx.set_theme(if theme == ThemeChoice::Dark {
+                egui::Theme::Dark
+            } else {
+                egui::Theme::Light
+            });
+            super::play_here(&mut app);
+            app.local.playback = crate::player::Playback::Playing;
+            give_cover(&mut app);
+            let mut pictures = Pictures::new();
+            let frames = 108;
+            let mut last = None;
+            for frame in 0..frames {
+                let time = frame as f64 * FRAME;
+                app.winamp.tap.push(&beat_sound(time, FRAME), 1.0);
+                std::thread::sleep(std::time::Duration::from_secs_f64(FRAME));
+                let mut output = draw(&ctx, &mut app, 1.0 + time, None);
+                let shapes = std::mem::take(&mut output.shapes);
+                keep(&mut pictures, &mut output);
+                output.shapes = shapes;
+                if frame == frames - 1 {
+                    last = Some(output);
+                }
+            }
+            let whole = picture(&ctx, &pictures, last.unwrap(), 1.0);
+            let bar = image::imageops::crop_imm(&whole, 0, SIZE.y as u32 - BAR, SIZE.x as u32, BAR)
+                .to_image();
+            image::imageops::replace(&mut sheet, &bar, 0, i64::from(BAR) * row as i64);
+            app.backend.shutdown();
+        }
+        sheet.save(folder.join(format!("bar-{name}.png"))).unwrap();
+
+        let (ctx, mut app) = super::tests::accessible_app(&format!("bar-cards-{name}"));
+        app.backend.set_offline(true);
+        app.settings.theme = theme;
+        app.settings.player_bar_vis = PlayerBarVis::Aurora;
+        ctx.set_theme(if theme == ThemeChoice::Dark {
+            egui::Theme::Dark
+        } else {
+            egui::Theme::Light
+        });
+        give_cover(&mut app);
+        app.winamp.demo_settings_filter = Some("visualizer".into());
+        app.apply(crate::model::Action::Open(Page::Settings), &ctx);
+        let mut pictures = Pictures::new();
+        for frame in 0..6 {
+            let mut output = draw(&ctx, &mut app, 1.0 + f64::from(frame) * 0.3, None);
+            keep(&mut pictures, &mut output);
+        }
+        let output = draw(&ctx, &mut app, 3.0, None);
+        picture(&ctx, &pictures, output, 1.0)
+            .save(folder.join(format!("cards-{name}.png")))
+            .unwrap();
+        app.backend.shutdown();
+    }
+}
+
+/// el contraste de dos colores segun WCAG
+fn contrast(a: [u8; 3], b: [u8; 3]) -> f32 {
+    let luminance = |colour: [u8; 3]| {
+        let linear = egui::Rgba::from(egui::Color32::from_rgb(colour[0], colour[1], colour[2]));
+        0.2126 * linear.r() + 0.7152 * linear.g() + 0.0722 * linear.b()
+    };
+    let (a, b) = (luminance(a), luminance(b));
+    (a.max(b) + 0.05) / (a.min(b) + 0.05)
+}
+
+/// con la musica al maximo las letras de la barra se siguen leyendo (AA)
+#[test]
+fn bar_animations_keep_the_words_readable() {
+    use crate::settings::PlayerBarVis;
+    use crate::ui::bar_vis::{BarMotion, Scene};
+    const BAR: egui::Vec2 = egui::vec2(SIZE.x, 88.0);
+    // los colores mas claros que puede traer una caratula
+    let art = [[255, 240, 0], [0, 255, 220], [255, 255, 255]];
+    for theme in [ThemeChoice::Dark, ThemeChoice::Light] {
+        let dark = theme == ThemeChoice::Dark;
+        let palette = if dark {
+            crate::theme::Palette::dark()
+        } else {
+            crate::theme::Palette::light()
+        };
+        let colours = crate::ui::player_bar::vis_colours(Some(&art), palette.accent, dark);
+        let strength = if dark { 1.0 } else { 1.5 };
+        let mut words_over_spectrum = 0.0;
+        let mut too_faint = Vec::new();
+        for mode in &PlayerBarVis::ALL[1..] {
+            let mode = *mode;
+            if mode == PlayerBarVis::Waveform {
+                continue;
+            }
+            let mut motion = BarMotion::default();
+            for frame in 0..150 {
+                let time = f64::from(frame) / 60.0;
+                let level = if time % 0.5 < 0.1 { 1.0 } else { 0.8 };
+                motion.step(mode, &[level; 75], time);
+            }
+            let ctx = egui::Context::default();
+            let input = egui::RawInput {
+                screen_rect: Some(egui::Rect::from_min_size(egui::Pos2::ZERO, SIZE)),
+                ..Default::default()
+            };
+            let mut output = ctx.run_ui(input, |ui| {
+                let rect = egui::Rect::from_min_size(egui::Pos2::ZERO, BAR);
+                let painter = ui.painter().with_clip_rect(rect);
+                painter.rect_filled(rect, 0.0, palette.panel);
+                let full = [1.0; 75];
+                if mode == PlayerBarVis::Spectrum {
+                    crate::ui::player_bar::spectrum(
+                        &painter, rect, &full, &full, &colours, strength,
+                    );
+                } else {
+                    crate::ui::bar_vis::paint(
+                        mode,
+                        &painter,
+                        &Scene {
+                            rect,
+                            levels: &full,
+                            peaks: &full,
+                            motion: &motion,
+                            colours: &colours,
+                            strength,
+                        },
+                    );
+                }
+            });
+            let mut pictures = Pictures::new();
+            let shapes = std::mem::take(&mut output.shapes);
+            keep(&mut pictures, &mut output);
+            output.shapes = shapes;
+            let drawn = picture(&ctx, &pictures, output, 1.0);
+            // el contraste que superan 99 de cada 100 puntos de la barra
+            let worst = |words: egui::Color32| {
+                let words = [words.r(), words.g(), words.b()];
+                let mut ratios: Vec<f32> = (0..BAR.y as u32)
+                    .flat_map(|y| (0..BAR.x as u32).map(move |x| (x, y)))
+                    .map(|(x, y)| contrast(drawn.get_pixel(x, y).0, words))
+                    .collect();
+                ratios.sort_by(f32::total_cmp);
+                ratios[ratios.len() / 100]
+            };
+            let (title, detail) = (worst(palette.text), worst(palette.secondary));
+            eprintln!("{theme:?} {mode:?}: text {title:.2} secondary {detail:.2}");
+            // el espectro ya existia y sirve de vara para las nuevas
+            if mode == PlayerBarVis::Spectrum {
+                words_over_spectrum = detail;
+            } else if title < 4.5 || detail < words_over_spectrum.min(4.5) - 0.15 {
+                too_faint.push(format!("{mode:?} {title:.2} {detail:.2}"));
+            }
+        }
+        assert!(too_faint.is_empty(), "{theme:?} {too_faint:?}");
+    }
+}

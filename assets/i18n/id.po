@@ -4504,3 +4504,31 @@ msgstr "Pilih berkas"
 #: src/ui/settings.rs
 msgid "This file can't be used as a background."
 msgstr "Berkas ini tidak bisa dipakai sebagai latar belakang."
+
+#: src/ui/settings.rs
+msgid "Liquid"
+msgstr "Cairan"
+
+#: src/ui/settings.rs
+msgid "Aurora"
+msgstr "Aurora"
+
+#: src/ui/settings.rs
+msgid "Bubbles"
+msgstr "Gelembung"
+
+#: src/ui/settings.rs
+msgid "Retro LED"
+msgstr "LED retro"
+
+#: src/ui/settings.rs
+msgid "Strings"
+msgstr "Dawai"
+
+#: src/ui/settings.rs
+msgid "Heartbeat"
+msgstr "Detak jantung"
+
+#: src/ui/settings.rs
+msgid "Mirror"
+msgstr "Cermin"

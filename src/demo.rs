@@ -7414,6 +7414,45 @@ mod tests {
         assert!(!drawn(&output));
         assert!(!wants_frames(&output), "nothing to animate");
 
+        // #when each animation is chosen while the song plays
+        let time = std::cell::Cell::new(10.0);
+        let step = |app: &mut App, playing: bool| {
+            app.local.playback = if playing {
+                crate::player::Playback::Playing
+            } else {
+                crate::player::Playback::Paused
+            };
+            if playing {
+                app.winamp.tap.push(&demo_sound(), 1.0);
+            }
+            std::thread::sleep(std::time::Duration::from_millis(20));
+            time.set(time.get() + 0.05);
+            let mut output = ctx.run_ui(
+                egui::RawInput {
+                    time: Some(time.get()),
+                    screen_rect: Some(egui::Rect::from_min_size(
+                        egui::Pos2::ZERO,
+                        egui::vec2(1280.0, 800.0),
+                    )),
+                    ..Default::default()
+                },
+                |ui| crate::ui::player_bar::show(app, ui),
+            );
+            output.textures_delta.clear();
+            output
+        };
+        for mode in &PlayerBarVis::ALL[1..] {
+            app.settings.player_bar_vis = *mode;
+            step(&mut app, true);
+            step(&mut app, true);
+            let output = step(&mut app, true);
+            assert!(wants_frames(&output), "{mode:?} animates while playing");
+
+            // and it comes to rest once the song is paused
+            let rested = (0..200).any(|_| !wants_frames(&step(&mut app, false)));
+            assert!(rested, "{mode:?} rests");
+        }
+
         // #when the song is paused
         app.settings.player_bar_vis = PlayerBarVis::Waveform;
         app.local.playback = crate::player::Playback::Paused;

@@ -4570,3 +4570,31 @@ msgstr "Bestand kiezen"
 #: src/ui/settings.rs
 msgid "This file can't be used as a background."
 msgstr "Dit bestand kan niet als achtergrond worden gebruikt."
+
+#: src/ui/settings.rs
+msgid "Liquid"
+msgstr "Vloeibaar"
+
+#: src/ui/settings.rs
+msgid "Aurora"
+msgstr "Poollicht"
+
+#: src/ui/settings.rs
+msgid "Bubbles"
+msgstr "Bubbels"
+
+#: src/ui/settings.rs
+msgid "Retro LED"
+msgstr "Retro-led"
+
+#: src/ui/settings.rs
+msgid "Strings"
+msgstr "Snaren"
+
+#: src/ui/settings.rs
+msgid "Heartbeat"
+msgstr "Hartslag"
+
+#: src/ui/settings.rs
+msgid "Mirror"
+msgstr "Spiegel"

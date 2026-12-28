@@ -87,17 +87,34 @@ pub enum PlayerBarVis {
     Off,
     Spectrum,
     Waveform,
+    Liquid,
+    Aurora,
+    Bubbles,
+    Led,
+    Strings,
+    Heartbeat,
+    Mirror,
 }
 
 impl PlayerBarVis {
-    /// The mode a click on the player bar moves to: spectrum, waveform,
-    /// then off, as Winamp's visualizer cycles.
+    /// todos los modos en el orden del selector y del clic
+    pub const ALL: [Self; 10] = [
+        Self::Off,
+        Self::Spectrum,
+        Self::Waveform,
+        Self::Liquid,
+        Self::Aurora,
+        Self::Bubbles,
+        Self::Led,
+        Self::Strings,
+        Self::Heartbeat,
+        Self::Mirror,
+    ];
+
+    /// el modo al que pasa un clic en la barra del reproductor
     pub fn next(self) -> Self {
-        match self {
-            Self::Off => Self::Spectrum,
-            Self::Spectrum => Self::Waveform,
-            Self::Waveform => Self::Off,
-        }
+        let place = Self::ALL.iter().position(|mode| *mode == self);
+        Self::ALL[place.map_or(0, |place| (place + 1) % Self::ALL.len())]
     }
 }
 
@@ -1558,7 +1575,7 @@ mod tests {
         let json = serde_json::to_string(&disabled).unwrap();
         let restored: Settings = serde_json::from_str(&json).unwrap();
         assert!(!restored.player_bar_vis_click);
-        for mode in [PlayerBarVis::Spectrum, PlayerBarVis::Waveform] {
+        for mode in PlayerBarVis::ALL {
             let settings = Settings {
                 player_bar_vis: mode,
                 ..Settings::default()
@@ -1571,7 +1588,8 @@ mod tests {
         assert_eq!(spectrum.player_bar_vis, PlayerBarVis::Spectrum);
         assert_eq!(PlayerBarVis::Off.next(), PlayerBarVis::Spectrum);
         assert_eq!(PlayerBarVis::Spectrum.next(), PlayerBarVis::Waveform);
-        assert_eq!(PlayerBarVis::Waveform.next(), PlayerBarVis::Off);
+        assert_eq!(PlayerBarVis::Waveform.next(), PlayerBarVis::Liquid);
+        assert_eq!(PlayerBarVis::Mirror.next(), PlayerBarVis::Off);
     }
 
     #[test]

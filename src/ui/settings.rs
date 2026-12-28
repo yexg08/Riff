@@ -1,12 +1,14 @@
 //! The Settings page.
 
+use std::borrow::Cow;
+
 use egui::{Align, CornerRadius, Frame, Layout, Margin, Stroke, Vec2, vec2};
 
 use crate::api::models::pick_image;
 use crate::app::App;
-use crate::i18n::{gettext, ngettext, pgettext};
+use crate::i18n::{Locale, gettext, ngettext, pgettext};
 use crate::model::{Action, Dialog};
-use crate::settings::{LanguageChoice, ProxyMode, ThemeChoice};
+use crate::settings::{LanguageChoice, PlayerBarVis, ProxyMode, ThemeChoice};
 use crate::style::BackgroundSource;
 use crate::theme::{self, Icon, Palette};
 use crate::winamp::SkinKind;
@@ -459,6 +461,180 @@ fn background_rows(
             }
         });
     });
+}
+
+/// el nombre de cada animacion de la barra del reproductor
+fn bar_vis_label(mode: PlayerBarVis, locale: Locale) -> Cow<'static, str> {
+    match mode {
+        PlayerBarVis::Off => gettext(locale, "Off"),
+        PlayerBarVis::Spectrum => gettext(locale, "Spectrum"),
+        PlayerBarVis::Waveform => gettext(locale, "Waveform"),
+        PlayerBarVis::Liquid => gettext(locale, "Liquid"),
+        PlayerBarVis::Aurora => gettext(locale, "Aurora"),
+        PlayerBarVis::Bubbles => gettext(locale, "Bubbles"),
+        PlayerBarVis::Led => gettext(locale, "Retro LED"),
+        PlayerBarVis::Strings => gettext(locale, "Strings"),
+        PlayerBarVis::Heartbeat => gettext(locale, "Heartbeat"),
+        PlayerBarVis::Mirror => gettext(locale, "Mirror"),
+    }
+}
+
+/// una tarjeta por animacion con su vista previa (se mueve al pasar el puntero
+/// o al tener el foco) y devuelve si se eligio otra
+fn bar_vis_picker(app: &mut App, ui: &mut egui::Ui, row: &RowText<'_>) -> bool {
+    let palette = app.palette;
+    let colours =
+        super::player_bar::vis_colours(app.now_playing_palette(), palette.accent, palette.dark);
+    theme::text(ui, row.title.as_ref(), theme::medium(14.0), palette.text);
+    ui.add_space(2.0);
+    theme::text(
+        ui,
+        row.description.as_ref(),
+        theme::regular(12.5),
+        palette.secondary,
+    );
+    ui.add_space(10.0);
+    const GAP: f32 = 12.0;
+    const LABEL: f32 = 26.0;
+    const PICTURE: f32 = 58.0;
+    let room = ui.available_width();
+    let columns = ((room + GAP) / (130.0 + GAP)).floor().clamp(1.0, 5.0);
+    // a point less so rounding never sends the last card to a new row
+    let width = ((room - GAP * (columns - 1.0)) / columns - 1.0)
+        .floor()
+        .min(170.0);
+    let mut changed = false;
+    ui.horizontal_wrapped(|ui| {
+        ui.spacing_mut().item_spacing = egui::vec2(GAP, GAP);
+        for mode in PlayerBarVis::ALL {
+            let label = bar_vis_label(mode, app.locale);
+            let chosen = app.settings.player_bar_vis == mode;
+            let (rect, response) =
+                ui.allocate_exact_size(egui::vec2(width, PICTURE + LABEL), egui::Sense::click());
+            response.widget_info(|| {
+                egui::WidgetInfo::selected(
+                    egui::Role::RadioButton,
+                    ui.is_enabled(),
+                    chosen,
+                    label.as_ref(),
+                )
+            });
+            if ui.is_rect_visible(rect) {
+                let picture = egui::Rect::from_min_size(rect.min, egui::vec2(width, PICTURE));
+                ui.painter().rect_filled(picture, 8.0, palette.panel);
+                // quieta hasta que se mira para no gastar en segundo plano
+                let moving = response.hovered() || response.has_focus();
+                let time = if moving {
+                    crate::theme::visualiser_frame(ui.ctx(), app.visualiser_fps());
+                    ui.input(|input| input.time) as f32 % 4.0 + 1.0
+                } else {
+                    1.6
+                };
+                let painter = ui.painter().with_clip_rect(picture.shrink(3.0));
+                bar_vis_preview(
+                    mode,
+                    &painter,
+                    picture.shrink(3.0),
+                    &colours,
+                    time,
+                    palette.dark,
+                );
+                let (line, color) = if chosen {
+                    (2.0, palette.accent)
+                } else if moving {
+                    (1.0, palette.secondary)
+                } else {
+                    (1.0, palette.outline)
+                };
+                ui.painter().rect_stroke(
+                    picture,
+                    8.0,
+                    Stroke::new(line, color),
+                    egui::StrokeKind::Outside,
+                );
+                ui.painter().text(
+                    egui::pos2(rect.center().x, rect.bottom() - LABEL / 2.0 + 2.0),
+                    egui::Align2::CENTER_CENTER,
+                    label.as_ref(),
+                    theme::medium(13.0),
+                    if chosen {
+                        palette.text
+                    } else {
+                        palette.secondary
+                    },
+                );
+            }
+            theme::focus_ring(ui, &response);
+            if response.clicked() && !chosen {
+                app.settings.player_bar_vis = mode;
+                changed = true;
+            }
+        }
+    });
+    ui.add_space(14.0);
+    changed
+}
+
+/// dibuja `mode` en pequeno con una musica inventada en el momento `time`
+fn bar_vis_preview(
+    mode: PlayerBarVis,
+    painter: &egui::Painter,
+    rect: egui::Rect,
+    colours: &[egui::Color32],
+    time: f32,
+    dark: bool,
+) {
+    use super::bar_vis::{BarMotion, Scene, sample_levels};
+    // en pequeno los colores necesitan mas fuerza
+    let strength = if dark { 1.5 } else { 1.9 };
+    match mode {
+        PlayerBarVis::Off => {
+            painter.hline(
+                rect.shrink(8.0).x_range(),
+                rect.center().y,
+                Stroke::new(1.0, colours.first().copied().unwrap_or_default()),
+            );
+        }
+        PlayerBarVis::Spectrum => {
+            let levels: [f32; 19] = sample_levels(time);
+            let peaks = levels.map(|level| (level + 0.1).min(1.0));
+            super::player_bar::spectrum(painter, rect, &levels, &peaks, colours, strength);
+        }
+        PlayerBarVis::Waveform => {
+            let trace: Vec<f32> = (0..90)
+                .map(|point| {
+                    let at = point as f32 / 89.0;
+                    (at * 31.0 + time * 9.0).sin() * 0.45 * (at * 7.0 - time * 3.0).sin()
+                })
+                .collect();
+            super::player_bar::waveform(painter, rect, &trace, colours, strength);
+        }
+        _ => {
+            // se repite la musica hasta `time` para que haya burbujas y anillos
+            const FRAME: f32 = 1.0 / 30.0;
+            let mut motion = BarMotion::default();
+            let steps = (time / FRAME) as usize;
+            for step in 0..=steps {
+                let at = step as f32 * FRAME;
+                let levels: [f32; 32] = sample_levels(at);
+                motion.step(mode, &levels, f64::from(at));
+            }
+            let levels: [f32; 32] = sample_levels(time);
+            let peaks = levels.map(|level| (level + 0.1).min(1.0));
+            super::bar_vis::paint(
+                mode,
+                painter,
+                &Scene {
+                    rect,
+                    levels: &levels,
+                    peaks: &peaks,
+                    motion: &motion,
+                    colours,
+                    strength,
+                },
+            );
+        }
+    }
 }
 
 /// one card for each style with a small drawing of it
@@ -1722,60 +1898,8 @@ pub fn show(app: &mut App, ui: &mut egui::Ui) {
                     }
                 },
             );
-            {
-                use crate::settings::PlayerBarVis;
-                let choices = [
-                    (PlayerBarVis::Off, gettext(locale, "Off")),
-                    (PlayerBarVis::Spectrum, gettext(locale, "Spectrum")),
-                    (PlayerBarVis::Waveform, gettext(locale, "Waveform")),
-                ];
-                let choice_gap = 6.0;
-                let choices_width = choices
-                    .iter()
-                    .map(|(_, label)| theme::soft_button_width(ui, label))
-                    .sum::<f32>()
-                    + choice_gap * (choices.len() - 1) as f32;
-                filtered_row_sized(
-                    ui,
-                    &palette,
-                    &needle,
-                    &appearance,
-                    &appearance_rows[8],
-                    choices_width,
-                    |ui| {
-                        let mut choose = |ui: &mut egui::Ui, mode: PlayerBarVis, label: &str| {
-                            if theme::soft_button(
-                                ui,
-                                &palette,
-                                None,
-                                label,
-                                app.settings.player_bar_vis == mode,
-                            )
-                            .clicked()
-                                && app.settings.player_bar_vis != mode
-                            {
-                                app.settings.player_bar_vis = mode;
-                                changed = true;
-                            }
-                        };
-                        if ui.available_width() >= choices_width {
-                            // Laid right to left, so the last choice goes first.
-                            ui.horizontal(|ui| {
-                                ui.spacing_mut().item_spacing.x = choice_gap;
-                                for (mode, label) in choices.iter().rev() {
-                                    choose(ui, *mode, label);
-                                }
-                            });
-                        } else {
-                            ui.with_layout(Layout::top_down(Align::Max), |ui| {
-                                ui.spacing_mut().item_spacing.y = choice_gap;
-                                for (mode, label) in &choices {
-                                    choose(ui, *mode, label);
-                                }
-                            });
-                        }
-                    },
-                );
+            if appearance_rows[8].matches(&needle, &appearance) {
+                changed |= bar_vis_picker(app, ui, &appearance_rows[8]);
             }
             filtered_row(
                 ui,

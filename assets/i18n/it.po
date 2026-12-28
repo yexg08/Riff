@@ -4574,3 +4574,31 @@ msgstr "Scegli file"
 #: src/ui/settings.rs
 msgid "This file can't be used as a background."
 msgstr "Questo file non può essere usato come sfondo."
+
+#: src/ui/settings.rs
+msgid "Liquid"
+msgstr "Liquido"
+
+#: src/ui/settings.rs
+msgid "Aurora"
+msgstr "Aurora"
+
+#: src/ui/settings.rs
+msgid "Bubbles"
+msgstr "Bolle"
+
+#: src/ui/settings.rs
+msgid "Retro LED"
+msgstr "LED rétro"
+
+#: src/ui/settings.rs
+msgid "Strings"
+msgstr "Corde"
+
+#: src/ui/settings.rs
+msgid "Heartbeat"
+msgstr "Battito"
+
+#: src/ui/settings.rs
+msgid "Mirror"
+msgstr "Specchio"

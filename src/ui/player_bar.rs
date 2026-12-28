@@ -144,24 +144,6 @@ fn visualizer(app: &mut App, ui: &egui::Ui, rect: Rect, now: Option<&NowPlaying>
     let painter = ui.painter().with_clip_rect(rect);
     match mode {
         PlayerBarVis::Off => false,
-        PlayerBarVis::Spectrum => {
-            if !sounding && app.player_bar_analyser.settled() {
-                return false;
-            }
-            let samples = if sounding {
-                app.winamp
-                    .tap
-                    .window(vis::WIDE_SAMPLES, app.visualizer_lag())
-            } else {
-                Vec::new()
-            };
-            let levels = app
-                .player_bar_analyser
-                .step(&samples, std::time::Instant::now());
-            let peaks = app.player_bar_analyser.peaks();
-            spectrum(&painter, rect, &levels, &peaks, &colours, strength);
-            sounding || !app.player_bar_analyser.settled()
-        }
         PlayerBarVis::Waveform => {
             if !sounding {
                 return false;
@@ -181,6 +163,43 @@ fn visualizer(app: &mut App, ui: &egui::Ui, rect: Rect, now: Option<&NowPlaying>
             );
             true
         }
+        // todas las demas salen de las bandas del analizador
+        _ => {
+            let resting = app.player_bar_analyser.settled() && app.player_bar_motion.settled();
+            if !sounding && resting {
+                return false;
+            }
+            let samples = if sounding {
+                app.winamp
+                    .tap
+                    .window(vis::WIDE_SAMPLES, app.visualizer_lag())
+            } else {
+                Vec::new()
+            };
+            let levels = app
+                .player_bar_analyser
+                .step(&samples, std::time::Instant::now());
+            let peaks = app.player_bar_analyser.peaks();
+            if mode == PlayerBarVis::Spectrum {
+                spectrum(&painter, rect, &levels, &peaks, &colours, strength);
+                return sounding || !app.player_bar_analyser.settled();
+            }
+            let time = ui.input(|input| input.time);
+            app.player_bar_motion.step(mode, &levels, time);
+            super::bar_vis::paint(
+                mode,
+                &painter,
+                &super::bar_vis::Scene {
+                    rect,
+                    levels: &levels,
+                    peaks: &peaks,
+                    motion: &app.player_bar_motion,
+                    colours: &colours,
+                    strength,
+                },
+            );
+            sounding || !app.player_bar_analyser.settled() || !app.player_bar_motion.settled()
+        }
     }
 }
 
@@ -194,7 +213,7 @@ fn visualizer(app: &mut App, ui: &egui::Ui, rect: Rect, now: Option<&NowPlaying>
 /// brightness, so the words the bars pass behind always stand out: no lighter
 /// than [`DARK_CEILING`] under the dark theme's white text, no darker than
 /// [`LIGHT_FLOOR`] under the light theme's dark text.
-fn vis_colours(art: Option<&[[u8; 3]]>, accent: Color32, dark: bool) -> Vec<Color32> {
+pub(crate) fn vis_colours(art: Option<&[[u8; 3]]>, accent: Color32, dark: bool) -> Vec<Color32> {
     use crate::images::has_hue;
     use egui::ecolor::Hsva;
     let keep = |mut colour: Hsva, vivid: bool| {
@@ -219,7 +238,7 @@ fn vis_colours(art: Option<&[[u8; 3]]>, accent: Color32, dark: bool) -> Vec<Colo
 
 /// The colour `at` the given fraction of the way along `colours`, from the
 /// first at 0 to the last at 1.
-fn swept(colours: &[Color32], at: f32) -> Color32 {
+pub(super) fn swept(colours: &[Color32], at: f32) -> Color32 {
     let Some(last) = colours.len().checked_sub(1) else {
         return Color32::TRANSPARENT;
     };
@@ -280,7 +299,7 @@ fn shaded(mesh: &mut egui::Mesh, rect: Rect, top: Color32, bottom: Color32) {
 /// visualizer's colours from the bass to the treble, with a soft glow, a
 /// peak cap hanging above each, and the whole foot of the bar breathing with
 /// the bass.
-fn spectrum(
+pub(crate) fn spectrum(
     painter: &egui::Painter,
     rect: Rect,
     levels: &[f32],
@@ -346,7 +365,7 @@ fn spectrum(
 /// The wave as a neon line in layers of glow, swept across the visualizer's
 /// colours from the bass to the treble, over a faint shading down to the
 /// midline and a dim mirrored echo.
-fn waveform(
+pub(super) fn waveform(
     painter: &egui::Painter,
     rect: Rect,
     trace: &[f32],

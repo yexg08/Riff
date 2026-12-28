@@ -4590,3 +4590,31 @@ msgstr "Wybierz plik"
 #: src/ui/settings.rs
 msgid "This file can't be used as a background."
 msgstr "Tego pliku nie można użyć jako tła."
+
+#: src/ui/settings.rs
+msgid "Liquid"
+msgstr "Płyn"
+
+#: src/ui/settings.rs
+msgid "Aurora"
+msgstr "Zorza"
+
+#: src/ui/settings.rs
+msgid "Bubbles"
+msgstr "Bąbelki"
+
+#: src/ui/settings.rs
+msgid "Retro LED"
+msgstr "Retro LED"
+
+#: src/ui/settings.rs
+msgid "Strings"
+msgstr "Struny"
+
+#: src/ui/settings.rs
+msgid "Heartbeat"
+msgstr "Bicie serca"
+
+#: src/ui/settings.rs
+msgid "Mirror"
+msgstr "Lustro"

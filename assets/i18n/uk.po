@@ -4599,3 +4599,31 @@ msgstr "Вибрати файл"
 #: src/ui/settings.rs
 msgid "This file can't be used as a background."
 msgstr "Цей файл не можна використати як тло."
+
+#: src/ui/settings.rs
+msgid "Liquid"
+msgstr "Рідина"
+
+#: src/ui/settings.rs
+msgid "Aurora"
+msgstr "Сяйво"
+
+#: src/ui/settings.rs
+msgid "Bubbles"
+msgstr "Бульбашки"
+
+#: src/ui/settings.rs
+msgid "Retro LED"
+msgstr "Ретро-LED"
+
+#: src/ui/settings.rs
+msgid "Strings"
+msgstr "Струни"
+
+#: src/ui/settings.rs
+msgid "Heartbeat"
+msgstr "Серцебиття"
+
+#: src/ui/settings.rs
+msgid "Mirror"
+msgstr "Дзеркало"

@@ -4541,3 +4541,31 @@ msgstr "ファイルを選択"
 #: src/ui/settings.rs
 msgid "This file can't be used as a background."
 msgstr "このファイルは背景に使えません。"
+
+#: src/ui/settings.rs
+msgid "Liquid"
+msgstr "リキッド"
+
+#: src/ui/settings.rs
+msgid "Aurora"
+msgstr "オーロラ"
+
+#: src/ui/settings.rs
+msgid "Bubbles"
+msgstr "バブル"
+
+#: src/ui/settings.rs
+msgid "Retro LED"
+msgstr "レトロLED"
+
+#: src/ui/settings.rs
+msgid "Strings"
+msgstr "弦"
+
+#: src/ui/settings.rs
+msgid "Heartbeat"
+msgstr "鼓動"
+
+#: src/ui/settings.rs
+msgid "Mirror"
+msgstr "ミラー"

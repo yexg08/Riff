@@ -4344,3 +4344,31 @@ msgstr ""
 #: src/ui/settings.rs
 msgid "This file can't be used as a background."
 msgstr ""
+
+#: src/ui/settings.rs
+msgid "Liquid"
+msgstr ""
+
+#: src/ui/settings.rs
+msgid "Aurora"
+msgstr ""
+
+#: src/ui/settings.rs
+msgid "Bubbles"
+msgstr ""
+
+#: src/ui/settings.rs
+msgid "Retro LED"
+msgstr ""
+
+#: src/ui/settings.rs
+msgid "Strings"
+msgstr ""
+
+#: src/ui/settings.rs
+msgid "Heartbeat"
+msgstr ""
+
+#: src/ui/settings.rs
+msgid "Mirror"
+msgstr ""

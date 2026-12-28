@@ -4396,3 +4396,31 @@ msgstr "选择文件"
 #: src/ui/settings.rs
 msgid "This file can't be used as a background."
 msgstr "无法将此文件用作背景。"
+
+#: src/ui/settings.rs
+msgid "Liquid"
+msgstr "液体"
+
+#: src/ui/settings.rs
+msgid "Aurora"
+msgstr "极光"
+
+#: src/ui/settings.rs
+msgid "Bubbles"
+msgstr "气泡"
+
+#: src/ui/settings.rs
+msgid "Retro LED"
+msgstr "复古 LED"
+
+#: src/ui/settings.rs
+msgid "Strings"
+msgstr "琴弦"
+
+#: src/ui/settings.rs
+msgid "Heartbeat"
+msgstr "心跳"
+
+#: src/ui/settings.rs
+msgid "Mirror"
+msgstr "镜像"

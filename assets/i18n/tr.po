@@ -4558,3 +4558,31 @@ msgstr "Dosya seç"
 #: src/ui/settings.rs
 msgid "This file can't be used as a background."
 msgstr "Bu dosya arka plan olarak kullanılamaz."
+
+#: src/ui/settings.rs
+msgid "Liquid"
+msgstr "Sıvı"
+
+#: src/ui/settings.rs
+msgid "Aurora"
+msgstr "Kutup ışığı"
+
+#: src/ui/settings.rs
+msgid "Bubbles"
+msgstr "Kabarcıklar"
+
+#: src/ui/settings.rs
+msgid "Retro LED"
+msgstr "Retro LED"
+
+#: src/ui/settings.rs
+msgid "Strings"
+msgstr "Teller"
+
+#: src/ui/settings.rs
+msgid "Heartbeat"
+msgstr "Kalp atışı"
+
+#: src/ui/settings.rs
+msgid "Mirror"
+msgstr "Ayna"
