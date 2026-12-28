@@ -130,9 +130,8 @@ fn eq_preset_controls(app: &mut App, ui: &mut egui::Ui, current: Option<&str>) {
 
 /// The GitHub release page of the running version, opened by About's
 /// Release notes button. Every release is tagged `v` and its version.
-// las notas siguen en el original mientras riff no tenga releases
 const RELEASE_NOTES_URL: &str = concat!(
-    "https://github.com/crmne/spotifast/releases/tag/v",
+    "https://github.com/yexg08/Riff/releases/tag/v",
     env!("CARGO_PKG_VERSION")
 );
 
@@ -3413,7 +3412,7 @@ mod tests {
         assert_eq!(
             RELEASE_NOTES_URL,
             format!(
-                "https://github.com/crmne/spotifast/releases/tag/v{}",
+                "https://github.com/yexg08/Riff/releases/tag/v{}",
                 env!("CARGO_PKG_VERSION")
             )
         );
