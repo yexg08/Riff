@@ -4528,3 +4528,31 @@ msgstr "Nhịp tim"
 #: src/ui/settings.rs
 msgid "Mirror"
 msgstr "Gương"
+
+#: src/ui/settings.rs
+msgid "Fire"
+msgstr "Lửa"
+
+#: src/ui/settings.rs
+msgid "Rain"
+msgstr "Mưa"
+
+#: src/ui/settings.rs
+msgid "Constellation"
+msgstr "Chòm sao"
+
+#: src/ui/settings.rs
+msgid "Fireworks"
+msgstr "Pháo hoa"
+
+#: src/ui/settings.rs
+msgid "Heart monitor"
+msgstr "Điện tâm đồ"
+
+#: src/ui/settings.rs
+msgid "Retro horizon"
+msgstr "Chân trời cổ điển"
+
+#: src/ui/settings.rs
+msgid "Cover glow"
+msgstr "Hào quang bìa"

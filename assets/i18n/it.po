@@ -4602,3 +4602,31 @@ msgstr "Battito"
 #: src/ui/settings.rs
 msgid "Mirror"
 msgstr "Specchio"
+
+#: src/ui/settings.rs
+msgid "Fire"
+msgstr "Fuoco"
+
+#: src/ui/settings.rs
+msgid "Rain"
+msgstr "Pioggia"
+
+#: src/ui/settings.rs
+msgid "Constellation"
+msgstr "Costellazione"
+
+#: src/ui/settings.rs
+msgid "Fireworks"
+msgstr "Fuochi d’artificio"
+
+#: src/ui/settings.rs
+msgid "Heart monitor"
+msgstr "Monitor cardiaco"
+
+#: src/ui/settings.rs
+msgid "Retro horizon"
+msgstr "Orizzonte rétro"
+
+#: src/ui/settings.rs
+msgid "Cover glow"
+msgstr "Alone copertina"

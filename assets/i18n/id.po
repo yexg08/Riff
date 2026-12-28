@@ -4532,3 +4532,31 @@ msgstr "Detak jantung"
 #: src/ui/settings.rs
 msgid "Mirror"
 msgstr "Cermin"
+
+#: src/ui/settings.rs
+msgid "Fire"
+msgstr "Api"
+
+#: src/ui/settings.rs
+msgid "Rain"
+msgstr "Hujan"
+
+#: src/ui/settings.rs
+msgid "Constellation"
+msgstr "Rasi bintang"
+
+#: src/ui/settings.rs
+msgid "Fireworks"
+msgstr "Kembang api"
+
+#: src/ui/settings.rs
+msgid "Heart monitor"
+msgstr "Monitor jantung"
+
+#: src/ui/settings.rs
+msgid "Retro horizon"
+msgstr "Cakrawala retro"
+
+#: src/ui/settings.rs
+msgid "Cover glow"
+msgstr "Pendar sampul"

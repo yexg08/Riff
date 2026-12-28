@@ -4430,3 +4430,31 @@ msgstr "心跳"
 #: src/ui/settings.rs
 msgid "Mirror"
 msgstr "鏡像"
+
+#: src/ui/settings.rs
+msgid "Fire"
+msgstr "火焰"
+
+#: src/ui/settings.rs
+msgid "Rain"
+msgstr "雨"
+
+#: src/ui/settings.rs
+msgid "Constellation"
+msgstr "星座"
+
+#: src/ui/settings.rs
+msgid "Fireworks"
+msgstr "煙火"
+
+#: src/ui/settings.rs
+msgid "Heart monitor"
+msgstr "心電圖"
+
+#: src/ui/settings.rs
+msgid "Retro horizon"
+msgstr "復古地平線"
+
+#: src/ui/settings.rs
+msgid "Cover glow"
+msgstr "封面光暈"

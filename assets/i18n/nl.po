@@ -4598,3 +4598,31 @@ msgstr "Hartslag"
 #: src/ui/settings.rs
 msgid "Mirror"
 msgstr "Spiegel"
+
+#: src/ui/settings.rs
+msgid "Fire"
+msgstr "Vuur"
+
+#: src/ui/settings.rs
+msgid "Rain"
+msgstr "Regen"
+
+#: src/ui/settings.rs
+msgid "Constellation"
+msgstr "Sterrenbeeld"
+
+#: src/ui/settings.rs
+msgid "Fireworks"
+msgstr "Vuurwerk"
+
+#: src/ui/settings.rs
+msgid "Heart monitor"
+msgstr "Hartmonitor"
+
+#: src/ui/settings.rs
+msgid "Retro horizon"
+msgstr "Retrohorizon"
+
+#: src/ui/settings.rs
+msgid "Cover glow"
+msgstr "Hoesgloed"

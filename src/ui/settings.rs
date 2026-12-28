@@ -476,6 +476,13 @@ fn bar_vis_label(mode: PlayerBarVis, locale: Locale) -> Cow<'static, str> {
         PlayerBarVis::Strings => gettext(locale, "Strings"),
         PlayerBarVis::Heartbeat => gettext(locale, "Heartbeat"),
         PlayerBarVis::Mirror => gettext(locale, "Mirror"),
+        PlayerBarVis::Fire => gettext(locale, "Fire"),
+        PlayerBarVis::Rain => gettext(locale, "Rain"),
+        PlayerBarVis::Constellation => gettext(locale, "Constellation"),
+        PlayerBarVis::Fireworks => gettext(locale, "Fireworks"),
+        PlayerBarVis::Monitor => gettext(locale, "Heart monitor"),
+        PlayerBarVis::Horizon => gettext(locale, "Retro horizon"),
+        PlayerBarVis::CoverGlow => gettext(locale, "Cover glow"),
     }
 }
 
@@ -610,6 +617,19 @@ fn bar_vis_preview(
             super::player_bar::waveform(painter, rect, &trace, colours, strength);
         }
         _ => {
+            if mode == PlayerBarVis::CoverGlow {
+                // un cuadro en el lugar de la portada
+                let side = rect.height() * 0.62;
+                painter.rect_filled(
+                    egui::Rect::from_center_size(rect.center(), egui::Vec2::splat(side)),
+                    4.0,
+                    colours
+                        .first()
+                        .copied()
+                        .unwrap_or_default()
+                        .gamma_multiply(0.45),
+                );
+            }
             // se repite la musica hasta `time` para que haya burbujas y anillos
             const FRAME: f32 = 1.0 / 30.0;
             let mut motion = BarMotion::default();
@@ -631,6 +651,8 @@ fn bar_vis_preview(
                     motion: &motion,
                     colours,
                     strength,
+                    dark,
+                    cover: rect.center(),
                 },
             );
         }

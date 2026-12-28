@@ -4623,3 +4623,31 @@ msgstr "Herzschlag"
 #: src/ui/settings.rs
 msgid "Mirror"
 msgstr "Spiegel"
+
+#: src/ui/settings.rs
+msgid "Fire"
+msgstr "Feuer"
+
+#: src/ui/settings.rs
+msgid "Rain"
+msgstr "Regen"
+
+#: src/ui/settings.rs
+msgid "Constellation"
+msgstr "Sternbild"
+
+#: src/ui/settings.rs
+msgid "Fireworks"
+msgstr "Feuerwerk"
+
+#: src/ui/settings.rs
+msgid "Heart monitor"
+msgstr "Herzmonitor"
+
+#: src/ui/settings.rs
+msgid "Retro horizon"
+msgstr "Retro-Horizont"
+
+#: src/ui/settings.rs
+msgid "Cover glow"
+msgstr "Cover-Leuchten"

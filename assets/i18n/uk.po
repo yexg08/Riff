@@ -4627,3 +4627,31 @@ msgstr "Серцебиття"
 #: src/ui/settings.rs
 msgid "Mirror"
 msgstr "Дзеркало"
+
+#: src/ui/settings.rs
+msgid "Fire"
+msgstr "Вогонь"
+
+#: src/ui/settings.rs
+msgid "Rain"
+msgstr "Дощ"
+
+#: src/ui/settings.rs
+msgid "Constellation"
+msgstr "Сузір’я"
+
+#: src/ui/settings.rs
+msgid "Fireworks"
+msgstr "Феєрверк"
+
+#: src/ui/settings.rs
+msgid "Heart monitor"
+msgstr "Кардіомонітор"
+
+#: src/ui/settings.rs
+msgid "Retro horizon"
+msgstr "Ретро-обрій"
+
+#: src/ui/settings.rs
+msgid "Cover glow"
+msgstr "Сяйво обкладинки"

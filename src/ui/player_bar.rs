@@ -64,7 +64,7 @@ pub fn show(app: &mut App, ui: &mut egui::Ui) {
             skin.rim(ui, behind);
             // the bars stay clear of round corners
             let moving = behind.shrink2(vec2(f32::from(skin.radius) * 0.6, 0.0));
-            if visualizer(app, ui, moving, now.as_ref()) {
+            if visualizer(app, ui, moving, rect.left() + 4.0, now.as_ref()) {
                 theme::visualiser_frame(ui.ctx(), app.visualiser_fps());
             }
             // Its empty space is the visualizer's control, as Winamp's
@@ -131,7 +131,13 @@ pub fn show(app: &mut App, ui: &mut egui::Ui) {
 /// computer across `rect`, in colours drawn from the cover. It reads the
 /// same post-equalizer, pre-volume sound as the mini player's visualizer,
 /// so the volume never moves it. Returns whether it is still moving.
-fn visualizer(app: &mut App, ui: &egui::Ui, rect: Rect, now: Option<&NowPlaying>) -> bool {
+fn visualizer(
+    app: &mut App,
+    ui: &egui::Ui,
+    rect: Rect,
+    cover_left: f32,
+    now: Option<&NowPlaying>,
+) -> bool {
     use crate::settings::PlayerBarVis;
     use crate::vis;
     let mode = app.settings.player_bar_vis;
@@ -196,6 +202,9 @@ fn visualizer(app: &mut App, ui: &egui::Ui, rect: Rect, now: Option<&NowPlaying>
                     motion: &app.player_bar_motion,
                     colours: &colours,
                     strength,
+                    dark,
+                    // la portada va 20 puntos dentro de la barra y mide 56
+                    cover: pos2(cover_left + 28.0, rect.center().y),
                 },
             );
             sounding || !app.player_bar_analyser.settled() || !app.player_bar_motion.settled()
@@ -261,7 +270,7 @@ const LIGHT_CEILING: f32 = 0.4;
 /// `colour` with its hue kept and its brightness moved into the band the
 /// theme's text reads against: darkened towards black when too light,
 /// lightened towards white when too dark.
-fn within_brightness(colour: Color32, dark: bool) -> Color32 {
+pub(crate) fn within_brightness(colour: Color32, dark: bool) -> Color32 {
     let linear = egui::Rgba::from(colour);
     let luminance = 0.2126 * linear.r() + 0.7152 * linear.g() + 0.0722 * linear.b();
     let ceiling = if dark { DARK_CEILING } else { LIGHT_CEILING };

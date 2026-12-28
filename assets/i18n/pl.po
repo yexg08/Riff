@@ -4618,3 +4618,31 @@ msgstr "Bicie serca"
 #: src/ui/settings.rs
 msgid "Mirror"
 msgstr "Lustro"
+
+#: src/ui/settings.rs
+msgid "Fire"
+msgstr "Ogień"
+
+#: src/ui/settings.rs
+msgid "Rain"
+msgstr "Deszcz"
+
+#: src/ui/settings.rs
+msgid "Constellation"
+msgstr "Konstelacja"
+
+#: src/ui/settings.rs
+msgid "Fireworks"
+msgstr "Fajerwerki"
+
+#: src/ui/settings.rs
+msgid "Heart monitor"
+msgstr "Monitor serca"
+
+#: src/ui/settings.rs
+msgid "Retro horizon"
+msgstr "Horyzont retro"
+
+#: src/ui/settings.rs
+msgid "Cover glow"
+msgstr "Blask okładki"

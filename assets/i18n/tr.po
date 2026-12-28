@@ -4586,3 +4586,31 @@ msgstr "Kalp atışı"
 #: src/ui/settings.rs
 msgid "Mirror"
 msgstr "Ayna"
+
+#: src/ui/settings.rs
+msgid "Fire"
+msgstr "Ateş"
+
+#: src/ui/settings.rs
+msgid "Rain"
+msgstr "Yağmur"
+
+#: src/ui/settings.rs
+msgid "Constellation"
+msgstr "Takımyıldız"
+
+#: src/ui/settings.rs
+msgid "Fireworks"
+msgstr "Havai fişek"
+
+#: src/ui/settings.rs
+msgid "Heart monitor"
+msgstr "Kalp monitörü"
+
+#: src/ui/settings.rs
+msgid "Retro horizon"
+msgstr "Retro ufuk"
+
+#: src/ui/settings.rs
+msgid "Cover glow"
+msgstr "Kapak ışıltısı"

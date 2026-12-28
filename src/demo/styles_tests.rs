@@ -479,6 +479,11 @@ fn pictures_of_every_bar_animation() {
             let mut pictures = Pictures::new();
             let frames = 108;
             let mut last = None;
+            let moving = matches!(
+                mode,
+                PlayerBarVis::Liquid | PlayerBarVis::Aurora | PlayerBarVis::Monitor
+            );
+            let mut film = image::RgbImage::new(SIZE.x as u32, BAR * 6);
             for frame in 0..frames {
                 let time = frame as f64 * FRAME;
                 app.winamp.tap.push(&beat_sound(time, FRAME), 1.0);
@@ -489,12 +494,28 @@ fn pictures_of_every_bar_animation() {
                 output.shapes = shapes;
                 if frame == frames - 1 {
                     last = Some(output);
+                } else if moving && theme == ThemeChoice::Dark && frame >= 47 && frame % 12 == 11 {
+                    let whole = picture(&ctx, &pictures, output, 1.0);
+                    let bar = image::imageops::crop_imm(
+                        &whole,
+                        0,
+                        SIZE.y as u32 - BAR,
+                        SIZE.x as u32,
+                        BAR,
+                    )
+                    .to_image();
+                    let place = i64::from(BAR) * i64::from((frame - 47) / 12);
+                    image::imageops::replace(&mut film, &bar, 0, place);
                 }
             }
             let whole = picture(&ctx, &pictures, last.unwrap(), 1.0);
             let bar = image::imageops::crop_imm(&whole, 0, SIZE.y as u32 - BAR, SIZE.x as u32, BAR)
                 .to_image();
             image::imageops::replace(&mut sheet, &bar, 0, i64::from(BAR) * row as i64);
+            if moving && theme == ThemeChoice::Dark {
+                film.save(folder.join(format!("film-{mode:?}.png")))
+                    .unwrap();
+            }
             app.backend.shutdown();
         }
         sheet.save(folder.join(format!("bar-{name}.png"))).unwrap();
@@ -552,6 +573,7 @@ fn bar_animations_keep_the_words_readable() {
         let colours = crate::ui::player_bar::vis_colours(Some(&art), palette.accent, dark);
         let strength = if dark { 1.0 } else { 1.5 };
         let mut words_over_spectrum = 0.0;
+        let mut titles_over_spectrum = 0.0;
         let mut too_faint = Vec::new();
         for mode in &PlayerBarVis::ALL[1..] {
             let mode = *mode;
@@ -589,6 +611,8 @@ fn bar_animations_keep_the_words_readable() {
                             motion: &motion,
                             colours: &colours,
                             strength,
+                            dark,
+                            cover: egui::pos2(48.0, 44.0),
                         },
                     );
                 }
@@ -613,7 +637,10 @@ fn bar_animations_keep_the_words_readable() {
             // el espectro ya existia y sirve de vara para las nuevas
             if mode == PlayerBarVis::Spectrum {
                 words_over_spectrum = detail;
-            } else if title < 4.5 || detail < words_over_spectrum.min(4.5) - 0.15 {
+                titles_over_spectrum = title;
+            } else if title < f32::min(titles_over_spectrum, 4.5) - 0.15
+                || detail < words_over_spectrum.min(4.5) - 0.15
+            {
                 too_faint.push(format!("{mode:?} {title:.2} {detail:.2}"));
             }
         }

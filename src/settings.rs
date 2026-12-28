@@ -94,11 +94,18 @@ pub enum PlayerBarVis {
     Strings,
     Heartbeat,
     Mirror,
+    Fire,
+    Rain,
+    Constellation,
+    Fireworks,
+    Monitor,
+    Horizon,
+    CoverGlow,
 }
 
 impl PlayerBarVis {
     /// todos los modos en el orden del selector y del clic
-    pub const ALL: [Self; 10] = [
+    pub const ALL: [Self; 17] = [
         Self::Off,
         Self::Spectrum,
         Self::Waveform,
@@ -109,6 +116,13 @@ impl PlayerBarVis {
         Self::Strings,
         Self::Heartbeat,
         Self::Mirror,
+        Self::Fire,
+        Self::Rain,
+        Self::Constellation,
+        Self::Fireworks,
+        Self::Monitor,
+        Self::Horizon,
+        Self::CoverGlow,
     ];
 
     /// el modo al que pasa un clic en la barra del reproductor
@@ -1589,7 +1603,8 @@ mod tests {
         assert_eq!(PlayerBarVis::Off.next(), PlayerBarVis::Spectrum);
         assert_eq!(PlayerBarVis::Spectrum.next(), PlayerBarVis::Waveform);
         assert_eq!(PlayerBarVis::Waveform.next(), PlayerBarVis::Liquid);
-        assert_eq!(PlayerBarVis::Mirror.next(), PlayerBarVis::Off);
+        assert_eq!(PlayerBarVis::Mirror.next(), PlayerBarVis::Fire);
+        assert_eq!(PlayerBarVis::CoverGlow.next(), PlayerBarVis::Off);
     }
 
     #[test]

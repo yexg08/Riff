@@ -2,6 +2,10 @@
 //!
 //! todas salen de las mismas bandas del analizador (de graves a agudos y de 0 a 1)
 
+mod scenes;
+
+use std::collections::VecDeque;
+
 use egui::{Color32, Mesh, Painter, Pos2, Rect, Shape, Stroke, pos2, vec2};
 
 use super::player_bar::swept;
@@ -55,8 +59,21 @@ pub struct BarMotion {
     since_beat: f32,
     trickle: f32,
     seed: u32,
+    /// las bandas suavizadas en el tiempo para que el agua no tiemble
+    surface: Vec<f32>,
+    /// sube de golpe con cada bombo y baja enseguida
+    punch: f32,
+    /// como la fase pero corre mas con los golpes
+    flow: f32,
     bubbles: Vec<Bubble>,
     rings: Vec<Ring>,
+    drops: Vec<scenes::RainDrop>,
+    splashes: Vec<scenes::Splash>,
+    sparks: Vec<scenes::Spark>,
+    /// lo que se ve en el monitor y lo que falta por entrar de un latido
+    trace: VecDeque<f32>,
+    spikes: VecDeque<f32>,
+    trace_clock: f32,
 }
 
 impl Default for BarMotion {
@@ -71,8 +88,17 @@ impl Default for BarMotion {
             since_beat: BEAT_REST,
             trickle: 0.0,
             seed: 0x9e37_79b9,
+            surface: Vec::new(),
+            punch: 0.0,
+            flow: 0.0,
             bubbles: Vec::new(),
             rings: Vec::new(),
+            drops: Vec::new(),
+            splashes: Vec::new(),
+            sparks: Vec::new(),
+            trace: VecDeque::new(),
+            spikes: VecDeque::new(),
+            trace_clock: 0.0,
         }
     }
 }
@@ -134,9 +160,27 @@ impl BarMotion {
         self.average += (bass - self.average) * (1.0 - (-dt / 0.6).exp());
         self.previous_bass = bass;
 
+        self.surface.resize(levels.len(), 0.0);
+        for (held, target) in self.surface.iter_mut().zip(levels) {
+            let rate = if *target > *held { 22.0 } else { 9.0 };
+            *held += (target - *held) * (1.0 - (-rate * dt).exp());
+        }
+        self.punch *= (-5.0 * dt).exp();
+        if beat {
+            self.punch = (0.4 + bass).min(1.0);
+        }
+        if self.punch < INVISIBLE {
+            self.punch = 0.0;
+        }
+        self.flow += dt * (0.7 + 3.0 * self.punch + 1.6 * self.calm[0]);
+
         match mode {
             PlayerBarVis::Bubbles => self.step_bubbles(dt, beat.then_some(bass)),
             PlayerBarVis::Heartbeat => self.step_rings(dt, beat.then_some(bass)),
+            PlayerBarVis::Fire => self.step_fire(dt, beat.then_some(bass)),
+            PlayerBarVis::Rain => self.step_rain(dt),
+            PlayerBarVis::Fireworks => self.step_fireworks(dt, beat.then_some(bass)),
+            PlayerBarVis::Monitor => self.step_trace(dt, beat.then_some(bass)),
             _ => {}
         }
         beat
@@ -144,7 +188,10 @@ impl BarMotion {
 
     /// si ya no queda nada moviendose
     pub fn settled(&self) -> bool {
-        self.bubbles.is_empty() && self.rings.is_empty() && self.calm.iter().all(|c| *c == 0.0)
+        self.bubbles.is_empty()
+            && self.rings.is_empty()
+            && self.calm.iter().all(|c| *c == 0.0)
+            && self.scenes_settled()
     }
 
     /// un numero entre 0 y 1 (xorshift para no traer otra libreria)
@@ -212,6 +259,9 @@ pub struct Scene<'a> {
     pub motion: &'a BarMotion,
     pub colours: &'a [Color32],
     pub strength: f32,
+    pub dark: bool,
+    /// el centro de la portada para lo que sale de ella
+    pub cover: Pos2,
 }
 
 impl Scene<'_> {
@@ -239,6 +289,19 @@ impl Scene<'_> {
 
 /// pinta `mode` (el espectro y la onda se pintan aparte)
 pub fn paint(mode: PlayerBarVis, painter: &Painter, scene: &Scene<'_>) {
+    // sobre una barra clara las que cubren mas tienen que pintar mas suave
+    let soften = match mode {
+        _ if scene.dark => 1.0,
+        PlayerBarVis::Aurora => 0.52,
+        PlayerBarVis::Fire => 0.66,
+        PlayerBarVis::Rain | PlayerBarVis::Constellation | PlayerBarVis::CoverGlow => 0.8,
+        PlayerBarVis::Liquid => 0.9,
+        _ => 1.0,
+    };
+    let scene = &Scene {
+        strength: scene.strength * soften,
+        ..*scene
+    };
     match mode {
         PlayerBarVis::Liquid => liquid(painter, scene),
         PlayerBarVis::Aurora => aurora(painter, scene),
@@ -247,6 +310,13 @@ pub fn paint(mode: PlayerBarVis, painter: &Painter, scene: &Scene<'_>) {
         PlayerBarVis::Strings => strings(painter, scene),
         PlayerBarVis::Heartbeat => heartbeat(painter, scene),
         PlayerBarVis::Mirror => mirror(painter, scene),
+        PlayerBarVis::Fire => scenes::fire(painter, scene),
+        PlayerBarVis::Rain => scenes::rain(painter, scene),
+        PlayerBarVis::Constellation => scenes::constellation(painter, scene),
+        PlayerBarVis::Fireworks => scenes::fireworks(painter, scene),
+        PlayerBarVis::Monitor => scenes::monitor(painter, scene),
+        PlayerBarVis::Horizon => scenes::horizon(painter, scene),
+        PlayerBarVis::CoverGlow => scenes::cover_glow(painter, scene),
         PlayerBarVis::Off | PlayerBarVis::Spectrum | PlayerBarVis::Waveform => {}
     }
 }
@@ -291,17 +361,18 @@ fn swept_line(painter: &Painter, scene: &Scene<'_>, points: &[Pos2], width: f32,
     }
 }
 
-/// tres olas rellenas donde cada una sigue un rango
+/// tres olas rellenas donde cada una dibuja las notas de su rango
 fn liquid(painter: &Painter, scene: &Scene<'_>) {
     const POINTS: usize = 72;
-    // alto maximo, ondas a lo ancho, velocidad y color de cada ola
-    const WAVES: [(f32, f32, f32, f32); 3] = [
-        (0.84, 1.3, 1.7, 0.0),
-        (0.66, 2.6, -2.4, 0.5),
-        (0.46, 4.7, 3.5, 1.0),
+    // cada ola lleva (alto maximo) (tramo de bandas) (ondas a lo ancho) (velocidad) y (color)
+    const WAVES: [(f32, (f32, f32), f32, f32, f32); 3] = [
+        (0.92, (0.0, 0.3), 1.3, 1.6, 0.0),
+        (0.76, (0.22, 0.68), 2.4, -2.2, 0.5),
+        (0.62, (0.55, 1.0), 4.2, 3.1, 1.0),
     ];
     let rect = scene.rect;
-    for (range, (tallest, ripples, speed, hue)) in WAVES.into_iter().enumerate() {
+    let punch = scene.motion.punch;
+    for (range, (tallest, (from, to), ripples, speed, hue)) in WAVES.into_iter().enumerate() {
         let force = lift(scene.motion.calm[range]);
         if force < INVISIBLE {
             continue;
@@ -311,10 +382,12 @@ fn liquid(painter: &Painter, scene: &Scene<'_>) {
         let mut lower = Vec::with_capacity(POINTS + 1);
         for index in 0..=POINTS {
             let at = index as f32 / POINTS as f32;
-            let angle = at * ripples * std::f32::consts::TAU + scene.motion.phase * speed;
-            let wave = 0.72 + 0.2 * angle.sin() + 0.08 * (angle * 2.3 + 1.7).sin();
-            let local = scene.level_at(at);
-            let height = rect.height() * tallest * force * (wave + local * 0.3);
+            let band = from + at * (to - from);
+            let local = lift(average(&scene.motion.surface, band - 0.035, band + 0.035));
+            let angle = at * ripples * std::f32::consts::TAU + scene.motion.flow * speed;
+            let wave = 0.5 + 0.35 * angle.sin() + 0.15 * (angle * 2.3 + 1.7).sin();
+            let share = local * 0.7 + wave * (force * 0.42 + punch * 0.34);
+            let height = rect.height() * tallest * share;
             let point = pos2(
                 rect.left() + at * rect.width(),
                 rect.bottom() - height.min(rect.height() - 2.0),
@@ -327,16 +400,24 @@ fn liquid(painter: &Painter, scene: &Scene<'_>) {
         let mut mesh = Mesh::default();
         ribbon(&mut mesh, &upper, &lower);
         painter.add(Shape::mesh(mesh));
-        swept_line(painter, scene, &crest, 1.4 * scene.unit().max(0.6), 0.45);
+        swept_line(painter, scene, &crest, 1.6 * scene.unit().max(0.6), 0.5);
     }
 }
 
-/// cortinas de luz suaves que suben y brillan con su rango
+/// el color de la paleta mas saturado (sin salirse del brillo que deja leer)
+fn vivid(scene: &Scene<'_>, at: f32, alpha: f32) -> Color32 {
+    let mut colour = egui::ecolor::Hsva::from(swept(scene.colours, at));
+    colour.s = colour.s.max(0.8);
+    let colour = super::player_bar::within_brightness(Color32::from(colour), scene.dark);
+    colour.gamma_multiply((alpha * scene.strength).min(1.0))
+}
+
+/// cortinas de luz que suben y brillan con su rango
 fn aurora(painter: &Painter, scene: &Scene<'_>) {
-    const POINTS: usize = 96;
+    const POINTS: usize = 220;
     const CURTAINS: [(f32, f32, f32); 3] = [(1.1, 0.55, 0.0), (1.9, -0.8, 0.5), (3.1, 1.15, 1.0)];
     let rect = scene.rect;
-    let phase = scene.motion.phase;
+    let flow = scene.motion.flow;
     for (range, (folds, speed, hue)) in CURTAINS.into_iter().enumerate() {
         let force = lift(scene.motion.calm[range]);
         if force < INVISIBLE {
@@ -347,24 +428,28 @@ fn aurora(painter: &Painter, scene: &Scene<'_>) {
         let mut foot = Vec::with_capacity(POINTS + 1);
         for index in 0..=POINTS {
             let at = index as f32 / POINTS as f32;
-            let fold = (at * folds * std::f32::consts::TAU + phase * speed + range as f32 * 2.1)
+            let fold = (at * folds * std::f32::consts::TAU + flow * speed + range as f32 * 2.1)
                 .sin()
                 .mul_add(0.5, 0.5);
             // los rayos finos que tiene una aurora
-            let ray = (at * 37.0 + range as f32 * 4.0 + phase * 1.6 * speed)
+            let ray = (at * 190.0 + range as f32 * 4.0 + flow * 2.6 * speed)
                 .sin()
-                .mul_add(0.18, 0.82);
-            let glow = force * (0.08 + 0.92 * fold * fold * fold) * ray;
-            let height =
-                rect.height() * (0.35 + 0.65 * (glow + scene.level_at(at) * 0.35).min(1.0));
+                .mul_add(0.3, 0.7);
+            let glow = (force.sqrt()
+                * (0.2 + 0.8 * fold * fold * fold)
+                * ray
+                * (1.0 + 0.7 * scene.motion.punch))
+                .min(1.0);
+            let local = average(&scene.motion.surface, at - 0.04, at + 0.04);
+            let height = rect.height() * (0.45 + 0.55 * (glow * 0.9 + local * 0.6).min(1.0));
             let x = rect.left() + at * rect.width();
             let tone = (hue + (fold - 0.5) * 0.4).clamp(0.0, 1.0);
             top.push((pos2(x, rect.bottom() - height), Color32::TRANSPARENT));
             middle.push((
-                pos2(x, rect.bottom() - height * 0.45),
-                scene.colour(tone, 0.4 * glow),
+                pos2(x, rect.bottom() - height * 0.5),
+                vivid(scene, tone, 0.6 * glow),
             ));
-            foot.push((pos2(x, rect.bottom()), scene.colour(tone, 0.12 * glow)));
+            foot.push((pos2(x, rect.bottom()), vivid(scene, tone, 0.18 * glow)));
         }
         let mut mesh = Mesh::default();
         ribbon(&mut mesh, &top, &middle);
@@ -446,7 +531,7 @@ fn led(painter: &Painter, scene: &Scene<'_>) {
 /// tres cuerdas que vibran cada una con su rango
 fn strings(painter: &Painter, scene: &Scene<'_>) {
     const POINTS: usize = 180;
-    // altura de reposo, amplitud, vueltas, velocidad y color
+    // cada cuerda lleva (altura de reposo) (amplitud) (vueltas) (velocidad) y (color)
     const STRINGS: [(f32, f32, f32, f32, f32); 3] = [
         (22.0, 19.0, 2.5, 9.0, 0.0),
         (0.0, 16.0, 6.0, 14.0, 0.5),

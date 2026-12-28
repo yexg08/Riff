@@ -4515,3 +4515,31 @@ msgstr "심장박동"
 #: src/ui/settings.rs
 msgid "Mirror"
 msgstr "거울"
+
+#: src/ui/settings.rs
+msgid "Fire"
+msgstr "불꽃"
+
+#: src/ui/settings.rs
+msgid "Rain"
+msgstr "비"
+
+#: src/ui/settings.rs
+msgid "Constellation"
+msgstr "별자리"
+
+#: src/ui/settings.rs
+msgid "Fireworks"
+msgstr "불꽃놀이"
+
+#: src/ui/settings.rs
+msgid "Heart monitor"
+msgstr "심전도"
+
+#: src/ui/settings.rs
+msgid "Retro horizon"
+msgstr "레트로 지평선"
+
+#: src/ui/settings.rs
+msgid "Cover glow"
+msgstr "커버 광채"

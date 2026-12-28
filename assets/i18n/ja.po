@@ -4569,3 +4569,31 @@ msgstr "鼓動"
 #: src/ui/settings.rs
 msgid "Mirror"
 msgstr "ミラー"
+
+#: src/ui/settings.rs
+msgid "Fire"
+msgstr "炎"
+
+#: src/ui/settings.rs
+msgid "Rain"
+msgstr "雨"
+
+#: src/ui/settings.rs
+msgid "Constellation"
+msgstr "星座"
+
+#: src/ui/settings.rs
+msgid "Fireworks"
+msgstr "花火"
+
+#: src/ui/settings.rs
+msgid "Heart monitor"
+msgstr "心電図"
+
+#: src/ui/settings.rs
+msgid "Retro horizon"
+msgstr "レトロな地平線"
+
+#: src/ui/settings.rs
+msgid "Cover glow"
+msgstr "ジャケットの光"

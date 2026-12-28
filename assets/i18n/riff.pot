@@ -4372,3 +4372,31 @@ msgstr ""
 #: src/ui/settings.rs
 msgid "Mirror"
 msgstr ""
+
+#: src/ui/settings.rs
+msgid "Fire"
+msgstr ""
+
+#: src/ui/settings.rs
+msgid "Rain"
+msgstr ""
+
+#: src/ui/settings.rs
+msgid "Constellation"
+msgstr ""
+
+#: src/ui/settings.rs
+msgid "Fireworks"
+msgstr ""
+
+#: src/ui/settings.rs
+msgid "Heart monitor"
+msgstr ""
+
+#: src/ui/settings.rs
+msgid "Retro horizon"
+msgstr ""
+
+#: src/ui/settings.rs
+msgid "Cover glow"
+msgstr ""
