@@ -8,6 +8,11 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
+    inputs:
+      imagenes:
+        description: generar las imagenes de los estilos y animaciones para revisarlas
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -38,6 +43,18 @@ jobs:
       # sin MilkDrop, igual que la instalacion local
       - name: Pruebas
         run: cargo test --locked --no-default-features --features soloist-native-audio,demo
+      # a mano (gh workflow run ci.yml -f imagenes=true) para no compilar en el PC
+      - name: Imagenes para revisar
+        if: inputs.imagenes
+        env:
+          RIFF_STYLE_PICTURES: ${{ github.workspace }}\imagenes
+        run: cargo test --locked --no-default-features --features soloist-native-audio,demo --lib -- --ignored pictures_of
+      - uses: actions/upload-artifact@v7
+        if: inputs.imagenes
+        with:
+          name: imagenes
+          path: imagenes
+          if-no-files-found: error
 
   version:
     name: hay version nueva
@@ -72,7 +89,7 @@ jobs:
     name: instalador
     needs: [windows, version]
     # a mano tambien se puede armar sin publicar (para probar el instalador)
-    if: needs.version.outputs.publicar == 'si' || github.event_name == 'workflow_dispatch'
+    if: needs.version.outputs.publicar == 'si' || (github.event_name == 'workflow_dispatch' && !inputs.imagenes)
     runs-on: windows-latest
     timeout-minutes: 90
     steps:
