@@ -1,5 +1,8 @@
 name: CI
 
+# cada push a main pasa las pruebas y si la version de Cargo.toml
+# todavia no tiene release se arma el instalador y se publica
+
 on:
   push:
     branches: [main]
@@ -9,20 +12,119 @@ on:
 permissions:
   contents: read
 
-concurrency:
-  group: ci-${{ github.ref }}
-  cancel-in-progress: true
+env:
+  CARGO_TERM_COLOR: always
 
 jobs:
   windows:
+    name: pruebas
+    runs-on: windows-latest
+    timeout-minutes: 90
+    # un push nuevo cancela las pruebas viejas pero nunca una publicacion
+    concurrency:
+      group: pruebas-${{ github.ref }}
+      cancel-in-progress: true
+    env:
+      # sin simbolos de depuracion compilar y enlazar tarda bastante menos
+      CARGO_PROFILE_DEV_DEBUG: "0"
+      CARGO_PROFILE_DEV_CODEGEN_UNITS: "256"
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dtolnay/rust-toolchain@stable
+      # va antes de la cache para fallar en segundos
+      - name: Formato
+        run: cargo fmt --all --check
+      - uses: Swatinem/rust-cache@v2
+      # sin MilkDrop, igual que la instalacion local
+      - name: Pruebas
+        run: cargo test --locked --no-default-features --features soloist-native-audio,demo
+
+  version:
+    name: hay version nueva
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    outputs:
+      publicar: ${{ steps.revisar.outputs.publicar }}
+      version: ${{ steps.revisar.outputs.version }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: revisar
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RIFF_UPDATE_SIGNING_KEY: ${{ secrets.RIFF_UPDATE_SIGNING_KEY }}
+        run: |
+          version=$(grep -m1 -E '^version[[:space:]]*=' Cargo.toml | sed -E 's/.*"([^"]+)".*/\1/')
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          publicar=no
+          echo prueba > /tmp/prueba.txt
+          if gh release view "v$version" -R "$GITHUB_REPOSITORY" > /dev/null 2>&1; then
+            echo "v$version ya esta publicada"
+          elif [ -z "$RIFF_UPDATE_SIGNING_KEY" ]; then
+            echo "::warning::sin publicar v$version: falta el secreto RIFF_UPDATE_SIGNING_KEY"
+          elif ! bash packaging/sign.sh /tmp/prueba.txt; then
+            echo "::warning::sin publicar v$version: el secreto no corresponde a assets/update-public-key.hex"
+          else
+            publicar=si
+          fi
+          echo "publicar=$publicar" >> "$GITHUB_OUTPUT"
+
+  instalador:
+    name: instalador
+    needs: [windows, version]
+    # a mano tambien se puede armar sin publicar (para probar el instalador)
+    if: needs.version.outputs.publicar == 'si' || github.event_name == 'workflow_dispatch'
     runs-on: windows-latest
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@stable
       - uses: Swatinem/rust-cache@v2
-      - name: Formato
-        run: cargo fmt --all --check
-      # sin MilkDrop, igual que la instalacion local
-      - name: Pruebas
-        run: cargo test --locked --no-default-features --features soloist-native-audio,demo
+      - name: Compilar
+        run: cargo build --release --locked --no-default-features --features soloist-native-audio
+      - name: Comprobar la version del ejecutable
+        shell: pwsh
+        run: |
+          $salida = (& target\release\riff.exe --version | Out-String).Trim()
+          if ($salida -ne "riff ${{ needs.version.outputs.version }}") { throw "el ejecutable dice: $salida" }
+      - name: Empaquetar
+        shell: pwsh
+        run: |
+          $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          if (-not (Test-Path $iscc)) {
+            choco install innosetup --no-progress -y
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
+          & $iscc "/DVersion=${{ needs.version.outputs.version }}" "/DBinary=$PWD\target\release\riff.exe" "/DOutputDir=$PWD\dist" packaging\windows\riff.iss
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - uses: actions/upload-artifact@v7
+        with:
+          name: instalador
+          path: dist/*-setup.exe
+          if-no-files-found: error
+
+  publicar:
+    name: publicar
+    needs: [version, instalador]
+    if: needs.version.outputs.publicar == 'si'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency:
+      group: publicar
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          name: instalador
+          path: dist
+      - name: Firmar y publicar
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RIFF_UPDATE_SIGNING_KEY: ${{ secrets.RIFF_UPDATE_SIGNING_KEY }}
+          VERSION: ${{ needs.version.outputs.version }}
+        run: |
+          (cd dist && sha256sum ./*-setup.exe | sed 's# \./# #' > checksums.txt)
+          bash packaging/sign.sh dist/checksums.txt
+          gh release create "v$VERSION" dist/* -R "$GITHUB_REPOSITORY" \
+            --target "$GITHUB_SHA" --title "Riff $VERSION" --generate-notes

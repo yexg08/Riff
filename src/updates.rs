@@ -29,15 +29,14 @@ use fastframe_update::{MacConfig, ManagedUpdate, ReqwestTransport, UpdateConfig}
 use std::path::Path;
 use std::sync::Mutex;
 
-/// off until riff has signed releases of its own
-/// (library tests still exercise it)
-pub const ENABLED: bool = cfg!(test);
+/// riff publica sus propias releases firmadas desde su flujo de GitHub
+pub const ENABLED: bool = true;
 
 /// The version this build is.
 pub const VERSION: &str = env!("CARGO_PKG_VERSION");
 
 /// Where the release files are.
-const DOWNLOADS: &str = "https://github.com/crmne/spotifast/releases/download";
+const DOWNLOADS: &str = "https://github.com/yexg08/Riff/releases/download";
 
 type UpdaterCache = Mutex<Option<(crate::settings::ProxyConfig, Updater)>>;
 static UPDATER: UpdaterCache = Mutex::new(None);
@@ -55,7 +54,7 @@ pub const CONFIG: UpdateConfig = UpdateConfig {
     // checksums.txt lists them (#737): an AppImage replaces itself with the
     // next one.
     appimage: true,
-    ..UpdateConfig::new("crmne/spotifast", "Riff", "riff", env!("CARGO_PKG_VERSION"))
+    ..UpdateConfig::new("yexg08/Riff", "Riff", "riff", env!("CARGO_PKG_VERSION"))
 };
 
 /// An updater on Riff's HTTP client, through the configured proxy.
@@ -701,7 +700,7 @@ mod tests {
         assert_eq!(
             flatpak.download(),
             Some(
-                "https://github.com/crmne/spotifast/releases/download/v0.18.0/riff-v0.18.0-x86_64.flatpak"
+                "https://github.com/yexg08/Riff/releases/download/v0.18.0/riff-v0.18.0-x86_64.flatpak"
             )
         );
         assert_eq!(
@@ -720,7 +719,7 @@ mod tests {
         assert_eq!(
             flatpak_arm.download(),
             Some(
-                "https://github.com/crmne/spotifast/releases/download/v0.18.0/riff-v0.18.0-aarch64.flatpak"
+                "https://github.com/yexg08/Riff/releases/download/v0.18.0/riff-v0.18.0-aarch64.flatpak"
             )
         );
         assert_eq!(
